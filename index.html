@@ -39,9 +39,13 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
-    #splash.hide { opacity: 0; visibility: hidden; }
+    #splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
     .splash-logo {
       width: 84px;
       height: 84px;
@@ -97,7 +101,6 @@
 
     .container { max-width: 1040px; margin: 0 auto; padding: 14px; }
 
-    /* Hero Banner */
     .hero {
       background: linear-gradient(125deg, rgba(22,163,74,0.22), rgba(249,115,22,0.18));
       border: 1px solid var(--border);
@@ -128,7 +131,6 @@
     }
     .search-box { flex: 1; min-width: 210px; max-width: 310px; }
 
-    /* Product Cards */
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
@@ -152,7 +154,6 @@
     .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .price { font-size: 1.12rem; font-weight: 900; color: #4ade80; }
 
-    /* Bottom Cart Bar */
     .cart-bar {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
       background: rgba(7, 13, 25, 0.94); backdrop-filter: blur(14px);
@@ -160,7 +161,6 @@
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
 
-    /* Modals */
     .backdrop {
       position: fixed; inset: 0; z-index: 60;
       background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(6px);
@@ -189,6 +189,20 @@
     <div style="font-size:1.7rem; font-weight:900;">Apna <span style="color:#22c55e;">store</span></div>
     <div class="meta">Fast Grocery • Street Food • Chilled Drinks</div>
   </div>
+
+  <!-- Guaranteed splash dismissal (never hangs even if Firebase/CDN fails) -->
+  <script>
+    (function () {
+      function hideSplash() {
+        var el = document.getElementById("splash");
+        if (el) el.classList.add("hide");
+      }
+      window.addEventListener("load", function () { setTimeout(hideSplash, 500); });
+      setTimeout(hideSplash, 1500);
+      window.addEventListener("error", hideSplash);
+      window.addEventListener("unhandledrejection", hideSplash);
+    })();
+  </script>
 
   <header>
     <div id="brandHeader" class="brand-wrap" title="Tap 7 times for Admin">
@@ -356,10 +370,11 @@
       { id: "d-sprite-can", name: "Sprite Can", category: "Cold Drinks", price: 40, unit: "300ml Can", stock: 30, emoji: "🥂", image: "" }
     ];
 
-    const app = initializeApp(FIREBASE_CONFIG);
-    const db = getFirestore(app);
-    const auth = getAuth(app);
-    const googleProvider = new GoogleAuthProvider();
+    const $ = (id) => document.getElementById(id);
+    const toast = (msg) => {
+      const el = $("toast"); el.textContent = msg; el.style.display = "block";
+      clearTimeout(window._t); window._t = setTimeout(() => (el.style.display = "none"), 2600);
+    };
 
     const state = {
       products: [...DEFAULT_PRODUCTS],
@@ -374,61 +389,6 @@
       deviceId: localStorage.getItem("apna_device") || ("dev_" + Math.random().toString(36).slice(2, 9))
     };
     localStorage.setItem("apna_device", state.deviceId);
-
-    // Alarm + Vibration
-    let alarmAudioCtx = null, alarmInterval = null, alarmEnabled = false, ordersInitialized = false;
-    const knownOrderIds = new Set();
-
-    function playBeep() {
-      if (!alarmAudioCtx) return;
-      const osc = alarmAudioCtx.createOscillator();
-      const gain = alarmAudioCtx.createGain();
-      osc.type = "square";
-      osc.frequency.setValueAtTime(880, alarmAudioCtx.currentTime);
-      gain.gain.setValueAtTime(0.25, alarmAudioCtx.currentTime);
-      osc.connect(gain); gain.connect(alarmAudioCtx.destination);
-      osc.start(); osc.stop(alarmAudioCtx.currentTime + 0.35);
-    }
-
-    function startOrderAlarm(order) {
-      if (alarmInterval) return;
-      if ("vibrate" in navigator) navigator.vibrate([400, 200, 400, 200, 600]);
-      playBeep();
-      alarmInterval = setInterval(() => {
-        playBeep();
-        if ("vibrate" in navigator) navigator.vibrate([300, 150, 300]);
-      }, 1200);
-      $("stopAlarmBtn").style.display = "inline-block";
-      toast(`🚨 Naya Order! ₹${order.total} - ${order.customer?.name || "Customer"}`);
-      if ("Notification" in window && Notification.permission === "granted") {
-        new Notification("Apna store — Naya Order!", { body: `${order.customer?.name || "Customer"} • ₹${order.total}` });
-      }
-    }
-
-    function stopOrderAlarm() {
-      if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
-      $("stopAlarmBtn").style.display = "none";
-    }
-
-    const $ = (id) => document.getElementById(id);
-    const toast = (msg) => {
-      const el = $("toast"); el.textContent = msg; el.style.display = "block";
-      clearTimeout(window._t); window._t = setTimeout(() => (el.style.display = "none"), 2600);
-    };
-
-    $("enableAlarmBtn").addEventListener("click", () => {
-      alarmAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (alarmAudioCtx.state === "suspended") alarmAudioCtx.resume();
-      alarmEnabled = true; playBeep();
-      $("enableAlarmBtn").textContent = "✅ Alarm Active";
-      if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
-      toast("Order Alarm ON!");
-    });
-    $("stopAlarmBtn").addEventListener("click", stopOrderAlarm);
-
-    const openModal = (id) => $(id).classList.add("open");
-    const closeModal = (id) => $(id).classList.remove("open");
-    document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => closeModal(b.dataset.close)));
 
     const normalizeKey = (name, unit = "") => `${name.trim().toLowerCase()}__${unit.trim().toLowerCase()}`;
 
@@ -474,4 +434,43 @@
     }
 
     function addToCart(id) {
-      const prod = state.products.find((p) => p.
+      const prod = state.products.find((p) => p.id === id);
+      if (!prod) return;
+      const ex = state.cart.find((i) => i.id === id);
+      if (ex) ex.qty += 1;
+      else state.cart.push({ id: prod.id, name: prod.name, unit: prod.unit, price: prod.price, qty: 1 });
+      localStorage.setItem("apna_cart", JSON.stringify(state.cart));
+      renderCartBar(); toast(`${prod.name} added`);
+    }
+
+    function renderCartBar() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      const total = state.cart.reduce((s, i) => s + i.qty * i.price, 0);
+      $("cartSummary").textContent = `Cart: ${count} items • ₹${total}`;
+      $("userSummary").textContent = state.currentUser ? `${state.currentUser.name} (${state.currentUser.phone || state.currentUser.email})` : "Not signed in";
+      $("userBanner").textContent = state.currentUser ? `Hi, ${state.currentUser.name}` : "Guest • Register before checkout";
+    }
+
+    // Render UI immediately so it never stays blank/stuck
+    renderCategories();
+    renderProducts();
+    renderCartBar();
+    $("searchInput").addEventListener("input", (e) => { state.search = e.target.value; renderProducts(); });
+
+    const openModal = (id) => $(id).classList.add("open");
+    const closeModal = (id) => $(id).classList.remove("open");
+    document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => closeModal(b.dataset.close)));
+
+    // Alarm + Vibration
+    let alarmAudioCtx = null, alarmInterval = null, alarmEnabled = false, ordersInitialized = false;
+    const knownOrderIds = new Set();
+
+    function playBeep() {
+      if (!alarmAudioCtx) return;
+      const osc = alarmAudioCtx.createOscillator();
+      const gain = alarmAudioCtx.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(880, alarmAudioCtx.currentTime);
+      gain.gain.setValueAtTime(0.25, alarmAudioCtx.currentTime);
+      osc.connect(gain); gain.connect(alarmAudioCtx.destination);
+      osc.start(); osc.stop(
