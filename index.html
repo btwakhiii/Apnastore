@@ -348,7 +348,7 @@
       <div class="account-card">
         <div style="font-weight:900; margin-bottom:6px;">Your information</div>
         <div class="acc-row" id="accAddrRow"><span>📍 Address book</span><span id="accAddrVal" class="muted" style="max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Add address ›</span></div>
-        <div class="acc-row" id="accAdminRow"><span>🔐 Partner / Admin panel</span><span id="accAdminStatus" class="muted">Sign in ›</span></div>
+        <div class="acc-row hidden" id="accAdminRow"><span>🔐 Partner / Admin panel</span><span id="accAdminStatus" class="muted">Active ›</span></div>
       </div>
     </section>
   </main>
@@ -504,14 +504,14 @@
     function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
     const CATEGORIES = [
-      { name: "All", icon: "🛍️", img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=300&q=80" },
-      { name: "Vegetables & Fruits", icon: "🥬", img: "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=300&q=80" },
-      { name: "Atta, Rice & Dal", icon: "🌾", img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=300&q=80" },
-      { name: "Oil & Masala", icon: "🫗", img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=300&q=80" },
-      { name: "Dairy & Bread", icon: "🥛", img: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=300&q=80" },
-      { name: "Snacks & Chips", icon: "🍟", img: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=300&q=80" },
-      { name: "Cold Drinks", icon: "🥤", img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=300&q=80" },
-      { name: "Fast Food", icon: "🍕", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=300&q=80" }
+      { name: "All", icon: "🛍️", img: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=300&q=80" },
+      { name: "Vegetables & Fruits", icon: "🥬", img: "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=300&q=80" },
+      { name: "Atta, Rice & Dal", icon: "🌾", img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=300&q=80" },
+      { name: "Oil & Masala", icon: "🫗", img: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=300&q=80" },
+      { name: "Dairy & Bread", icon: "🥛", img: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=300&q=80" },
+      { name: "Snacks & Chips", icon: "🍟", img: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=300&q=80" },
+      { name: "Cold Drinks", icon: "🥤", img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=300&q=80" },
+      { name: "Fast Food", icon: "🍕", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80" }
     ];
 
     function makeUniqueImg(label, sub, bg1, bg2, emoji) {
@@ -528,100 +528,213 @@
       return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
 
-    // Real photo URLs mapping
-    const REAL_PHOTOS = {
-      "pepsi": "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400&q=80",
-      "coca-cola": "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400&q=80",
-      "sprite": "https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?w=400&q=80",
-      "mountain dew": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400&q=80",
-      "fanta": "https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=400&q=80",
-      "mirinda": "https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=400&q=80",
-      "mango": "https://images.unsplash.com/photo-1546173159-315724a31696?w=400&q=80",
-      "orange": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&q=80",
-      "energy": "https://images.unsplash.com/photo-1622543925917-763c34d1a86e?w=400&q=80",
-      "red bull": "https://images.unsplash.com/photo-1622543925917-763c34d1a86e?w=400&q=80",
-      "water": "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400&q=80",
-      "soda": "https://images.unsplash.com/photo-1527661591475-527312dd65f5?w=400&q=80",
-      "potato": "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&q=80",
-      "onion": "https://images.unsplash.com/photo-1508747703725-719777637510?w=400&q=80",
-      "tomato": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400&q=80",
-      "cauliflower": "https://images.unsplash.com/photo-1568584711075-3d021a7c3ca3?w=400&q=80",
-      "cabbage": "https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?w=400&q=80",
-      "brinjal": "https://images.unsplash.com/photo-1615484477778-ca3b77940c25?w=400&q=80",
-      "capsicum": "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=400&q=80",
-      "chilli": "https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=400&q=80",
-      "spinach": "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400&q=80",
-      "carrot": "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=400&q=80",
-      "cucumber": "https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?w=400&q=80",
-      "ginger": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=400&q=80",
-      "garlic": "https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?w=400&q=80",
-      "lemon": "https://images.unsplash.com/photo-1590502593747-42a996133562?w=400&q=80",
-      "mushroom": "https://images.unsplash.com/photo-1504545102780-26774c1bb073?w=400&q=80",
-      "corn": "https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400&q=80",
-      "apple": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&q=80",
-      "banana": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400&q=80",
-      "atta": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&q=80",
-      "rice": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80",
-      "dal": "https://images.unsplash.com/photo-1585996746159-6b54c0b89217?w=400&q=80",
-      "rajma": "https://images.unsplash.com/photo-1551462147-ff29053bfc14?w=400&q=80",
-      "chana": "https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=400&q=80",
-      "oil": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&q=80",
-      "salt": "https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?w=400&q=80",
-      "masala": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&q=80",
-      "haldi": "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?w=400&q=80",
-      "ghee": "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=400&q=80",
-      "milk": "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400&q=80",
-      "butter": "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=400&q=80",
-      "paneer": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400&q=80",
-      "bread": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&q=80",
-      "dahi": "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&q=80",
-      "egg": "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=400&q=80",
-      "cheese": "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=400&q=80",
-      "bun": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&q=80",
-      "chips": "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=400&q=80",
-      "lay's": "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=400&q=80",
-      "noodles": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&q=80",
-      "maggi": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&q=80",
-      "oreo": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400&q=80",
-      "popcorn": "https://images.unsplash.com/photo-1578849278619-e73505e9610f?w=400&q=80",
-      "chocolate": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=400&q=80",
-      "kitkat": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=400&q=80",
-      "dairy milk": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=400&q=80",
-      "nachos": "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=400&q=80",
-      "pizza": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80",
-      "momos": "https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?w=400&q=80",
-      "burger": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80",
-      "wrap": "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&q=80",
-      "fries": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&q=80",
-      "pasta": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&q=80",
-      "coffee": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80",
-      "sandwich": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&q=80",
-      "garlic bread": "https://images.unsplash.com/photo-1573140247632-f8fd74997d5c?w=400&q=80"
+    // Distinct photo pool so adjacent/similar items don't repeat the same image
+    const PHOTO_POOL = [
+      "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1624517452488-04869289c4ca?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1622543925917-763c34d1a86e?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1568584711075-3d021a7c3ca3?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1615484477778-ca3b77940c25?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1588252303782-cb80119abd6d?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1590502593747-42a996133562?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1504545102780-26774c1bb073?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1585996746159-6b54c0b89217?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1551462147-ff29053bfc14?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1578849278619-e73505e9610f?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1573140247632-f8fd74997d5c?auto=format&fit=crop&w=400&q=80"
+    ];
+
+    const ITEM_PHOTO_MAP = {
+      "pepsi black can": PHOTO_POOL[0],
+      "pepsi regular bottle": PHOTO_POOL[9],
+      "pepsi diet can": PHOTO_POOL[8],
+      "coca-cola original can": PHOTO_POOL[1],
+      "coca-cola zero sugar": PHOTO_POOL[7],
+      "coca-cola pet bottle": PHOTO_POOL[52],
+      "mountain dew bottle": PHOTO_POOL[3],
+      "mountain dew can": PHOTO_POOL[2],
+      "sprite lime bottle": PHOTO_POOL[2],
+      "sprite zero can": PHOTO_POOL[23],
+      "thums up strong": PHOTO_POOL[5],
+      "limca lemon fizz": PHOTO_POOL[20],
+      "fanta orange drink": PHOTO_POOL[4],
+      "mirinda orange": PHOTO_POOL[6],
+      "7up nimbooz fizz": PHOTO_POOL[18],
+      "maaza mango drink": PHOTO_POOL[5],
+      "frooti mango tetrapack": PHOTO_POOL[37],
+      "slice mango drink": PHOTO_POOL[6],
+      "appy fizz apple": PHOTO_POOL[26],
+      "sting energy drink": PHOTO_POOL[7],
+      "red bull energy can": PHOTO_POOL[1],
+      "paper boat aamras": PHOTO_POOL[57],
+      "bisleri packaged water": PHOTO_POOL[8],
+      "tonic water club soda": PHOTO_POOL[9],
+
+      "aloo (potato)": PHOTO_POOL[10],
+      "pyaz (onion)": PHOTO_POOL[11],
+      "tamatar (desi tomato)": PHOTO_POOL[12],
+      "bhindi (ladyfinger)": PHOTO_POOL[18],
+      "gobhi (cauliflower)": PHOTO_POOL[13],
+      "patta gobhi (cabbage)": PHOTO_POOL[14],
+      "baingan (brinjal)": PHOTO_POOL[15],
+      "shimla mirch (capsicum)": PHOTO_POOL[16],
+      "hari mirch (green chilli)": PHOTO_POOL[17],
+      "palak (spinach)": PHOTO_POOL[18],
+      "methi (fenugreek leaves)": PHOTO_POOL[14],
+      "dhaniya (coriander bunch)": PHOTO_POOL[20],
+      "pudina (mint leaves)": PHOTO_POOL[23],
+      "gajar (carrot)": PHOTO_POOL[19],
+      "mooli (radish)": PHOTO_POOL[22],
+      "chukandar (beetroot)": PHOTO_POOL[12],
+      "lauki (bottle gourd)": PHOTO_POOL[20],
+      "karela (bitter gourd)": PHOTO_POOL[16],
+      "torai (ridge gourd)": PHOTO_POOL[13],
+      "kheera (cucumber)": PHOTO_POOL[20],
+      "arbi (colocasia)": PHOTO_POOL[10],
+      "kathal (jackfruit)": PHOTO_POOL[27],
+      "adrak (ginger)": PHOTO_POOL[21],
+      "lehsun (garlic)": PHOTO_POOL[22],
+      "nimbu (lemon)": PHOTO_POOL[23],
+      "mushroom button": PHOTO_POOL[24],
+      "sweet corn": PHOTO_POOL[25],
+      "kashmiri apple (seb)": PHOTO_POOL[26],
+      "nagpur orange": PHOTO_POOL[6],
+      "banana yelakki": PHOTO_POOL[27],
+
+      "aashirvaad shudh chakki atta": PHOTO_POOL[28],
+      "fortune chakki fresh atta": PHOTO_POOL[32],
+      "india gate basmati rice": PHOTO_POOL[29],
+      "daawat rozana gold rice": PHOTO_POOL[25],
+      "arhar / toor dal": PHOTO_POOL[30],
+      "chana dal": PHOTO_POOL[32],
+      "moong dal yellow": PHOTO_POOL[36],
+      "urad dal whole": PHOTO_POOL[31],
+      "masoor dal red": PHOTO_POOL[12],
+      "rajma chitra": PHOTO_POOL[31],
+      "kabuli chana": PHOTO_POOL[32],
+      "poha thick": PHOTO_POOL[28],
+      "sooji / rava": PHOTO_POOL[40],
+      "besan gram flour": PHOTO_POOL[36],
+      "tata sampann dalia": PHOTO_POOL[29],
+      "sabudana": PHOTO_POOL[22],
+      "maida all purpose flour": PHOTO_POOL[40],
+      "multigrain atta": PHOTO_POOL[30],
+      "kala chana": PHOTO_POOL[31],
+      "moth dal": PHOTO_POOL[32],
+
+      "fortune sunflower oil": PHOTO_POOL[33],
+      "dhara mustard oil (kachi ghani)": PHOTO_POOL[37],
+      "saffola gold blended oil": PHOTO_POOL[36],
+      "tata salt iodized": PHOTO_POOL[34],
+      "mdh kitchen king masala": PHOTO_POOL[35],
+      "everest garam masala": PHOTO_POOL[31],
+      "catch haldi powder": PHOTO_POOL[36],
+      "mdh deggi mirch": PHOTO_POOL[17],
+      "dhaniya powder": PHOTO_POOL[18],
+      "jeera whole cumin": PHOTO_POOL[35],
+      "rai mustard seeds": PHOTO_POOL[32],
+      "hing asafoetida": PHOTO_POOL[33],
+      "chana masala": PHOTO_POOL[30],
+      "pav bhaji masala": PHOTO_POOL[12],
+      "ghee cow pure": PHOTO_POOL[37],
+
+      "amul taaza toned milk": PHOTO_POOL[38],
+      "mother dairy full cream milk": PHOTO_POOL[41],
+      "amul butter pasteurized": PHOTO_POOL[37],
+      "amul fresh paneer": PHOTO_POOL[39],
+      "britannia brown bread": PHOTO_POOL[40],
+      "harvest gold white bread": PHOTO_POOL[59],
+      "amul masti dahi cup": PHOTO_POOL[41],
+      "farm eggs pack": PHOTO_POOL[42],
+      "cheese slices pack": PHOTO_POOL[43],
+      "burger buns": PHOTO_POOL[44],
+      "pav ladi": PHOTO_POOL[40],
+      "flavoured milk badam": PHOTO_POOL[57],
+
+      "bingo mad angles achaari": PHOTO_POOL[50],
+      "lay's india's magic masala": PHOTO_POOL[45],
+      "kurkure masala munch": PHOTO_POOL[55],
+      "haldiram bhujia sev": PHOTO_POOL[46],
+      "maggi 2-min masala noodles": PHOTO_POOL[46],
+      "dark fantasy choco fills": PHOTO_POOL[47],
+      "oreo original cream": PHOTO_POOL[47],
+      "hide & seek fab": PHOTO_POOL[49],
+      "act ii butter popcorn": PHOTO_POOL[48],
+      "dairy milk silk": PHOTO_POOL[49],
+      "kitkat 4 finger": PHOTO_POOL[47],
+      "nachos cheese dip combo": PHOTO_POOL[50],
+
+      "cheese burst pizza": PHOTO_POOL[51],
+      "steamed veg momos": PHOTO_POOL[52],
+      "crispy aloo tikki burger": PHOTO_POOL[53],
+      "paneer maharaja wrap": PHOTO_POOL[54],
+      "peri peri french fries": PHOTO_POOL[55],
+      "white sauce pasta": PHOTO_POOL[56],
+      "cold coffee frappe": PHOTO_POOL[57],
+      "veg hakka noodles": PHOTO_POOL[46],
+      "garlic bread sticks": PHOTO_POOL[59],
+      "paneer tikka sandwich": PHOTO_POOL[58]
     };
 
-    const CAT_FALLBACK_PHOTO = {
-      "Cold Drinks": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400&q=80",
-      "Vegetables & Fruits": "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=400&q=80",
-      "Atta, Rice & Dal": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80",
-      "Oil & Masala": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&q=80",
-      "Dairy & Bread": "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400&q=80",
-      "Snacks & Chips": "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=400&q=80",
-      "Fast Food": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80"
-    };
-
-    function getRealPhotoUrl(name, category) {
-      const low = name.toLowerCase();
-      for (const [key, url] of Object.entries(REAL_PHOTOS)) {
-        if (low.includes(key)) return url;
-      }
-      return CAT_FALLBACK_PHOTO[category] || "https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80";
+    function getDistinctPhoto(name, index) {
+      const key = String(name).toLowerCase().trim();
+      if (ITEM_PHOTO_MAP[key]) return ITEM_PHOTO_MAP[key];
+      return PHOTO_POOL[index % PHOTO_POOL.length];
     }
 
     function buildCatalog() {
       const items = [];
-      let idx = 1;
+      let idx = 0;
       const pushItem = (cat, name, unit, price, mrp, cost, emoji, c1, c2, desc) => {
-        const id = "apna_" + (idx++) + "_" + name.toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 14);
+        const id = "apna_" + (idx + 1) + "_" + name.toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 14);
         items.push({
           id,
           name,
@@ -633,12 +746,12 @@
           stock: 30,
           rating: (4.4 + ((idx % 6) * 0.1)).toFixed(1),
           desc,
-          image: getRealPhotoUrl(name, cat),
+          image: getDistinctPhoto(name, idx),
           fallbackImg: makeUniqueImg(name, unit, c1, c2, emoji)
         });
+        idx++;
       };
 
-      // COLD DRINKS
       const coldDrinks = [
         ["Pepsi Black Can", "300 ml", 40, 40, 30, "🥤", "#0f172a", "#1e3a8a"],
         ["Pepsi Regular Bottle", "750 ml", 45, 48, 34, "🍾", "#1d4ed8", "#0284c7"],
@@ -667,7 +780,6 @@
       ];
       coldDrinks.forEach(([n, u, p, m, c, e, c1, c2]) => pushItem("Cold Drinks", n, u, p, m, c, e, c1, c2, `${n} chilled doorstep delivery.`));
 
-      // VEGETABLES & FRUITS
       const vegs = [
         ["Aloo (Potato)", "1 kg", 32, 38, 22, "🥔", "#92400e", "#d97706"],
         ["Pyaz (Onion)", "1 kg", 49, 63, 35, "🧅", "#7e22ce", "#c084fc"],
@@ -702,7 +814,6 @@
       ];
       vegs.forEach(([n, u, p, m, c, e, c1, c2]) => pushItem("Vegetables & Fruits", n, u, p, m, c, e, c1, c2, `Fresh farm ${n} delivered in 12 mins.`));
 
-      // ATTA, RICE & DAL
       const grains = [
         ["Aashirvaad Shudh Chakki Atta", "5 kg", 245, 290, 210, "🌾", "#b45309", "#fbbf24"],
         ["Fortune Chakki Fresh Atta", "10 kg", 460, 520, 395, "🌾", "#92400e", "#f59e0b"],
@@ -727,7 +838,6 @@
       ];
       grains.forEach(([n, u, p, m, c, e, c1, c2]) => pushItem("Atta, Rice & Dal", n, u, p, m, c, e, c1, c2, `${n} pantry pack.`));
 
-      // OIL & MASALA
       const oilMasala = [
         ["Fortune Sunflower Oil", "1 L", 148, 175, 125, "🫗", "#ca8a04", "#fde047"],
         ["Dhara Mustard Oil (Kachi Ghani)", "1 L", 162, 188, 136, "🛢️", "#a16207", "#eab308"],
@@ -747,7 +857,6 @@
       ];
       oilMasala.forEach(([n, u, p, m, c, e, c1, c2]) => pushItem("Oil & Masala", n, u, p, m, c, e, c1, c2, `${n} authentic kitchen essential.`));
 
-      // DAIRY & BREAD
       const dairy = [
         ["Amul Taaza Toned Milk", "500 ml", 28, 30, 25, "🥛", "#1d4ed8", "#93c5fd"],
         ["Mother Dairy Full Cream Milk", "1 L", 68, 70, 60, "🐄", "#0369a1", "#e0f2fe"],
@@ -764,7 +873,6 @@
       ];
       dairy.forEach(([n, u, p, m, c, e, c1, c2]) => pushItem("Dairy & Bread", n, u, p, m, c, e, c1, c2, `Chilled ${n} fresh stock.`));
 
-      // SNACKS & CHIPS
       const snacks = [
         ["Bingo Mad Angles Achaari", "56 g", 19, 20, 14, "🔺", "#dc2626", "#facc15"],
         ["Lay's India's Magic Masala", "50 g", 20, 20, 15, "🥔", "#0284c7", "#38bdf8"],
@@ -781,7 +889,6 @@
       ];
       snacks.forEach(([n, u, p, m, c, e, c1, c2]) => pushItem("Snacks & Chips", n, u, p, m, c, e, c1, c2, `Crunchy ${n} snack pack.`));
 
-      // FAST FOOD
       const fastFood = [
         ["Cheese Burst Pizza", "Medium", 199, 249, 120, "🍕", "#dc2626", "#f59e0b"],
         ["Steamed Veg Momos", "8 pcs", 80, 100, 45, "🥟", "#ea580c", "#fde047"],
@@ -802,7 +909,7 @@
     const DEFAULT_PRODUCTS = buildCatalog();
 
     const state = {
-      products: loadJSON("apna_v4_products", DEFAULT_PRODUCTS),
+      products: loadJSON("apna_v5_products", DEFAULT_PRODUCTS),
       orders: [],
       customers: loadJSON("apna_v3_customers", []),
       cart: loadJSON("apna_v3_cart", []),
@@ -837,7 +944,13 @@
         });
       } catch (e) {}
     }
-    function startOrderRing() { playBeep(); $("stopRingBtn").classList.remove("hidden"); clearInterval(ringInterval); ringInterval = setInterval(playBeep, 1400); }
+    function startOrderRing() {
+      if (!state.isPartnerAdmin) return;
+      playBeep();
+      $("stopRingBtn").classList.remove("hidden");
+      clearInterval(ringInterval);
+      ringInterval = setInterval(playBeep, 1400);
+    }
     function stopOrderRing() { clearInterval(ringInterval); ringInterval = null; $("stopRingBtn").classList.add("hidden"); }
     $("enableRingBtn").addEventListener("click", () => { playBeep(); $("enableRingBtn").textContent = "✅ Ring Active"; toast("Order Ring ON"); });
     $("stopRingBtn").addEventListener("click", stopOrderRing);
@@ -946,6 +1059,9 @@
       $("accPhone").textContent = state.user ? `${state.user.phone}${state.user.email ? " • " + state.user.email : ""}` : "Not registered yet";
       $("accAddrVal").textContent = state.user && state.user.address ? state.user.address : "Add address ›";
       $("accAdminStatus").textContent = state.isPartnerAdmin ? "Active ›" : "Sign in ›";
+      if ($("accAdminRow")) {
+        $("accAdminRow").classList.toggle("hidden", !state.isPartnerAdmin);
+      }
     }
 
     function switchView(v) {
@@ -1032,7 +1148,7 @@
 
         state.cart = []; saveJSON("apna_v3_cart", state.cart);
         renderHeader(); renderCart(); renderHome(); closeSheet("cartModal");
-        startOrderRing(); toast(`🔔 Order #${orderCode} placed!`);
+        toast(`✅ Order #${orderCode} placed!`);
       } catch (err) {
         toast("Order sync error: " + err.message);
       }
@@ -1077,13 +1193,13 @@
           const pct = p.price > 0 ? Math.round((margin / p.price) * 100) : 0;
           return `<div class="box row"><div style="display:flex;align-items:center;gap:10px;"><img src="${p.image}" style="width:48px;height:48px;object-fit:cover;border-radius:8px;" onerror="if(this.dataset.fb){return;} this.dataset.fb='1'; this.src='${p.fallbackImg || ""}';" /><div><strong>${p.name}</strong><div class="muted">${p.unit} • Stock ${p.stock}</div><div style="font-size:0.78rem;color:var(--green);font-weight:800;">Sell ₹${p.price} | Cost ₹${p.cost||0} | Margin ₹${margin} (${pct}%)</div></div></div><button class="btn red" data-delprod="${p.id}">Delete</button></div>`;
         }).join("");
-        body.querySelectorAll("[data-delprod]").forEach((b) => b.addEventListener("click", () => { state.products = state.products.filter((x)=>x.id!==b.dataset.delprod); saveJSON("apna_v4_products", state.products); renderHome(); renderAdmin(); toast("Deleted!"); }));
+        body.querySelectorAll("[data-delprod]").forEach((b) => b.addEventListener("click", () => { state.products = state.products.filter((x)=>x.id!==b.dataset.delprod); saveJSON("apna_v5_products", state.products); renderHome(); renderAdmin(); toast("Deleted!"); }));
       } else if (state.adminTab === "add") {
         body.innerHTML = `<form id="addProdForm" style="display:grid;gap:8px;"><input id="pName" placeholder="Product Name *" required /><input id="pUnit" placeholder="Unit *" required /><select id="pCat">${CATEGORIES.slice(1).map((c)=>`<option>${c.name}</option>`).join("")}</select><div class="row" style="flex-wrap:nowrap;"><input id="pPrice" type="number" placeholder="Sell ₹ *" required /><input id="pMrp" type="number" placeholder="MRP ₹" /></div><div class="row" style="flex-wrap:nowrap;"><input id="pCost" type="number" placeholder="Cost ₹ *" required /><input id="pStock" type="number" placeholder="Stock" value="20" required /></div><input id="pImg" placeholder="Image URL (https://...)" required /><textarea id="pDesc" rows="2" placeholder="Description"></textarea><button class="btn green" type="submit">+ Add Product</button></form>`;
         $("addProdForm").addEventListener("submit", (e) => {
           e.preventDefault();
           state.products.unshift({ id:"p_"+Date.now(), name:$("pName").value.trim(), unit:$("pUnit").value.trim(), category:$("pCat").value, price:Number($("pPrice").value), mrp:Number($("pMrp").value||$("pPrice").value), cost:Number($("pCost").value), stock:Number($("pStock").value||20), image:$("pImg").value.trim(), desc:$("pDesc").value.trim(), rating:"4.7" });
-          saveJSON("apna_v4_products", state.products); renderHome(); toast("Item added!"); state.adminTab="products"; renderAdmin();
+          saveJSON("apna_v5_products", state.products); renderHome(); toast("Item added!"); state.adminTab="products"; renderAdmin();
         });
       } else {
         body.innerHTML = state.customers.length ? state.customers.map((c) => `<div class="box"><strong>${c.name}</strong><div class="muted">📞 ${c.phone} • 📍 ${c.address}</div>${contactLinks(c,"",0)}</div>`).join("") : `<p class="muted">No customers yet.</p>`;
@@ -1103,7 +1219,7 @@
           return { docId: d.id, id: data.orderCode || d.id, ...data };
         });
         if ($("adminModal").classList.contains("open")) renderAdmin();
-        if (initialSnapshotDone && state.orders.length > prevLen) {
+        if (initialSnapshotDone && state.isPartnerAdmin && state.orders.length > prevLen) {
           startOrderRing();
           toast("🔔 Naya order aaya!");
         }
