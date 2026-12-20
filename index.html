@@ -2,1605 +2,825 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Apna store — 12 Min Express</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ["Inter", "system-ui", "-apple-system", "sans-serif"] },
-          colors: {
-            forest: "#0B6B3A",
-            forestDark: "#064A28",
-            emeraldMint: "#16A34A",
-            amberBadge: "#FBBF24",
-            surface: "#F6F8F7"
-          }
-        }
-      }
-    };
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apna store — Quick Commerce</title>
   <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-2: #f97316;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
       margin: 0;
-      padding: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      user-select: none;
+      cursor: pointer;
+    }
+    .brand span { color: var(--accent); }
+    .sync-pill {
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .sync-pill.live { color: #86efac; border-color: #166534; background: rgba(22,101,52,0.22); }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .btn.primary { background: var(--accent); color: #052e16; border-color: transparent; }
+    .btn.warn { background: var(--accent-2); color: #fff; border-color: transparent; }
+    .btn.danger { background: var(--danger); color: #fff; border-color: transparent; }
+    .container { max-width: 980px; margin: 0 auto; padding: 14px; }
+    .bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.84rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.active { background: var(--accent); color: #052e16; border-color: transparent; font-weight: 700; }
+    input, select, textarea {
       width: 100%;
-      min-height: 100dvh;
-      background: #E8EFEA;
-      color: #0F172A;
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.92rem;
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Splash Screen Animations */
-    @keyframes waveSlide {
-      0% { transform: translateY(28%) scaleY(1.08); opacity: 0.4; }
-      100% { transform: translateY(0%) scaleY(1); opacity: 1; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
     }
-    @keyframes floatLogo {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-7px) scale(1.03); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
     }
-    @keyframes shimmerSweep {
-      0% { transform: translateX(-140%); }
-      100% { transform: translateX(220%); }
+    .meta { color: var(--muted); font-size: 0.8rem; }
+    .price { font-size: 1.05rem; font-weight: 800; color: #4ade80; }
+    .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+    .cart-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: #020617;
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 35;
     }
-    @keyframes progressFill {
-      0% { width: 0%; }
-      100% { width: 100%; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
     }
-    .splash-wave { animation: waveSlide 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .splash-float { animation: floatLogo 2.2s ease-in-out infinite; }
-    .shimmer-bar { animation: shimmerSweep 1.8s ease-in-out infinite; }
-    .progress-bar-fill { animation: progressFill 1.9s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
-
-    /* Toast */
-    @keyframes toastPop {
-      0% { opacity: 0; transform: translate(-50%, 14px); }
-      15% { opacity: 1; transform: translate(-50%, 0); }
-      85% { opacity: 1; transform: translate(-50%, 0); }
-      100% { opacity: 0; transform: translate(-50%, 10px); }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
     }
-    .toast-anim { animation: toastPop 2.2s ease forwards; }
-
-    /* Sheet reveal */
-    @keyframes sheetUp {
-      from { transform: translateY(100%); opacity: 0.6; }
-      to { transform: translateY(0); opacity: 1; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+    .list-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
     }
-    .sheet-up { animation: sheetUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .toast {
+      position: fixed;
+      top: 68px;
+      right: 14px;
+      background: #14532d;
+      color: #dcfce7;
+      border: 1px solid #22c55e;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      display: none;
+      z-index: 70;
+    }
   </style>
 </head>
 <body>
-  <!-- Splash Screen (Non-blocking with Skip + Safe Timeout) -->
-  <div id="splashScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-between bg-gradient-to-b from-forestDark via-forest to-emeraldMint text-white px-6 py-10 select-none">
-    <div class="w-full flex justify-end">
-      <button type="button" onclick="dismissSplash()" class="rounded-full bg-white/15 hover:bg-white/25 px-3.5 py-1.5 text-xs font-semibold backdrop-blur-sm transition">
-        Skip
-      </button>
+  <header>
+    <div id="brandHeader" class="brand" title="Tap 7 times for Admin">Apna <span>store</span></div>
+    <div class="row">
+      <div id="syncStatus" class="sync-pill">Syncing...</div>
+      <button id="authBtn" class="btn">Account</button>
     </div>
+  </header>
 
-    <div class="flex flex-col items-center text-center splash-wave">
-      <div class="splash-float relative mb-5 flex h-24 w-24 items-center justify-center rounded-3xl bg-white text-forest shadow-2xl shadow-black/25">
-        <svg class="h-12 w-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <path d="M16 10a4 4 0 0 1-8 0" />
-        </svg>
-        <span class="absolute -bottom-2 rounded-full bg-amberBadge px-2.5 py-0.5 text-[10px] font-black text-slate-950 shadow">
-          12 MIN
-        </span>
-      </div>
+  <div id="toast" class="toast"></div>
 
-      <h1 class="text-3xl font-black tracking-tight">Apna store</h1>
-      <p class="mt-1.5 text-sm text-emerald-100 font-medium">Fresh groceries, hot fast food &amp; chilled drinks</p>
-
-      <div class="relative mt-4 overflow-hidden rounded-full bg-black/20 border border-white/25 px-4 py-1.5 text-xs font-extrabold tracking-wider text-amberBadge">
-        <span class="relative z-10">12 MIN EXPRESS</span>
-        <span class="shimmer-bar pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/40 to-transparent"></span>
+  <main class="container">
+    <div class="bar">
+      <div class="cats" id="catChips"></div>
+      <div style="flex:1; min-width:190px; max-width:280px;">
+        <input id="searchInput" type="search" placeholder="Search grocery, momos, pizza, cola..." />
       </div>
     </div>
+    <div id="productGrid" class="grid"></div>
+  </main>
 
-    <div class="w-full max-w-xs space-y-2">
-      <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/20">
-        <div class="progress-bar-fill h-full rounded-full bg-amberBadge"></div>
-      </div>
-      <p class="text-center text-[11px] text-emerald-100/90">Preparing your local aisle...</p>
+  <div class="cart-bar">
+    <div>
+      <div id="cartSummary" style="font-weight:700;">Cart: 0 items</div>
+      <div id="userSummary" class="meta">Not signed in</div>
+    </div>
+    <div class="row">
+      <button id="ordersBtn" class="btn">My Orders</button>
+      <button id="openCartBtn" class="btn primary">Checkout</button>
     </div>
   </div>
 
-  <!-- Main App Shell (Full-bleed mobile, centered frame on desktop) -->
-  <div class="mx-auto flex min-h-[100dvh] w-full max-w-[460px] flex-col bg-surface shadow-2xl relative">
-    <!-- Sticky Emerald Header (No address line, no visible admin lock icon) -->
-    <header class="sticky top-0 z-30 bg-gradient-to-r from-forestDark via-forest to-emeraldMint text-white px-4 pt-3.5 pb-3.5 shadow-md">
-      <div class="flex items-center justify-between gap-2">
-        <button
-          id="brandSecretTrigger"
-          type="button"
-          onclick="handleBrandTap()"
-          class="flex items-center gap-2.5 text-left focus:outline-none select-none"
-          aria-label="Apna store"
-        >
-          <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-white text-forest shadow-sm">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <path d="M16 10a4 4 0 0 1-8 0" />
-            </svg>
-          </span>
-          <div>
-            <div class="text-lg font-black leading-none tracking-tight">Apna store</div>
-            <div class="mt-1 inline-flex items-center gap-1 rounded-full bg-amberBadge px-2 py-0.5 text-[10px] font-black text-slate-950">
-              <span>12 MIN EXPRESS</span>
-            </div>
-          </div>
-        </button>
-
-        <button
-          id="headerAuthBtn"
-          type="button"
-          onclick="openAuthModal('login')"
-          class="rounded-full bg-white/15 hover:bg-white/25 border border-white/25 px-3 py-1.5 text-xs font-bold transition whitespace-nowrap"
-        >
-          Login / Sign up
-        </button>
+  <!-- Auth / Account Modal -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="row">
+        <h3 style="margin:0;">Account & Registration</h3>
+        <button class="btn" data-close="authModal">✕</button>
       </div>
-
-      <!-- Search Bar -->
-      <div class="mt-3 relative">
-        <svg class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <circle cx="11" cy="11" r="8" />
-          <line x1="21" y1="21" x2="16.65" y2="16.65" />
-        </svg>
-        <input
-          id="globalSearchInput"
-          type="search"
-          oninput="handleSearch(this.value)"
-          placeholder="Search chowmin, momos, pizza, cola, can..."
-          class="w-full rounded-2xl bg-white py-2.5 pl-10 pr-9 text-sm text-slate-900 placeholder:text-slate-400 shadow-inner focus:outline-none focus:ring-2 focus:ring-amberBadge"
-        />
-        <button
-          id="clearSearchBtn"
-          type="button"
-          onclick="clearSearch()"
-          class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full bg-slate-100 p-1 text-slate-500 hover:text-slate-800"
-          aria-label="Clear search"
-        >
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
+      <p class="meta">Registration/login is required before checkout. Profiles & login audits sync to Firestore.</p>
+      <div class="tabs">
+        <button id="tabRegister" class="btn primary">Register / Login</button>
+        <button id="googleSignInBtn" class="btn warn">Google Sign-In</button>
       </div>
-    </header>
-
-    <!-- Main Tab Views -->
-    <main class="flex-1 pb-24">
-      <!-- HOME TAB -->
-      <section id="tab-home" class="space-y-5 p-4">
-        <!-- Hero Banner -->
-        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-forestDark via-forest to-emeraldMint p-5 text-white shadow-lg">
-          <div class="relative z-10 max-w-[78%]">
-            <span class="inline-block rounded-full bg-amberBadge px-2.5 py-0.5 text-[10px] font-black text-slate-950 uppercase tracking-wide">
-              Fast Delivery • COD &amp; UPI
-            </span>
-            <h2 class="mt-2 text-2xl font-black leading-tight">Superstore &amp; Hot Kitchen</h2>
-            <p class="mt-1 text-xs text-emerald-100">Free delivery on orders above ₹199. Chilled cans &amp; family bottles.</p>
-            <button
-              type="button"
-              onclick="selectCategoryAndOpenAisles('Fast Food')"
-              class="mt-3.5 inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-forest shadow active:scale-95 transition"
-            >
-              <span>Shop Fast Food</span>
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
-          <div class="pointer-events-none absolute -right-6 -bottom-6 h-32 w-32 rounded-full bg-white/10"></div>
-          <div class="pointer-events-none absolute right-4 top-4 h-16 w-16 rounded-full bg-amberBadge/20"></div>
-        </div>
-
-        <!-- Shop by Category -->
-        <div>
-          <div class="mb-2.5 flex items-center justify-between">
-            <h3 class="text-sm font-black text-slate-900">Shop by Category</h3>
-            <button type="button" onclick="selectCategoryAndOpenAisles('All')" class="text-xs font-bold text-forest">
-              See All →
-            </button>
-          </div>
-          <div id="homeCategoriesRow" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
-        </div>
-
-        <!-- Lightning Deals -->
-        <div>
-          <div class="mb-2.5 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <h3 class="text-sm font-black text-slate-900">Lightning Deals</h3>
-              <span class="rounded-md bg-rose-100 px-1.5 py-0.5 text-[10px] font-black text-rose-700">HOT</span>
-            </div>
-            <button type="button" onclick="selectCategoryAndOpenAisles('All')" class="text-xs font-bold text-forest">
-              View All →
-            </button>
-          </div>
-          <div id="lightningDealsGrid" class="grid grid-cols-2 gap-3"></div>
-        </div>
-
-        <!-- All Products Grid -->
-        <div>
-          <div class="mb-2.5 flex items-center justify-between">
-            <h3 id="homeCatalogHeading" class="text-sm font-black text-slate-900">Fresh Picks</h3>
-            <span id="homeCatalogCount" class="text-xs font-semibold text-slate-500"></span>
-          </div>
-          <div id="homeAllProductsGrid" class="grid grid-cols-2 gap-3"></div>
-        </div>
-      </section>
-
-      <!-- AISLES TAB -->
-      <section id="tab-aisles" class="hidden space-y-3 p-4">
-        <div class="sticky top-[118px] z-20 -mx-4 bg-surface/95 backdrop-blur px-4 py-2.5 border-b border-slate-200/70">
-          <div id="aislesFilterChips"></div>
-        </div>
-        <div class="flex items-center justify-between pt-1">
-          <h2 id="aislesHeading" class="text-base font-black text-slate-900">Aisles</h2>
-          <span id="aislesCountLabel" class="text-xs font-bold text-slate-500">0 items</span>
-        </div>
-        <div id="aislesProductsGrid" class="grid grid-cols-2 gap-3"></div>
-      </section>
-
-      <!-- ORDERS TAB -->
-      <section id="tab-orders" class="hidden space-y-3 p-4">
-        <div class="flex items-center justify-between">
-          <h2 class="text-base font-black text-slate-900">My Orders</h2>
-          <span id="ordersCountBadge" class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-forest">0</span>
-        </div>
-        <div id="ordersListContainer" class="space-y-3"></div>
-      </section>
-
-      <!-- CART & CHECKOUT TAB -->
-      <section id="tab-cart" class="hidden space-y-4 p-4">
-        <div class="rounded-2xl bg-white p-3.5 shadow-sm border border-slate-100">
-          <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
-            <span id="freeDeliveryText">Add ₹199 for FREE delivery</span>
-            <span id="freeDeliveryPct" class="text-forest">0%</span>
-          </div>
-          <div class="h-2 w-full overflow-hidden rounded-full bg-slate-100">
-            <div id="freeDeliveryBar" class="h-full rounded-full bg-emeraldMint transition-all duration-300" style="width:0%"></div>
-          </div>
-        </div>
-
-        <div id="cartItemsContainer" class="space-y-2.5"></div>
-
-        <!-- Checkout Form -->
-        <form id="checkoutForm" onsubmit="placeOrder(event)" class="rounded-2xl bg-white p-4 shadow-sm border border-slate-100 space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-black text-slate-900">Delivery &amp; Checkout</h3>
-            <span id="checkoutAuthStatus" class="text-[11px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">Login Required</span>
-          </div>
-
-          <div id="checkoutLoginNotice" class="rounded-xl bg-amber-50 border border-amber-200 p-3 flex items-center justify-between gap-2">
-            <p class="text-xs font-semibold text-amber-900">Please login or sign up to place an order.</p>
-            <button type="button" onclick="openAuthModal('login', true)" class="shrink-0 rounded-lg bg-forest px-3 py-1.5 text-xs font-bold text-white">
-              Login
-            </button>
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Full Name *</label>
-            <input id="chkName" type="text" required placeholder="Enter customer name" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-forest focus:bg-white focus:outline-none" />
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Phone Number *</label>
-            <input id="chkPhone" type="tel" required placeholder="10-digit mobile number" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-forest focus:bg-white focus:outline-none" />
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <label class="text-[11px] font-bold text-slate-600">Delivery Location / Address *</label>
-              <button type="button" onclick="fillGPSLocation()" class="text-[11px] font-extrabold text-forest hover:underline">
-                Use GPS
-              </button>
-            </div>
-            <textarea id="chkAddress" rows="2" required placeholder="House/Flat, street, landmark, city" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-forest focus:bg-white focus:outline-none"></textarea>
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Payment Method</label>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" id="payBtnCOD" onclick="setPaymentMethod('COD')" class="rounded-xl border-2 border-forest bg-emerald-50 py-2 text-xs font-black text-forest">
-                Cash on Delivery
-              </button>
-              <button type="button" id="payBtnUPI" onclick="setPaymentMethod('UPI')" class="rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700">
-                UPI / Online
-              </button>
-            </div>
-          </div>
-
-          <div class="border-t border-slate-100 pt-3 space-y-1.5 text-xs">
-            <div class="flex justify-between text-slate-600"><span>Items Subtotal</span><span id="billSubtotal">₹0</span></div>
-            <div class="flex justify-between text-slate-600"><span>Delivery Fee</span><span id="billDelivery">₹29</span></div>
-            <div class="flex justify-between text-sm font-black text-slate-900 pt-1 border-t border-slate-100"><span>Total Payable</span><span id="billTotal">₹0</span></div>
-          </div>
-
-          <button id="placeOrderBtn" type="submit" class="w-full rounded-2xl bg-forest hover:bg-forestDark py-3 text-sm font-black text-white shadow-md active:scale-[0.99] transition">
-            Place Order
-          </button>
-        </form>
-      </section>
-
-      <!-- ACCOUNT TAB -->
-      <section id="tab-account" class="hidden space-y-4 p-4">
-        <div id="accountCard" class="rounded-2xl bg-white p-4 shadow-sm border border-slate-100"></div>
-        <div class="rounded-2xl bg-white p-4 shadow-sm border border-slate-100 space-y-2.5">
-          <h3 class="text-sm font-black text-slate-900">Saved Wishlist</h3>
-          <div id="wishlistContainer" class="grid grid-cols-2 gap-2.5"></div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Bottom Navigation Bar -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 z-30 w-full max-w-[460px] bg-white/95 backdrop-blur border-t border-slate-200 px-2 py-1.5 grid grid-cols-5 gap-1">
-      <button type="button" data-nav="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center justify-center rounded-xl py-1.5 text-[10px] font-bold text-forest bg-emerald-50">
-        <svg class="h-5 w-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        <span>Home</span>
-      </button>
-      <button type="button" data-nav="aisles" onclick="switchTab('aisles')" class="nav-btn flex flex-col items-center justify-center rounded-xl py-1.5 text-[10px] font-bold text-slate-500">
-        <svg class="h-5 w-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        <span>Aisles</span>
-      </button>
-      <button type="button" data-nav="orders" onclick="switchTab('orders')" class="nav-btn flex flex-col items-center justify-center rounded-xl py-1.5 text-[10px] font-bold text-slate-500">
-        <svg class="h-5 w-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        <span>Orders</span>
-      </button>
-      <button type="button" data-nav="cart" onclick="switchTab('cart')" class="nav-btn relative flex flex-col items-center justify-center rounded-xl py-1.5 text-[10px] font-bold text-slate-500">
-        <span id="cartBadge" class="hidden absolute right-2.5 top-0.5 min-w-[17px] rounded-full bg-rose-600 px-1 text-[9px] font-black text-white text-center">0</span>
-        <svg class="h-5 w-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-        <span>Cart</span>
-      </button>
-      <button type="button" data-nav="account" onclick="switchTab('account')" class="nav-btn flex flex-col items-center justify-center rounded-xl py-1.5 text-[10px] font-bold text-slate-500">
-        <svg class="h-5 w-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span>Account</span>
-      </button>
-    </nav>
-  </div>
-
-  <!-- Product Detail Bottom Sheet -->
-  <div id="detailModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/55 backdrop-blur-[1px]">
-    <div class="sheet-up w-full max-w-[460px] max-h-[88dvh] overflow-y-auto rounded-t-3xl bg-white p-5 space-y-4">
-      <div class="flex items-center justify-between">
-        <span id="detailPackBadge" class="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-extrabold text-forest"></span>
-        <button type="button" onclick="closeDetailModal()" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">Close</button>
-      </div>
-      <img id="detailImg" src="" alt="" onerror="applyImageFallback(this)" class="h-52 w-full rounded-2xl object-cover bg-slate-100" />
-      <div>
-        <div class="flex items-start justify-between gap-2">
-          <h3 id="detailTitle" class="text-xl font-black text-slate-900"></h3>
-          <span id="detailRating" class="rounded-lg bg-amber-50 px-2 py-0.5 text-xs font-extrabold text-amber-800">★ 4.8</span>
-        </div>
-        <div class="mt-1 flex items-center gap-2 text-xs text-slate-500">
-          <span id="detailCategory" class="font-bold text-forest"></span>
-          <span>•</span>
-          <span id="detailUnit"></span>
-        </div>
-        <div class="mt-2 flex items-baseline gap-2">
-          <span id="detailPrice" class="text-2xl font-black text-slate-900"></span>
-          <span id="detailMrp" class="text-sm text-slate-400 line-through"></span>
-          <span id="detailDiscount" class="rounded-md bg-rose-100 px-1.5 py-0.5 text-[11px] font-extrabold text-rose-700"></span>
-        </div>
-      </div>
-      <p id="detailDesc" class="text-sm leading-relaxed text-slate-600"></p>
-      <div id="detailSpecs" class="rounded-xl bg-slate-50 border border-slate-200/70 p-3 text-xs font-medium text-slate-700"></div>
-      <div class="flex items-center gap-3 pt-1">
-        <div class="flex items-center rounded-xl border border-slate-200 bg-slate-50">
-          <button type="button" onclick="changeDetailQty(-1)" class="px-3.5 py-2.5 text-base font-black text-slate-700">−</button>
-          <span id="detailQty" class="px-3 text-sm font-black text-slate-900">1</span>
-          <button type="button" onclick="changeDetailQty(1)" class="px-3.5 py-2.5 text-base font-black text-slate-700">+</button>
-        </div>
-        <button id="detailAddBtn" type="button" onclick="addFromDetail()" class="flex-1 rounded-2xl bg-forest hover:bg-forestDark py-3 text-sm font-black text-white shadow">
-          Add to Cart
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Auth Modal (Phone / Email Login & Sign Up) -->
-  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
-    <div class="w-full max-w-[400px] rounded-3xl bg-white p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 id="authTitle" class="text-lg font-black text-slate-900">Login to Apna store</h3>
-          <p class="text-xs text-slate-500">Use your phone number or email</p>
-        </div>
-        <button type="button" onclick="closeAuthModal()" class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600">✕</button>
-      </div>
-
-      <div class="grid grid-cols-2 rounded-xl bg-slate-100 p-1 text-xs font-bold">
-        <button type="button" id="authTabLogin" onclick="switchAuthMode('login')" class="rounded-lg bg-white py-2 text-slate-900 shadow-sm">Login</button>
-        <button type="button" id="authTabSignup" onclick="switchAuthMode('signup')" class="rounded-lg py-2 text-slate-600">Sign Up</button>
-      </div>
-
-      <form id="authForm" onsubmit="submitAuth(event)" class="space-y-3">
-        <div id="authNameWrap" class="hidden">
-          <label class="block text-[11px] font-bold text-slate-600 mb-1">Full Name *</label>
-          <input id="authName" type="text" placeholder="Your full name" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-forest focus:outline-none" />
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-slate-600 mb-1">Phone Number or Email *</label>
-          <input id="authContact" type="text" required placeholder="e.g. 9876543210 or name@mail.com" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-forest focus:outline-none" />
-        </div>
-        <div id="authAddressWrap" class="hidden">
-          <label class="block text-[11px] font-bold text-slate-600 mb-1">Default Address (optional)</label>
-          <input id="authAddress" type="text" placeholder="Flat / Street / Area" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-forest focus:outline-none" />
-        </div>
-        <button type="submit" id="authSubmitBtn" class="w-full rounded-2xl bg-forest py-3 text-sm font-black text-white shadow">
-          Continue
-        </button>
+      <form id="authForm" style="display:grid; gap:10px;">
+        <input id="authName" placeholder="Full Name *" required />
+        <input id="authPhone" placeholder="Phone Number (10 digits) *" required />
+        <input id="authEmail" type="email" placeholder="Email Address *" required />
+        <textarea id="authAddress" rows="2" placeholder="Delivery Address *" required></textarea>
+        <button class="btn primary" type="submit">Save & Continue</button>
       </form>
+      <div id="currentUserBox" style="margin-top:12px;"></div>
     </div>
   </div>
 
-  <!-- Hidden Admin PIN Modal (PIN: 8285) -->
-  <div id="adminPinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
-    <div class="w-full max-w-[340px] rounded-3xl bg-slate-900 text-white p-5 border border-slate-700 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-black">Owner Access</h3>
-        <button type="button" onclick="closeAdminPinModal()" class="rounded-full bg-slate-800 px-2.5 py-1 text-xs text-slate-300">✕</button>
+  <!-- Cart & Checkout Modal -->
+  <div id="cartModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="row">
+        <h3 style="margin:0;">Cart & Checkout</h3>
+        <button class="btn" data-close="cartModal">✕</button>
       </div>
-      <form onsubmit="verifyAdminPin(event)" class="space-y-3">
-        <input
-          id="adminPinInput"
-          type="password"
-          inputmode="numeric"
-          maxlength="6"
-          required
-          placeholder="Enter PIN"
-          class="w-full rounded-xl bg-slate-800 border border-slate-600 px-3.5 py-2.5 text-center text-lg font-black tracking-[0.35em] text-white focus:border-emeraldMint focus:outline-none"
-        />
-        <p id="adminPinError" class="hidden text-center text-xs font-bold text-rose-400">Invalid PIN</p>
-        <button type="submit" class="w-full rounded-xl bg-emeraldMint py-2.5 text-sm font-black text-slate-950">
-          Unlock
-        </button>
-      </form>
+      <div id="cartItems" style="margin:12px 0;"></div>
+      <div class="row" style="margin-bottom:12px;">
+        <strong>Total</strong>
+        <strong id="cartTotal" class="price">₹0</strong>
+      </div>
+      <select id="paymentMethod" style="margin-bottom:10px;">
+        <option value="COD">Cash on Delivery (COD)</option>
+        <option value="UPI_ON_DELIVERY">UPI on Delivery</option>
+      </select>
+      <button id="placeOrderBtn" class="btn primary" style="width:100%;">Place Order</button>
     </div>
   </div>
 
-  <!-- Admin Panel Drawer/Modal -->
-  <div id="adminPanelModal" class="fixed inset-0 z-50 hidden bg-slate-950/95 text-white overflow-y-auto">
-    <div class="mx-auto max-w-[540px] min-h-dvh p-4 space-y-4 pb-12">
-      <div class="sticky top-0 z-10 flex items-center justify-between rounded-2xl bg-slate-900/95 backdrop-blur border border-slate-800 px-4 py-3">
-        <div>
-          <h2 class="text-base font-black text-emerald-400">Apna store Admin</h2>
-          <p class="text-[11px] text-slate-400">KPIs • Audit • Orders • Catalog</p>
-        </div>
-        <button type="button" onclick="closeAdminPanel()" class="rounded-xl bg-rose-600 px-3 py-1.5 text-xs font-black text-white">
-          Exit
-        </button>
+  <!-- Orders Modal -->
+  <div id="ordersModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="row">
+        <h3 style="margin:0;">My Orders</h3>
+        <button class="btn" data-close="ordersModal">✕</button>
       </div>
-
-      <!-- KPIs -->
-      <div id="adminKpis" class="grid grid-cols-2 gap-2.5"></div>
-
-      <!-- Admin Sub-Tabs -->
-      <div class="grid grid-cols-4 gap-1.5 rounded-xl bg-slate-900 p-1 border border-slate-800 text-[11px] font-bold">
-        <button type="button" data-admin-tab="orders" onclick="switchAdminTab('orders')" class="admin-tab-btn rounded-lg bg-emeraldMint text-slate-950 py-2">Orders</button>
-        <button type="button" data-admin-tab="products" onclick="switchAdminTab('products')" class="admin-tab-btn rounded-lg text-slate-300 py-2">Products</button>
-        <button type="button" data-admin-tab="audit" onclick="switchAdminTab('audit')" class="admin-tab-btn rounded-lg text-slate-300 py-2">Logins</button>
-        <button type="button" data-admin-tab="tools" onclick="switchAdminTab('tools')" class="admin-tab-btn rounded-lg text-slate-300 py-2">Tools</button>
-      </div>
-
-      <div id="adminTab-orders" class="space-y-2.5"></div>
-
-      <div id="adminTab-products" class="hidden space-y-3">
-        <form id="adminProductForm" onsubmit="saveAdminProduct(event)" class="rounded-2xl bg-slate-900 border border-slate-800 p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h3 id="adminProdFormTitle" class="text-xs font-black text-emerald-400 uppercase">Add Product</h3>
-            <button type="button" onclick="resetAdminProductForm()" class="text-[11px] text-slate-400 underline">Clear</button>
-          </div>
-          <input id="prodEditId" type="hidden" />
-          <input id="prodTitle" type="text" required placeholder="Product title" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs text-white" />
-          <div class="grid grid-cols-2 gap-2">
-            <select id="prodCategory" class="rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs text-white">
-              <option value="Fast Food">Fast Food</option>
-              <option value="Cold Drinks">Cold Drinks</option>
-              <option value="Veggies">Veggies</option>
-              <option value="Fruits">Fruits</option>
-              <option value="Dairy">Dairy</option>
-              <option value="Bakery">Bakery</option>
-              <option value="Snacks">Snacks</option>
-              <option value="Beverages">Beverages</option>
-              <option value="Pantry">Pantry</option>
-              <option value="Accessories">Accessories</option>
-            </select>
-            <select id="prodPackType" class="rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs text-white">
-              <option value="Grocery">Grocery</option>
-              <option value="Fast Food">Fast Food</option>
-              <option value="Can">Can</option>
-              <option value="Plastic Bottle">Plastic Bottle</option>
-            </select>
-          </div>
-          <div class="grid grid-cols-3 gap-2">
-            <input id="prodPrice" type="number" min="1" required placeholder="Price ₹" class="rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs text-white" />
-            <input id="prodCost" type="number" min="0" placeholder="Cost ₹" class="rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs text-white" />
-            <input id="prodUnit" type="text" required placeholder="Unit (e.g. 330 ml)" class="rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs text-white" />
-          </div>
-          <input id="prodImage" type="url" placeholder="Image URL (optional)" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs text-white" />
-          <textarea id="prodDescription" rows="2" placeholder="Description" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs text-white"></textarea>
-          <div class="flex items-center justify-between text-xs">
-            <label class="flex items-center gap-2"><input id="prodInStock" type="checkbox" checked class="rounded" /> In Stock</label>
-            <label class="flex items-center gap-2"><input id="prodDeal" type="checkbox" class="rounded" /> Lightning Deal</label>
-          </div>
-          <button type="submit" class="w-full rounded-xl bg-emeraldMint py-2.5 text-xs font-black text-slate-950">Save Product</button>
-        </form>
-        <div id="adminProductsList" class="space-y-2"></div>
-      </div>
-
-      <div id="adminTab-audit" class="hidden space-y-2"></div>
-
-      <div id="adminTab-tools" class="hidden space-y-3">
-        <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3">
-          <h3 class="text-xs font-black text-emerald-400 uppercase">Data Management</h3>
-          <button type="button" onclick="exportAdminJSON()" class="w-full rounded-xl bg-slate-800 hover:bg-slate-700 py-2.5 text-xs font-bold text-white">
-            Export Store JSON
-          </button>
-          <button type="button" onclick="resetDemoData()" class="w-full rounded-xl bg-rose-900/60 hover:bg-rose-800 border border-rose-700 py-2.5 text-xs font-bold text-rose-200">
-            Reset Demo Data
-          </button>
-        </div>
-      </div>
+      <div id="myOrdersList" style="margin-top:10px;"></div>
     </div>
   </div>
 
-  <!-- Toast Container -->
-  <div id="toastHost" class="pointer-events-none fixed bottom-20 left-1/2 z-[60]"></div>
+  <!-- Admin PIN Modal -->
+  <div id="pinModal" class="modal-backdrop">
+    <div class="modal" style="max-width:360px;">
+      <div class="row">
+        <h3 style="margin:0;">Admin Unlock</h3>
+        <button class="btn" data-close="pinModal">✕</button>
+      </div>
+      <p class="meta">Enter 4-digit Admin PIN</p>
+      <input id="adminPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" />
+      <button id="unlockAdminBtn" class="btn primary" style="width:100%; margin-top:10px;">Unlock</button>
+    </div>
+  </div>
 
-  <script>
+  <!-- Admin Panel Modal -->
+  <div id="adminModal" class="modal-backdrop">
+    <div class="modal" style="max-width:740px;">
+      <div class="row">
+        <h3 style="margin:0;">Admin Panel (Live Firestore Sync)</h3>
+        <button class="btn" data-close="adminModal">✕</button>
+      </div>
+      <div class="row" style="margin: 8px 0;">
+        <button id="enableAlarmBtn" class="btn warn">🔔 Enable Order Alarm</button>
+        <button id="stopAlarmBtn" class="btn danger" style="display:none;">🔇 Stop Alarm</button>
+      </div>
+      <div class="tabs">
+        <button class="btn primary" data-admin-tab="orders">Orders</button>
+        <button class="btn" data-admin-tab="customers">Customers Directory</button>
+        <button class="btn" data-admin-tab="audit">Login Audit</button>
+        <button class="btn" data-admin-tab="addProduct">+ Unique Product</button>
+      </div>
+      <div id="adminContent"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import {
+      getFirestore, collection, doc, setDoc, addDoc, updateDoc,
+      onSnapshot, serverTimestamp, query, orderBy
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+    import {
+      getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+
     const ADMIN_PIN = "8285";
-    const ORDER_STEPS = ["Placed", "Packed", "Out for Delivery", "Delivered"];
-    const PACK_FILTERS = ["All", "Can", "Plastic Bottle", "Fast Food"];
-
-    const STORAGE_KEYS = {
-      products: "apnastore_prod_v1",
-      orders: "apnastore_orders_v1",
-      cart: "apnastore_cart_v1",
-      wishlist: "apnastore_wish_v1",
-      users: "apnastore_users_v1",
-      session: "apnastore_session_v1",
-      loginAudit: "apnastore_audit_v1",
-      settings: "apnastore_settings_v1"
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDUXWOIgFzy8PlcTSS6xGK0vzdZQtvTDW8",
+      authDomain: "quick-drop-local.firebaseapp.com",
+      projectId: "quick-drop-local",
+      storageBucket: "quick-drop-local.firebasestorage.app",
+      messagingSenderId: "1035987622256",
+      appId: "1:1035987622256:web:7cbbfbe2fb96a45daf97b5",
+      measurementId: "G-ZD63ENTXLD"
     };
-
-    const CATEGORIES = [
-      { name: "Fast Food", image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=240&q=75", bg: "bg-orange-50 border-orange-200" },
-      { name: "Cold Drinks", image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=240&q=75", bg: "bg-cyan-50 border-cyan-200" },
-      { name: "Veggies", image: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=240&q=75", bg: "bg-emerald-50 border-emerald-200" },
-      { name: "Fruits", image: "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=240&q=75", bg: "bg-amber-50 border-amber-200" },
-      { name: "Dairy", image: "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=240&q=75", bg: "bg-sky-50 border-sky-200" },
-      { name: "Bakery", image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=240&q=75", bg: "bg-yellow-50 border-yellow-200" },
-      { name: "Snacks", image: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=240&q=75", bg: "bg-rose-50 border-rose-200" },
-      { name: "Beverages", image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=240&q=75", bg: "bg-stone-100 border-stone-200" },
-      { name: "Pantry", image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=240&q=75", bg: "bg-lime-50 border-lime-200" },
-      { name: "Accessories", image: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=240&q=75", bg: "bg-indigo-50 border-indigo-200" }
-    ];
 
     const DEFAULT_PRODUCTS = [
-      // Fast Food (8 unique items)
-      { id: "ff1", title: "Hakka Chowmin", category: "Fast Food", packType: "Fast Food", price: 119, mrp: 140, costPrice: 72, unit: "1 plate", discount: 15, rating: 4.8, image: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=500&q=80", description: "Wok-tossed noodles with crisp cabbage, carrots, bell peppers, and light soy seasoning.", inStock: true, deal: true },
-      { id: "ff2", title: "Schezwan Chilli Chowmin", category: "Fast Food", packType: "Fast Food", price: 139, mrp: 165, costPrice: 84, unit: "1 plate", discount: 16, rating: 4.7, image: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=500&q=80", description: "Spicy Schezwan chili noodles tossed with spring onions, garlic, and roasted chili oil.", inStock: true, deal: false },
-      { id: "ff3", title: "Steamed Veg Momos", category: "Fast Food", packType: "Fast Food", price: 99, mrp: 120, costPrice: 58, unit: "8 pcs", discount: 18, rating: 4.8, image: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=500&q=80", description: "Soft steamed dumplings stuffed with seasoned veggies, served with spicy red chutney.", inStock: true, deal: true },
-      { id: "ff4", title: "Fried Kurkure Momos", category: "Fast Food", packType: "Fast Food", price: 129, mrp: 155, costPrice: 76, unit: "8 pcs", discount: 17, rating: 4.9, image: "https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=500&q=80", description: "Extra-crunchy golden crust momos coated in seasoned crumbs with mint & chili dip.", inStock: true, deal: true },
-      { id: "ff5", title: "Seekh Kabab Roll", category: "Fast Food", packType: "Fast Food", price: 159, mrp: 189, costPrice: 102, unit: "2 pcs", discount: 16, rating: 4.7, image: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=500&q=80", description: "Char-grilled spiced seekh kababs wrapped in flaky paratha with onions and chutney.", inStock: true, deal: false },
-      { id: "ff6", title: "Tandoori Chicken Kabab", category: "Fast Food", packType: "Fast Food", price: 219, mrp: 259, costPrice: 145, unit: "6 pcs", discount: 15, rating: 4.9, image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=500&q=80", description: "Yogurt-and-spice marinated chicken kababs roasted for a juicy smoky finish.", inStock: true, deal: false },
-      { id: "ff7", title: "Margherita Cheese Pizza", category: "Fast Food", packType: "Fast Food", price: 199, mrp: 249, costPrice: 120, unit: "Medium", discount: 20, rating: 4.8, image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=500&q=80", description: "Classic medium pizza with tangy tomato sauce, melted mozzarella, and Italian herbs.", inStock: true, deal: true },
-      { id: "ff8", title: "Farmhouse Veggie Pizza", category: "Fast Food", packType: "Fast Food", price: 249, mrp: 299, costPrice: 150, unit: "Medium", discount: 17, rating: 4.8, image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80", description: "Loaded medium pizza with capsicum, sweet corn, red onions, olives, and mozzarella.", inStock: true, deal: false },
-
-      // Cold Drinks — Can vs Plastic Bottle with liter/volume (12 unique items)
-      { id: "cd1", title: "Coca-Cola Can", category: "Cold Drinks", packType: "Can", price: 40, mrp: 40, costPrice: 28, unit: "330 ml Can", discount: 0, rating: 4.9, image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=500&q=80", description: "Chilled aluminum can of classic Coca-Cola for quick single-serve refreshment.", inStock: true, deal: false },
-      { id: "cd2", title: "Coca-Cola Plastic Bottle", category: "Cold Drinks", packType: "Plastic Bottle", price: 45, mrp: 45, costPrice: 32, unit: "750 ml Bottle", discount: 0, rating: 4.8, image: "https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=500&q=80", description: "Resealable PET plastic bottle of Coca-Cola suited for meals and travel.", inStock: true, deal: false },
-      { id: "cd3", title: "Coca-Cola Family Bottle", category: "Cold Drinks", packType: "Plastic Bottle", price: 99, mrp: 110, costPrice: 72, unit: "2.25 L Bottle", discount: 10, rating: 4.9, image: "https://images.unsplash.com/photo-1581636625402-29b2a704ef13?auto=format&fit=crop&w=500&q=80", description: "Large 2.25 L PET plastic bottle ideal for parties, pizza nights, and families.", inStock: true, deal: true },
-
-      { id: "cd4", title: "Sprite Can", category: "Cold Drinks", packType: "Can", price: 40, mrp: 40, costPrice: 28, unit: "330 ml Can", discount: 0, rating: 4.8, image: "https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&w=500&q=80", description: "Crisp lemon-lime soda in a single-serve chilled aluminum can.", inStock: true, deal: false },
-      { id: "cd5", title: "Sprite Plastic Bottle", category: "Cold Drinks", packType: "Plastic Bottle", price: 45, mrp: 45, costPrice: 32, unit: "750 ml Bottle", discount: 0, rating: 4.7, image: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=500&q=80", description: "Refreshing 750 ml PET plastic bottle of Sprite with screw cap.", inStock: true, deal: false },
-      { id: "cd6", title: "Sprite Family Bottle", category: "Cold Drinks", packType: "Plastic Bottle", price: 95, mrp: 105, costPrice: 69, unit: "2 L Bottle", discount: 10, rating: 4.8, image: "https://images.unsplash.com/photo-1527960471264-932f39eb5846?auto=format&fit=crop&w=500&q=80", description: "2 Liter PET plastic bottle of Sprite for group dining and gatherings.", inStock: true, deal: false },
-
-      { id: "cd7", title: "Mirinda Can", category: "Cold Drinks", packType: "Can", price: 40, mrp: 40, costPrice: 28, unit: "330 ml Can", discount: 0, rating: 4.7, image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=500&q=80", description: "Sparkling orange-flavored drink in a chilled 330 ml aluminum can.", inStock: true, deal: false },
-      { id: "cd8", title: "Mirinda Plastic Bottle", category: "Cold Drinks", packType: "Plastic Bottle", price: 45, mrp: 45, costPrice: 32, unit: "750 ml Bottle", discount: 0, rating: 4.6, image: "https://images.unsplash.com/photo-1543253687-c931c8e01820?auto=format&fit=crop&w=500&q=80", description: "750 ml PET plastic bottle of Mirinda orange soda for everyday sharing.", inStock: true, deal: false },
-      { id: "cd9", title: "Mirinda Family Bottle", category: "Cold Drinks", packType: "Plastic Bottle", price: 98, mrp: 108, costPrice: 70, unit: "2.25 L Bottle", discount: 9, rating: 4.7, image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=500&q=80", description: "Large 2.25 L PET plastic bottle of Mirinda for celebrations.", inStock: true, deal: false },
-
-      { id: "cd10", title: "Pepsi Can", category: "Cold Drinks", packType: "Can", price: 40, mrp: 40, costPrice: 28, unit: "330 ml Can", discount: 0, rating: 4.8, image: "https://images.unsplash.com/photo-1553456176-bee9fbb34669?auto=format&fit=crop&w=500&q=80", description: "Bold cola taste in a chilled 330 ml aluminum can.", inStock: true, deal: false },
-      { id: "cd11", title: "Pepsi Plastic Bottle", category: "Cold Drinks", packType: "Plastic Bottle", price: 45, mrp: 45, costPrice: 32, unit: "750 ml Bottle", discount: 0, rating: 4.7, image: "https://images.unsplash.com/photo-1570831739435-66013733ea63?auto=format&fit=crop&w=500&q=80", description: "750 ml PET plastic bottle of Pepsi with easy-carry grip.", inStock: true, deal: false },
-      { id: "cd12", title: "Pepsi Family Bottle", category: "Cold Drinks", packType: "Plastic Bottle", price: 99, mrp: 110, costPrice: 71, unit: "2.25 L Bottle", discount: 10, rating: 4.8, image: "https://images.unsplash.com/photo-1624517452488-04869289c4ca?auto=format&fit=crop&w=500&q=80", description: "2.25 L PET plastic bottle of Pepsi for home dinners and parties.", inStock: true, deal: true },
-
-      // Unique Groceries & Daily Items
-      { id: "p1", title: "Broccoli Florets", category: "Veggies", packType: "Grocery", price: 54, mrp: 66, costPrice: 34, unit: "500 g", discount: 18, rating: 4.7, image: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=500&q=80", description: "Crisp green broccoli florets trimmed for stir-fries, soups, and salads.", inStock: true, deal: true },
-      { id: "p2", title: "Green Cabbage", category: "Veggies", packType: "Grocery", price: 28, mrp: 34, costPrice: 17, unit: "500 g", discount: 18, rating: 4.6, image: "https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?auto=format&fit=crop&w=500&q=80", description: "Tight, crunchy green cabbage heads ideal for slaws, wraps, and sabzi.", inStock: true, deal: false },
-      { id: "p3", title: "Alphonso Mangoes", category: "Fruits", packType: "Grocery", price: 249, mrp: 299, costPrice: 180, unit: "1 kg", discount: 17, rating: 4.9, image: "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=500&q=80", description: "Rich, saffron-fleshed Alphonso mangoes with signature sweetness and aroma.", inStock: true, deal: true },
-      { id: "p4", title: "Shimla Apples", category: "Fruits", packType: "Grocery", price: 149, mrp: 170, costPrice: 108, unit: "1 kg", discount: 12, rating: 4.8, image: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=500&q=80", description: "Juicy, crisp orchard apples suited for snacks, salads, and tiffins.", inStock: true, deal: false },
-      { id: "p5", title: "Farm Fresh Milk", category: "Dairy", packType: "Grocery", price: 32, mrp: 32, costPrice: 26, unit: "500 ml", discount: 0, rating: 4.9, image: "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=500&q=80", description: "Pasteurized toned milk sealed in cold-chain for tea, coffee, and curd.", inStock: true, deal: false },
-      { id: "p6", title: "Greek Yogurt", category: "Dairy", packType: "Grocery", price: 68, mrp: 79, costPrice: 46, unit: "200 g", discount: 14, rating: 4.7, image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=500&q=80", description: "Thick, creamy strained yogurt for bowls, smoothies, and dips.", inStock: true, deal: false },
-      { id: "p7", title: "Paneer Block", category: "Dairy", packType: "Grocery", price: 95, mrp: 110, costPrice: 68, unit: "200 g", discount: 14, rating: 4.8, image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=500&q=80", description: "Soft malai paneer cubes cut cleanly for tikka, curries, and rolls.", inStock: true, deal: false },
-      { id: "p8", title: "Sourdough Bread", category: "Bakery", packType: "Grocery", price: 89, mrp: 105, costPrice: 58, unit: "400 g", discount: 15, rating: 4.6, image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=80", description: "Crusty artisan sourdough loaf with open crumb for toast and sandwiches.", inStock: true, deal: false },
-      { id: "p9", title: "Masala Chips", category: "Snacks", packType: "Grocery", price: 35, mrp: 40, costPrice: 22, unit: "90 g", discount: 13, rating: 4.5, image: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=500&q=80", description: "Crunchy potato chips tossed with tangy Indian masala spices.", inStock: true, deal: false },
-      { id: "p10", title: "Cold Coffee", category: "Beverages", packType: "Grocery", price: 65, mrp: 79, costPrice: 42, unit: "250 ml", discount: 18, rating: 4.8, image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=500&q=80", description: "Chilled arabica cold coffee blend with smooth milk foam.", inStock: true, deal: true },
-      { id: "p11", title: "Basmati Rice", category: "Pantry", packType: "Grocery", price: 115, mrp: 135, costPrice: 84, unit: "1 kg", discount: 15, rating: 4.7, image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=500&q=80", description: "Aged extra-long grain Basmati rice for biryani, pulao, and daily meals.", inStock: true, deal: false },
-      { id: "p12", title: "Braided USB-C Cable", category: "Accessories", packType: "Grocery", price: 229, mrp: 299, costPrice: 135, unit: "1.2 m", discount: 23, rating: 4.7, image: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=500&q=80", description: "Tangle-free nylon braided USB-C charging and data cable with 60W support.", inStock: true, deal: true }
+      { id: "g-atta", name: "Aashirvaad Atta 5kg", category: "Grocery", price: 245, unit: "Bag", stock: 20 },
+      { id: "g-dal", name: "Toor Dal 1kg", category: "Grocery", price: 155, unit: "Pack", stock: 25 },
+      { id: "f-chowmein", name: "Street Veg Chowmein", category: "Fast Food", price: 90, unit: "Plate", stock: 30 },
+      { id: "f-momos", name: "Steamed Momos (8 pcs)", category: "Fast Food", price: 80, unit: "Plate", stock: 30 },
+      { id: "f-pizza", name: "Cheese Burst Pizza", category: "Fast Food", price: 199, unit: "Medium", stock: 15 },
+      { id: "d-coke-can", name: "Coca-Cola Can", category: "Cold Drinks", price: 40, unit: "300ml Can", stock: 40 },
+      { id: "d-coke-btl", name: "Coca-Cola Bottle", category: "Cold Drinks", price: 65, unit: "750ml Bottle", stock: 35 },
+      { id: "d-sprite-can", name: "Sprite Can", category: "Cold Drinks", price: 40, unit: "300ml Can", stock: 30 }
     ];
 
+    const app = initializeApp(FIREBASE_CONFIG);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
+
     const state = {
-      products: [],
-      orders: [],
-      cart: {},
-      wishlist: [],
+      products: [...DEFAULT_PRODUCTS],
       users: [],
-      session: null,
-      loginAudit: [],
-      settings: { freeDeliveryThreshold: 199, deliveryFee: 29 },
-      activeTab: "home",
+      orders: [],
+      audit: [],
+      cart: JSON.parse(localStorage.getItem("apna_cart") || "[]"),
+      currentUser: JSON.parse(localStorage.getItem("apna_user") || "null"),
       selectedCategory: "All",
-      selectedPackType: "All",
-      searchQuery: "",
-      paymentMethod: "COD",
-      authMode: "login",
-      pendingCheckoutAfterLogin: false,
-      detailProductId: null,
-      detailQty: 1,
+      search: "",
       adminTab: "orders",
-      secretTaps: []
+      deviceId: localStorage.getItem("apna_device") || ("dev_" + Math.random().toString(36).slice(2, 9))
     };
+    localStorage.setItem("apna_device", state.deviceId);
 
-    // Safe localStorage helpers
-    function loadStorage(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (!raw) return fallback;
-        return JSON.parse(raw);
-      } catch {
-        return fallback;
-      }
+    let alarmAudioCtx = null;
+    let alarmInterval = null;
+    let knownOrderIds = new Set();
+    let ordersInitialized = false;
+    let alarmEnabled = false;
+
+    function playBeep() {
+      if (!alarmAudioCtx) return;
+      const osc = alarmAudioCtx.createOscillator();
+      const gain = alarmAudioCtx.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(880, alarmAudioCtx.currentTime);
+      gain.gain.setValueAtTime(0.25, alarmAudioCtx.currentTime);
+      osc.connect(gain);
+      gain.connect(alarmAudioCtx.destination);
+      osc.start();
+      osc.stop(alarmAudioCtx.currentTime + 0.35);
     }
 
-    function saveStorage(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch {
-        // Ignore quota/storage errors
-      }
-    }
-
-    // Zero-duplicate catalog enforcement
-    function enforceUniqueProducts(list) {
-      const seenIds = new Set();
-      const seenTitles = new Set();
-      const out = [];
-      for (const item of (Array.isArray(list) ? list : [])) {
-        if (!item || !item.id || !item.title) continue;
-        const normTitle = String(item.title).trim().toLowerCase();
-        if (seenIds.has(item.id) || seenTitles.has(normTitle)) continue;
-        seenIds.add(item.id);
-        seenTitles.add(normTitle);
-        out.push({
-          ...item,
-          price: Number(item.price) || 0,
-          mrp: Number(item.mrp) || Number(item.price) || 0,
-          costPrice: Number(item.costPrice) || 0,
-          discount: Number(item.discount) || 0,
-          rating: Number(item.rating) || 4.7,
-          packType: item.packType || (item.category === "Fast Food" ? "Fast Food" : "Grocery"),
-          inStock: item.inStock !== false
+    function startOrderAlarm(order) {
+      if (alarmInterval) return;
+      if ("vibrate" in navigator) navigator.vibrate([400, 200, 400, 200, 600]);
+      playBeep();
+      alarmInterval = setInterval(() => {
+        playBeep();
+        if ("vibrate" in navigator) navigator.vibrate([300, 150, 300]);
+      }, 1200);
+      $("stopAlarmBtn").style.display = "inline-block";
+      toast(`🚨 Naya Order! ₹${order.total} - ${order.customer?.name || "Customer"}`);
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("Apna store — Naya Order!", {
+          body: `${order.customer?.name || "Customer"} • ₹${order.total}`
         });
       }
-      return out;
     }
 
-    function hashHue(str) {
-      let h = 0;
-      for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 360;
-      return h;
+    function stopOrderAlarm() {
+      if (alarmInterval) {
+        clearInterval(alarmInterval);
+        alarmInterval = null;
+      }
+      $("stopAlarmBtn").style.display = "none";
     }
 
-    function applyImageFallback(imgEl) {
-      if (!imgEl || imgEl.dataset.fallbackDone) return;
-      imgEl.dataset.fallbackDone = "1";
-      const labelText = (imgEl.dataset.fallbackLabel || imgEl.alt || "Apna store").trim();
-      const hue = hashHue(labelText);
-      const safeText = encodeURIComponent(labelText.slice(0, 18));
-      imgEl.src = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='240' viewBox='0 0 360 240'><rect width='360' height='240' fill='hsl(${hue},60%,92%)'/><circle cx='315' cy='40' r='64' fill='hsl(${hue},60%,84%)'/><text x='180' y='126' text-anchor='middle' font-family='Inter,sans-serif' font-size='18' font-weight='700' fill='hsl(${hue},60%,22%)'>${safeText}</text></svg>`;
-    }
-
-    function showToast(msg) {
-      const host = document.getElementById("toastHost");
-      if (!host) return;
-      const el = document.createElement("div");
-      el.className = "toast-anim rounded-full bg-slate-900 text-white px-4 py-2 text-xs font-bold shadow-xl whitespace-nowrap";
+    const $ = (id) => document.getElementById(id);
+    const toast = (msg) => {
+      const el = $("toast");
       el.textContent = msg;
-      host.innerHTML = "";
-      host.appendChild(el);
-    }
+      el.style.display = "block";
+      clearTimeout(window._t);
+      window._t = setTimeout(() => (el.style.display = "none"), 2600);
+    };
 
-    function dismissSplash() {
-      const splash = document.getElementById("splashScreen");
-      if (!splash || splash.dataset.dismissed) return;
-      splash.dataset.dismissed = "1";
-      splash.style.transition = "opacity 0.28s ease";
-      splash.style.opacity = "0";
-      setTimeout(() => splash.remove(), 300);
-    }
-
-    // Secret Admin Trigger: 7 taps on 'Apna store' within 3 seconds
-    function handleBrandTap() {
-      const now = Date.now();
-      state.secretTaps = state.secretTaps.filter(t => now - t <= 3000);
-      state.secretTaps.push(now);
-      if (state.secretTaps.length >= 7) {
-        state.secretTaps = [];
-        openAdminPinModal();
+    $("enableAlarmBtn").addEventListener("click", () => {
+      alarmAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (alarmAudioCtx.state === "suspended") alarmAudioCtx.resume();
+      alarmEnabled = true;
+      playBeep();
+      $("enableAlarmBtn").textContent = "✅ Alarm Active";
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission();
       }
+      toast("Order Alarm ON ho gaya!");
+    });
+    $("stopAlarmBtn").addEventListener("click", stopOrderAlarm);
+
+    const openModal = (id) => $(id).classList.add("open");
+    const closeModal = (id) => $(id).classList.remove("open");
+    document.querySelectorAll("[data-close]").forEach((b) =>
+      b.addEventListener("click", () => closeModal(b.dataset.close))
+    );
+
+    function normalizeKey(name, unit = "") {
+      return `${name.trim().toLowerCase()}__${unit.trim().toLowerCase()}`;
     }
 
-    function openAdminPinModal() {
-      document.getElementById("adminPinInput").value = "";
-      document.getElementById("adminPinError").classList.add("hidden");
-      const m = document.getElementById("adminPinModal");
-      m.classList.remove("hidden");
-      m.classList.add("flex");
-      setTimeout(() => document.getElementById("adminPinInput").focus(), 50);
-    }
-
-    function closeAdminPinModal() {
-      const m = document.getElementById("adminPinModal");
-      m.classList.add("hidden");
-      m.classList.remove("flex");
-    }
-
-    function verifyAdminPin(e) {
-      e.preventDefault();
-      const pin = document.getElementById("adminPinInput").value.trim();
-      if (pin === ADMIN_PIN) {
-        closeAdminPinModal();
-        openAdminPanel();
-      } else {
-        document.getElementById("adminPinError").classList.remove("hidden");
-      }
-    }
-
-    function openAdminPanel() {
-      renderAdminPanel();
-      document.getElementById("adminPanelModal").classList.remove("hidden");
-    }
-
-    function closeAdminPanel() {
-      document.getElementById("adminPanelModal").classList.add("hidden");
-    }
-
-    function switchAdminTab(tab) {
-      state.adminTab = tab;
-      document.querySelectorAll(".admin-tab-btn").forEach(btn => {
-        const active = btn.dataset.adminTab === tab;
-        btn.className = `admin-tab-btn rounded-lg py-2 ${active ? "bg-emeraldMint text-slate-950 font-black" : "text-slate-300"}`;
-      });
-      ["orders", "products", "audit", "tools"].forEach(t => {
-        document.getElementById(`adminTab-${t}`).classList.toggle("hidden", t !== tab);
-      });
-      renderAdminPanel();
-    }
-
-    // Auth (Phone / Email)
-    function openAuthModal(mode = "login", afterCheckout = false) {
-      state.pendingCheckoutAfterLogin = afterCheckout;
-      switchAuthMode(mode);
-      const m = document.getElementById("authModal");
-      m.classList.remove("hidden");
-      m.classList.add("flex");
-    }
-
-    function closeAuthModal() {
-      const m = document.getElementById("authModal");
-      m.classList.add("hidden");
-      m.classList.remove("flex");
-    }
-
-    function switchAuthMode(mode) {
-      state.authMode = mode;
-      const isSignup = mode === "signup";
-      document.getElementById("authTitle").textContent = isSignup ? "Create Apna store account" : "Login to Apna store";
-      document.getElementById("authNameWrap").classList.toggle("hidden", !isSignup);
-      document.getElementById("authAddressWrap").classList.toggle("hidden", !isSignup);
-      document.getElementById("authTabLogin").className = `rounded-lg py-2 ${!isSignup ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`;
-      document.getElementById("authTabSignup").className = `rounded-lg py-2 ${isSignup ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`;
-      document.getElementById("authSubmitBtn").textContent = isSignup ? "Create Account" : "Login";
-    }
-
-    function submitAuth(e) {
-      e.preventDefault();
-      const contact = document.getElementById("authContact").value.trim();
-      const nameInput = document.getElementById("authName").value.trim();
-      const addrInput = document.getElementById("authAddress").value.trim();
-      if (!contact) return;
-
-      const isEmail = contact.includes("@");
-      let user = state.users.find(u => (u.email && u.email === contact.toLowerCase()) || (u.phone && u.phone === contact));
-
-      if (state.authMode === "signup") {
-        if (!nameInput) {
-          showToast("Please enter your name");
-          return;
-        }
-        user = {
-          id: "u_" + Date.now(),
-          name: nameInput,
-          phone: isEmail ? "" : contact,
-          email: isEmail ? contact.toLowerCase() : "",
-          address: addrInput,
-          createdAt: new Date().toISOString()
-        };
-        state.users = [user, ...state.users.filter(u => u.id !== user.id)];
-      } else if (!user) {
-        user = {
-          id: "u_" + Date.now(),
-          name: contact.split("@")[0] || "Customer",
-          phone: isEmail ? "" : contact,
-          email: isEmail ? contact.toLowerCase() : "",
-          address: "",
-          createdAt: new Date().toISOString()
-        };
-        state.users.unshift(user);
-      }
-
-      state.session = {
-        userId: user.id,
-        name: user.name,
-        phone: user.phone,
-        email: user.email,
-        address: user.address || "",
-        loggedInAt: new Date().toISOString()
-      };
-
-      state.loginAudit.unshift({
-        id: "aud_" + Date.now(),
-        name: user.name,
-        contact,
-        mode: state.authMode,
-        time: new Date().toLocaleString("en-IN")
-      });
-
-      saveStorage(STORAGE_KEYS.users, state.users);
-      saveStorage(STORAGE_KEYS.session, state.session);
-      saveStorage(STORAGE_KEYS.loginAudit, state.loginAudit);
-
-      closeAuthModal();
-      syncAuthUI();
-      renderAccount();
-      showToast(`Welcome, ${user.name}`);
-
-      if (state.pendingCheckoutAfterLogin) {
-        state.pendingCheckoutAfterLogin = false;
-        switchTab("cart");
-      }
-    }
-
-    function logoutUser() {
-      state.session = null;
-      saveStorage(STORAGE_KEYS.session, null);
-      syncAuthUI();
-      renderAccount();
-      showToast("Logged out");
-    }
-
-    function syncAuthUI() {
-      const btn = document.getElementById("headerAuthBtn");
-      const notice = document.getElementById("checkoutLoginNotice");
-      const status = document.getElementById("checkoutAuthStatus");
-
-      if (state.session) {
-        btn.textContent = state.session.name.split(" ")[0];
-        notice.classList.add("hidden");
-        status.textContent = "Logged In";
-        status.className = "text-[11px] font-bold text-forest bg-emerald-50 px-2 py-0.5 rounded-full";
-        const nameEl = document.getElementById("chkName");
-        const phoneEl = document.getElementById("chkPhone");
-        const addrEl = document.getElementById("chkAddress");
-        if (nameEl && !nameEl.value) nameEl.value = state.session.name || "";
-        if (phoneEl && !phoneEl.value) phoneEl.value = state.session.phone || "";
-        if (addrEl && !addrEl.value) addrEl.value = state.session.address || "";
-      } else {
-        btn.textContent = "Login / Sign up";
-        notice.classList.remove("hidden");
-        status.textContent = "Login Required";
-        status.className = "text-[11px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full";
-      }
-    }
-
-    // Navigation & Filtering
-    function switchTab(tab) {
-      state.activeTab = tab;
-      ["home", "aisles", "orders", "cart", "account"].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
-      });
-      document.querySelectorAll(".nav-btn").forEach(btn => {
-        const active = btn.dataset.nav === tab;
-        btn.className = `nav-btn relative flex flex-col items-center justify-center rounded-xl py-1.5 text-[10px] font-bold ${active ? "text-forest bg-emerald-50" : "text-slate-500"}`;
-      });
-      if (tab === "home") renderHome();
-      if (tab === "aisles") renderAisles();
-      if (tab === "orders") renderOrders();
-      if (tab === "cart") renderCart();
-      if (tab === "account") renderAccount();
-    }
-
-    function handleSearch(val) {
-      state.searchQuery = val;
-      document.getElementById("clearSearchBtn").classList.toggle("hidden", !val.trim());
-      if (state.activeTab === "aisles") renderAisles();
-      else renderHome();
-    }
-
-    function clearSearch() {
-      state.searchQuery = "";
-      document.getElementById("globalSearchInput").value = "";
-      document.getElementById("clearSearchBtn").classList.add("hidden");
-      if (state.activeTab === "aisles") renderAisles();
-      else renderHome();
-    }
-
-    function setCategory(cat) {
-      state.selectedCategory = cat;
-      renderAisles();
-    }
-
-    function setPackType(pack) {
-      state.selectedPackType = pack;
-      renderAisles();
-    }
-
-    function selectCategoryAndOpenAisles(cat) {
-      state.selectedCategory = cat;
-      state.selectedPackType = "All";
-      switchTab("aisles");
-      renderAisles();
-    }
-
-    function getFilteredProducts() {
-      const q = state.searchQuery.trim().toLowerCase();
-      return enforceUniqueProducts(state.products).filter(p => {
-        const catOk = state.selectedCategory === "All" || p.category === state.selectedCategory;
-        const packOk = state.selectedPackType === "All" || p.packType === state.selectedPackType;
-        const qOk = !q
-          || p.title.toLowerCase().includes(q)
-          || p.category.toLowerCase().includes(q)
-          || (p.packType || "").toLowerCase().includes(q)
-          || (p.unit || "").toLowerCase().includes(q)
-          || (p.description || "").toLowerCase().includes(q);
-        return catOk && packOk && qOk;
-      });
-    }
-
-    function productCardHTML(p) {
-      const qty = state.cart[p.id] || 0;
-      const wished = state.wishlist.includes(p.id);
-      const packPill = p.packType === "Can" || p.packType === "Plastic Bottle"
-        ? `<span class="rounded-md bg-cyan-50 border border-cyan-200 px-1.5 py-0.5 text-[9px] font-extrabold text-cyan-800">${p.packType}</span>`
-        : "";
-
-      return `
-        <article class="rounded-2xl bg-white p-2.5 shadow-sm border border-slate-100 flex flex-col justify-between">
-          <div>
-            <div class="relative mb-2">
-              <button type="button" onclick="openDetailModal('${p.id}')" class="block w-full overflow-hidden rounded-xl bg-slate-100 focus:outline-none">
-                <img src="${p.image}" alt="${p.title}" data-fallback-label="${p.title}" onerror="applyImageFallback(this)" class="h-28 w-full object-cover" />
-              </button>
-              ${p.discount > 0 ? `<span class="absolute left-1.5 top-1.5 rounded-md bg-rose-600 px-1.5 py-0.5 text-[9px] font-black text-white">${p.discount}% OFF</span>` : ""}
-              <button type="button" onclick="toggleWishlist('${p.id}')" class="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-xs shadow ${wished ? "text-rose-600" : "text-slate-400"}" aria-label="Wishlist">
-                ${wished ? "♥" : "♡"}
-              </button>
-            </div>
-            <div class="flex items-center gap-1 flex-wrap mb-0.5">
-              <span class="text-[10px] font-semibold text-slate-500">${p.unit}</span>
-              ${packPill}
-            </div>
-            <button type="button" onclick="openDetailModal('${p.id}')" class="text-left text-xs font-extrabold text-slate-900 line-clamp-2 leading-snug">
-              ${p.title}
-            </button>
-          </div>
-
-          <div class="mt-2.5 flex items-center justify-between gap-1">
-            <div>
-              <div class="text-sm font-black text-slate-900">₹${p.price}</div>
-              ${p.mrp > p.price ? `<div class="text-[10px] text-slate-400 line-through">₹${p.mrp}</div>` : ""}
-            </div>
-            ${!p.inStock
-              ? `<span class="rounded-lg bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-400">Out</span>`
-              : qty > 0
-                ? `<div class="flex items-center rounded-lg bg-forest text-white text-xs font-black">
-                     <button type="button" onclick="updateCartQty('${p.id}', -1)" class="px-2 py-1">−</button>
-                     <span class="px-1">${qty}</span>
-                     <button type="button" onclick="updateCartQty('${p.id}', 1)" class="px-2 py-1">+</button>
-                   </div>`
-                : `<button type="button" onclick="updateCartQty('${p.id}', 1)" class="rounded-lg border border-forest bg-emerald-50 hover:bg-forest hover:text-white px-3 py-1 text-[11px] font-black text-forest transition">ADD</button>`
-            }
-          </div>
-        </article>
-      `;
-    }
-
-    function renderHome() {
-      document.getElementById("homeCategoriesRow").innerHTML = CATEGORIES.map(c => `
-        <button type="button" onclick="selectCategoryAndOpenAisles('${c.name}')" class="flex shrink-0 flex-col items-center justify-center rounded-2xl border ${c.bg} w-20 p-2 active:scale-95 transition">
-          <img src="${c.image}" alt="${c.name}" data-fallback-label="${c.name}" onerror="applyImageFallback(this)" class="h-11 w-11 rounded-xl object-cover" />
-          <span class="mt-1 text-[10px] font-extrabold text-slate-800 truncate w-full text-center">${c.name}</span>
-        </button>
-      `).join("");
-
-      const unique = enforceUniqueProducts(state.products);
-      const deals = unique.filter(p => p.deal);
-      document.getElementById("lightningDealsGrid").innerHTML = (deals.length ? deals : unique.slice(0, 4)).map(productCardHTML).join("");
-
-      const filtered = getFilteredProducts();
-      document.getElementById("homeCatalogCount").textContent = `${filtered.length} items`;
-      document.getElementById("homeAllProductsGrid").innerHTML = filtered.length
-        ? filtered.map(productCardHTML).join("")
-        : `<div class="col-span-2 rounded-2xl bg-white p-6 text-center text-xs text-slate-500">No matching products found.</div>`;
-    }
-
-    function renderAisles() {
-      const chips = ["All", ...CATEGORIES.map(c => c.name)];
-      const packBar = `
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-          ${PACK_FILTERS.map(pk => {
-            const active = state.selectedPackType === pk;
-            return `<button type="button" onclick="setPackType('${pk}')" class="shrink-0 rounded-xl px-3 py-1 text-[11px] font-extrabold transition ${active ? "bg-amberBadge text-slate-950" : "bg-emerald-50 text-forest border border-emerald-200"}">${pk}</button>`;
-          }).join("")}
-        </div>
-      `;
-      document.getElementById("aislesFilterChips").innerHTML =
-        packBar +
-        `<div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 mt-1.5">` +
-        chips.map(cat => {
-          const active = state.selectedCategory === cat;
-          return `<button type="button" onclick="setCategory('${cat}')" class="shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${active ? "bg-forest text-white" : "bg-white text-slate-700 border border-slate-200"}">${cat}</button>`;
-        }).join("") +
-        `</div>`;
-
-      const items = getFilteredProducts();
-      document.getElementById("aislesHeading").textContent = state.selectedCategory === "All" ? "All Aisles" : state.selectedCategory;
-      document.getElementById("aislesCountLabel").textContent = `${items.length} items`;
-      document.getElementById("aislesProductsGrid").innerHTML = items.length
-        ? items.map(productCardHTML).join("")
-        : `<div class="col-span-2 rounded-2xl bg-white p-6 text-center text-xs text-slate-500">No items match your filters.</div>`;
-    }
-
-    // Product Detail Sheet
-    function openDetailModal(id) {
-      const p = state.products.find(x => x.id === id);
-      if (!p) return;
-      state.detailProductId = id;
-      state.detailQty = Math.max(1, state.cart[id] || 1);
-
-      document.getElementById("detailPackBadge").textContent = `${p.category} • ${p.packType}`;
-      const img = document.getElementById("detailImg");
-      img.dataset.fallbackDone = "";
-      img.dataset.fallbackLabel = p.title;
-      img.src = p.image;
-      img.alt = p.title;
-
-      document.getElementById("detailTitle").textContent = p.title;
-      document.getElementById("detailRating").textContent = `★ ${p.rating}`;
-      document.getElementById("detailCategory").textContent = p.category;
-      document.getElementById("detailUnit").textContent = p.unit;
-      document.getElementById("detailPrice").textContent = `₹${p.price}`;
-      const mrpEl = document.getElementById("detailMrp");
-      const discEl = document.getElementById("detailDiscount");
-      if (p.mrp > p.price) {
-        mrpEl.textContent = `₹${p.mrp}`;
-        mrpEl.classList.remove("hidden");
-        discEl.textContent = `${p.discount}% OFF`;
-        discEl.classList.remove("hidden");
-      } else {
-        mrpEl.classList.add("hidden");
-        discEl.classList.add("hidden");
-      }
-      document.getElementById("detailDesc").textContent = p.description;
-      document.getElementById("detailSpecs").textContent = `Pack Type: ${p.packType}  |  Volume/Weight: ${p.unit}  |  Availability: ${p.inStock ? "In Stock" : "Out of Stock"}`;
-      document.getElementById("detailQty").textContent = state.detailQty;
-
-      const addBtn = document.getElementById("detailAddBtn");
-      addBtn.disabled = !p.inStock;
-      addBtn.textContent = p.inStock ? `Add to Cart • ₹${p.price * state.detailQty}` : "Out of Stock";
-
-      const m = document.getElementById("detailModal");
-      m.classList.remove("hidden");
-      m.classList.add("flex");
-    }
-
-    function closeDetailModal() {
-      const m = document.getElementById("detailModal");
-      m.classList.add("hidden");
-      m.classList.remove("flex");
-    }
-
-    function changeDetailQty(delta) {
-      const p = state.products.find(x => x.id === state.detailProductId);
-      if (!p) return;
-      state.detailQty = Math.max(1, state.detailQty + delta);
-      document.getElementById("detailQty").textContent = state.detailQty;
-      document.getElementById("detailAddBtn").textContent = `Add to Cart • ₹${p.price * state.detailQty}`;
-    }
-
-    function addFromDetail() {
-      const p = state.products.find(x => x.id === state.detailProductId);
-      if (!p || !p.inStock) return;
-      state.cart[p.id] = state.detailQty;
-      saveStorage(STORAGE_KEYS.cart, state.cart);
-      updateCartBadge();
-      closeDetailModal();
-      refreshCurrentCatalogTab();
-      showToast(`Added ${p.title}`);
-    }
-
-    function refreshCurrentCatalogTab() {
-      if (state.activeTab === "home") renderHome();
-      if (state.activeTab === "aisles") renderAisles();
-      if (state.activeTab === "account") renderAccount();
-    }
-
-    function toggleWishlist(id) {
-      if (state.wishlist.includes(id)) state.wishlist = state.wishlist.filter(x => x !== id);
-      else state.wishlist.unshift(id);
-      saveStorage(STORAGE_KEYS.wishlist, state.wishlist);
-      refreshCurrentCatalogTab();
-    }
-
-    // Cart & Checkout
-    function updateCartQty(id, delta) {
-      const next = (state.cart[id] || 0) + delta;
-      if (next <= 0) delete state.cart[id];
-      else state.cart[id] = next;
-      saveStorage(STORAGE_KEYS.cart, state.cart);
-      updateCartBadge();
-      refreshCurrentCatalogTab();
-      if (state.activeTab === "cart") renderCart();
-    }
-
-    function updateCartBadge() {
-      const totalQty = Object.values(state.cart).reduce((a, b) => a + b, 0);
-      const badge = document.getElementById("cartBadge");
-      badge.textContent = totalQty;
-      badge.classList.toggle("hidden", totalQty <= 0);
-    }
-
-    function setPaymentMethod(method) {
-      state.paymentMethod = method;
-      const cod = document.getElementById("payBtnCOD");
-      const upi = document.getElementById("payBtnUPI");
-      if (method === "COD") {
-        cod.className = "rounded-xl border-2 border-forest bg-emerald-50 py-2 text-xs font-black text-forest";
-        upi.className = "rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700";
-      } else {
-        upi.className = "rounded-xl border-2 border-forest bg-emerald-50 py-2 text-xs font-black text-forest";
-        cod.className = "rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700";
-      }
-    }
-
-    function fillGPSLocation() {
-      if (!navigator.geolocation) {
-        showToast("GPS not supported on this device");
-        return;
-      }
-      showToast("Fetching GPS location...");
-      navigator.geolocation.getCurrentPosition(
-        pos => {
-          const lat = pos.coords.latitude.toFixed(5);
-          const lng = pos.coords.longitude.toFixed(5);
-          document.getElementById("chkAddress").value = `GPS Location (${lat}, ${lng})`;
-          showToast("Location added");
-        },
-        () => showToast("Location permission denied")
+    function renderCategories() {
+      const cats = ["All", ...new Set(state.products.map((p) => p.category))];
+      $("catChips").innerHTML = cats
+        .map((c) => `<button class="chip ${state.selectedCategory === c ? "active" : ""}" data-cat="${c}">${c}</button>`)
+        .join("");
+      document.querySelectorAll("[data-cat]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          state.selectedCategory = btn.dataset.cat;
+          renderCategories();
+          renderProducts();
+        })
       );
     }
 
-    function renderCart() {
-      const entries = Object.entries(state.cart)
-        .map(([id, qty]) => ({ product: state.products.find(p => p.id === id), qty }))
-        .filter(x => x.product);
-
-      const subtotal = entries.reduce((sum, x) => sum + x.product.price * x.qty, 0);
-      const threshold = state.settings.freeDeliveryThreshold;
-      const delivery = subtotal === 0 ? 0 : (subtotal >= threshold ? 0 : state.settings.deliveryFee);
-      const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
-
-      document.getElementById("freeDeliveryPct").textContent = `${pct}%`;
-      document.getElementById("freeDeliveryBar").style.width = `${pct}%`;
-      document.getElementById("freeDeliveryText").textContent = subtotal >= threshold
-        ? "Unlocked FREE delivery!"
-        : `Add ₹${Math.max(0, threshold - subtotal)} more for FREE delivery`;
-
-      document.getElementById("cartItemsContainer").innerHTML = entries.length
-        ? entries.map(({ product: p, qty }) => `
-            <div class="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm border border-slate-100">
-              <img src="${p.image}" alt="${p.title}" data-fallback-label="${p.title}" onerror="applyImageFallback(this)" class="h-14 w-14 rounded-xl object-cover bg-slate-100 shrink-0" />
-              <div class="flex-1 min-w-0">
-                <div class="text-xs font-extrabold text-slate-900 truncate">${p.title}</div>
-                <div class="text-[11px] text-slate-500">${p.unit} • ₹${p.price} each</div>
-              </div>
-              <div class="flex items-center rounded-lg bg-forest text-white text-xs font-black shrink-0">
-                <button type="button" onclick="updateCartQty('${p.id}', -1)" class="px-2.5 py-1">−</button>
-                <span class="px-1.5">${qty}</span>
-                <button type="button" onclick="updateCartQty('${p.id}', 1)" class="px-2.5 py-1">+</button>
-              </div>
-            </div>
-          `).join("")
-        : `<div class="rounded-2xl bg-white p-6 text-center text-xs text-slate-500 border border-slate-100">Your cart is empty. Add items from Home or Aisles.</div>`;
-
-      document.getElementById("billSubtotal").textContent = `₹${subtotal}`;
-      document.getElementById("billDelivery").textContent = delivery === 0 ? "FREE" : `₹${delivery}`;
-      document.getElementById("billTotal").textContent = `₹${subtotal + delivery}`;
-      syncAuthUI();
-    }
-
-    function placeOrder(e) {
-      e.preventDefault();
-      if (!state.session) {
-        showToast("Please login before ordering");
-        openAuthModal("login", true);
-        return;
-      }
-
-      const entries = Object.entries(state.cart)
-        .map(([id, qty]) => ({ product: state.products.find(p => p.id === id), qty }))
-        .filter(x => x.product && x.qty > 0);
-
-      if (!entries.length) {
-        showToast("Your cart is empty");
-        return;
-      }
-
-      const name = document.getElementById("chkName").value.trim();
-      const phone = document.getElementById("chkPhone").value.trim();
-      const address = document.getElementById("chkAddress").value.trim();
-      if (!name || !phone || !address) {
-        showToast("Name, phone, and location are required");
-        return;
-      }
-
-      const subtotal = entries.reduce((s, x) => s + x.product.price * x.qty, 0);
-      const delivery = subtotal >= state.settings.freeDeliveryThreshold ? 0 : state.settings.deliveryFee;
-      const order = {
-        id: "AS-" + Math.floor(100000 + Math.random() * 900000),
-        userId: state.session.userId,
-        customerName: name,
-        customerPhone: phone,
-        customerAddress: address,
-        paymentMethod: state.paymentMethod,
-        status: "Placed",
-        items: entries.map(x => ({
-          id: x.product.id,
-          title: x.product.title,
-          unit: x.product.unit,
-          price: x.product.price,
-          costPrice: x.product.costPrice || 0,
-          qty: x.qty
-        })),
-        subtotal,
-        delivery,
-        total: subtotal + delivery,
-        createdAt: new Date().toLocaleString("en-IN")
-      };
-
-      state.orders.unshift(order);
-      state.cart = {};
-      saveStorage(STORAGE_KEYS.orders, state.orders);
-      saveStorage(STORAGE_KEYS.cart, state.cart);
-      updateCartBadge();
-      showToast(`Order ${order.id} placed!`);
-      switchTab("orders");
-    }
-
-    function renderOrders() {
-      const container = document.getElementById("ordersListContainer");
-      document.getElementById("ordersCountBadge").textContent = state.orders.length;
-
-      if (!state.orders.length) {
-        container.innerHTML = `<div class="rounded-2xl bg-white p-6 text-center text-xs text-slate-500 border border-slate-100">No orders yet.</div>`;
-        return;
-      }
-
-      container.innerHTML = state.orders.map(o => {
-        const stepIdx = Math.max(0, ORDER_STEPS.indexOf(o.status));
-        return `
-          <div class="rounded-2xl bg-white p-4 shadow-sm border border-slate-100 space-y-3">
-            <div class="flex items-center justify-between">
-              <div>
-                <div class="text-xs font-black text-slate-900">${o.id}</div>
-                <div class="text-[10px] text-slate-500">${o.createdAt} • ${o.paymentMethod}</div>
-              </div>
-              <span class="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-black text-forest">${o.status}</span>
-            </div>
-            <div class="grid grid-cols-4 gap-1">
-              ${ORDER_STEPS.map((st, idx) => `
-                <div class="text-center">
-                  <div class="h-1.5 rounded-full ${idx <= stepIdx ? "bg-emeraldMint" : "bg-slate-200"}"></div>
-                  <div class="mt-1 text-[9px] font-bold ${idx <= stepIdx ? "text-forest" : "text-slate-400"}">${st}</div>
-                </div>
-              `).join("")}
-            </div>
-            <div class="text-xs text-slate-700 space-y-0.5 border-t border-slate-100 pt-2">
-              ${o.items.map(i => `<div class="flex justify-between"><span>${i.title} × ${i.qty}</span><span>₹${i.price * i.qty}</span></div>`).join("")}
-            </div>
-            <div class="text-[11px] text-slate-500 border-t border-slate-100 pt-2">
-              <div><strong class="text-slate-700">${o.customerName}</strong> • ${o.customerPhone}</div>
-              <div class="truncate">${o.customerAddress}</div>
-            </div>
-            <div class="flex justify-between text-xs font-black text-slate-900">
-              <span>Total Paid</span>
-              <span>₹${o.total}</span>
-            </div>
+    function renderProducts() {
+      const q = state.search.trim().toLowerCase();
+      const list = state.products.filter((p) => {
+        const catOk = state.selectedCategory === "All" || p.category === state.selectedCategory;
+        const qOk = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.unit.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      $("productGrid").innerHTML = list.map((p) => `
+        <div class="card">
+          <div>
+            <div class="meta">${p.category} • ${p.unit}</div>
+            <div style="font-weight:700; margin-top:4px;">${p.name}</div>
+            <div class="meta">Stock: ${p.stock}</div>
           </div>
-        `;
-      }).join("");
-    }
-
-    function renderAccount() {
-      const card = document.getElementById("accountCard");
-      if (state.session) {
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <div class="text-base font-black text-slate-900">${state.session.name}</div>
-              <div class="text-xs text-slate-500">${state.session.phone || state.session.email}</div>
-            </div>
-            <button type="button" onclick="logoutUser()" class="rounded-xl bg-rose-50 border border-rose-200 px-3 py-1.5 text-xs font-bold text-rose-700">Logout</button>
-          </div>
-        `;
-      } else {
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <div class="text-sm font-black text-slate-900">Guest User</div>
-              <div class="text-xs text-slate-500">Login with phone or email to order</div>
-            </div>
-            <button type="button" onclick="openAuthModal('login')" class="rounded-xl bg-forest px-3.5 py-2 text-xs font-bold text-white">Login / Sign up</button>
-          </div>
-        `;
-      }
-
-      const wishItems = enforceUniqueProducts(state.products).filter(p => state.wishlist.includes(p.id));
-      document.getElementById("wishlistContainer").innerHTML = wishItems.length
-        ? wishItems.map(productCardHTML).join("")
-        : `<div class="col-span-2 text-xs text-slate-400">No saved items yet.</div>`;
-    }
-
-    // Admin Panel Rendering & Actions
-    function renderAdminPanel() {
-      const revenue = state.orders.reduce((s, o) => s + (o.total || 0), 0);
-      const profit = state.orders.reduce((s, o) => {
-        const itemProfit = (o.items || []).reduce((acc, i) => acc + ((i.price - (i.costPrice || 0)) * i.qty), 0);
-        return s + itemProfit;
-      }, 0);
-
-      document.getElementById("adminKpis").innerHTML = `
-        <div class="rounded-2xl bg-slate-900 border border-slate-800 p-3">
-          <div class="text-[10px] text-slate-400 uppercase font-bold">Orders</div>
-          <div class="text-xl font-black text-white mt-0.5">${state.orders.length}</div>
-        </div>
-        <div class="rounded-2xl bg-slate-900 border border-slate-800 p-3">
-          <div class="text-[10px] text-slate-400 uppercase font-bold">Revenue</div>
-          <div class="text-xl font-black text-emerald-400 mt-0.5">₹${revenue}</div>
-        </div>
-        <div class="rounded-2xl bg-slate-900 border border-slate-800 p-3">
-          <div class="text-[10px] text-slate-400 uppercase font-bold">Est. Margin</div>
-          <div class="text-xl font-black text-amber-400 mt-0.5">₹${profit}</div>
-        </div>
-        <div class="rounded-2xl bg-slate-900 border border-slate-800 p-3">
-          <div class="text-[10px] text-slate-400 uppercase font-bold">Logins</div>
-          <div class="text-xl font-black text-sky-400 mt-0.5">${state.loginAudit.length}</div>
-        </div>
-      `;
-
-      // Orders
-      const ordersEl = document.getElementById("adminTab-orders");
-      ordersEl.innerHTML = state.orders.length
-        ? state.orders.map(o => `
-            <div class="rounded-2xl bg-slate-900 border border-slate-800 p-3.5 space-y-2 text-xs">
-              <div class="flex items-center justify-between">
-                <span class="font-black text-white">${o.id} • ₹${o.total}</span>
-                <select onchange="updateOrderStatus('${o.id}', this.value)" class="rounded-lg bg-slate-800 border border-slate-700 px-2 py-1 text-[11px] text-emerald-400 font-bold">
-                  ${ORDER_STEPS.map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
-                </select>
-              </div>
-              <div class="text-slate-300">${o.customerName} • ${o.customerPhone}</div>
-              <div class="text-slate-400">${o.customerAddress}</div>
-              <div class="text-[11px] text-slate-400 border-t border-slate-800 pt-1.5">
-                ${o.items.map(i => `${i.title} ×${i.qty}`).join(", ")}
-              </div>
-            </div>
-          `).join("")
-        : `<div class="rounded-2xl bg-slate-900 p-5 text-center text-xs text-slate-400">No orders yet.</div>`;
-
-      // Products
-      const prodsEl = document.getElementById("adminProductsList");
-      prodsEl.innerHTML = enforceUniqueProducts(state.products).map(p => `
-        <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-900 border border-slate-800 p-2.5 text-xs">
-          <div class="min-w-0">
-            <div class="font-bold text-white truncate">${p.title}</div>
-            <div class="text-[10px] text-slate-400">${p.category} • ${p.packType} • ${p.unit} • ₹${p.price}</div>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="editAdminProduct('${p.id}')" class="rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-sky-300">Edit</button>
-            <button type="button" onclick="deleteAdminProduct('${p.id}')" class="rounded-lg bg-rose-950 px-2.5 py-1 text-[11px] font-bold text-rose-300">Del</button>
+          <div class="row">
+            <div class="price">₹${p.price}</div>
+            <button class="btn primary" data-add="${p.id}">Add</button>
           </div>
         </div>
       `).join("");
 
-      // Login Audit
-      const auditEl = document.getElementById("adminTab-audit");
-      auditEl.innerHTML = state.loginAudit.length
-        ? state.loginAudit.map(a => `
-            <div class="rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs flex items-center justify-between">
-              <div>
-                <div class="font-bold text-white">${a.name} <span class="text-[10px] text-emerald-400 uppercase">(${a.mode})</span></div>
-                <div class="text-slate-400">${a.contact}</div>
-              </div>
-              <div class="text-[10px] text-slate-500 text-right">${a.time}</div>
-            </div>
-          `).join("")
-        : `<div class="rounded-2xl bg-slate-900 p-5 text-center text-xs text-slate-400">No login records yet.</div>`;
+      document.querySelectorAll("[data-add]").forEach((btn) =>
+        btn.addEventListener("click", () => addToCart(btn.dataset.add))
+      );
     }
 
-    function updateOrderStatus(orderId, status) {
-      state.orders = state.orders.map(o => o.id === orderId ? { ...o, status } : o);
-      saveStorage(STORAGE_KEYS.orders, state.orders);
-      renderAdminPanel();
-      if (state.activeTab === "orders") renderOrders();
-      showToast(`Updated ${orderId} → ${status}`);
+    function addToCart(productId) {
+      const prod = state.products.find((p) => p.id === productId);
+      if (!prod) return;
+      const existing = state.cart.find((i) => i.id === productId);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ id: prod.id, name: prod.name, unit: prod.unit, price: prod.price, qty: 1 });
+      localStorage.setItem("apna_cart", JSON.stringify(state.cart));
+      renderCartBar();
+      toast(`${prod.name} added`);
     }
 
-    function resetAdminProductForm() {
-      document.getElementById("adminProdFormTitle").textContent = "Add Product";
-      document.getElementById("prodEditId").value = "";
-      document.getElementById("adminProductForm").reset();
-      document.getElementById("prodInStock").checked = true;
+    function renderCartBar() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      const total = state.cart.reduce((s, i) => s + i.qty * i.price, 0);
+      $("cartSummary").textContent = `Cart: ${count} items • ₹${total}`;
+      $("userSummary").textContent = state.currentUser
+        ? `${state.currentUser.name} (${state.currentUser.phone || state.currentUser.email})`
+        : "Not signed in (required for checkout)";
     }
 
-    function editAdminProduct(id) {
-      const p = state.products.find(x => x.id === id);
-      if (!p) return;
-      document.getElementById("adminProdFormTitle").textContent = "Edit Product";
-      document.getElementById("prodEditId").value = p.id;
-      document.getElementById("prodTitle").value = p.title;
-      document.getElementById("prodCategory").value = p.category;
-      document.getElementById("prodPackType").value = p.packType || "Grocery";
-      document.getElementById("prodPrice").value = p.price;
-      document.getElementById("prodCost").value = p.costPrice || 0;
-      document.getElementById("prodUnit").value = p.unit;
-      document.getElementById("prodImage").value = p.image || "";
-      document.getElementById("prodDescription").value = p.description || "";
-      document.getElementById("prodInStock").checked = p.inStock !== false;
-      document.getElementById("prodDeal").checked = Boolean(p.deal);
-    }
-
-    function saveAdminProduct(e) {
-      e.preventDefault();
-      const editId = document.getElementById("prodEditId").value.trim();
-      const title = document.getElementById("prodTitle").value.trim();
-      const price = Number(document.getElementById("prodPrice").value) || 0;
-      if (!title || price <= 0) return;
-
-      const dup = state.products.some(p => p.id !== editId && p.title.trim().toLowerCase() === title.toLowerCase());
-      if (dup) {
-        showToast("Duplicate title not allowed");
+    function renderCartModal() {
+      if (!state.cart.length) {
+        $("cartItems").innerHTML = `<p class="meta">Your cart is empty.</p>`;
+        $("cartTotal").textContent = "₹0";
         return;
       }
+      $("cartItems").innerHTML = state.cart.map((item, idx) => `
+        <div class="list-item row">
+          <div>
+            <strong>${item.name}</strong>
+            <div class="meta">${item.unit} • ₹${item.price} each</div>
+          </div>
+          <div class="row">
+            <button class="btn" data-qty="${idx}:-1">-</button>
+            <span>${item.qty}</span>
+            <button class="btn" data-qty="${idx}:1">+</button>
+          </div>
+        </div>
+      `).join("");
+      const total = state.cart.reduce((s, i) => s + i.qty * i.price, 0);
+      $("cartTotal").textContent = `₹${total}`;
+      document.querySelectorAll("[data-qty]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const [idx, d] = btn.dataset.qty.split(":").map(Number);
+          state.cart[idx].qty += d;
+          if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+          localStorage.setItem("apna_cart", JSON.stringify(state.cart));
+          renderCartBar();
+          renderCartModal();
+        })
+      );
+    }
 
-      const payload = {
-        id: editId || "p_" + Date.now(),
-        title,
-        category: document.getElementById("prodCategory").value,
-        packType: document.getElementById("prodPackType").value,
-        price,
-        mrp: Math.round(price * 1.15),
-        costPrice: Number(document.getElementById("prodCost").value) || 0,
-        unit: document.getElementById("prodUnit").value.trim() || "1 unit",
-        discount: 12,
-        rating: 4.8,
-        image: document.getElementById("prodImage").value.trim() || "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=500&q=80",
-        description: document.getElementById("prodDescription").value.trim() || "Freshly stocked at Apna store.",
-        inStock: document.getElementById("prodInStock").checked,
-        deal: document.getElementById("prodDeal").checked
+    async function recordLoginAudit(user, method) {
+      try {
+        await addDoc(collection(db, "loginAudit"), {
+          userKey: user.email || user.phone,
+          name: user.name,
+          email: user.email || "",
+          phone: user.phone || "",
+          method,
+          deviceId: state.deviceId,
+          userAgent: navigator.userAgent.slice(0, 120),
+          createdAt: serverTimestamp()
+        });
+      } catch (e) {
+        console.warn("Audit sync error:", e);
+      }
+    }
+
+    async function saveUserProfile(user, method = "form") {
+      const docId = (user.email || user.phone).replace(/[^a-zA-Z0-9_-]/g, "_");
+      const payload = { ...user, deviceId: state.deviceId, updatedAt: serverTimestamp() };
+      state.currentUser = user;
+      localStorage.setItem("apna_user", JSON.stringify(user));
+      renderCartBar();
+      renderUserBox();
+      try {
+        await setDoc(doc(db, "users", docId), payload, { merge: true });
+        await recordLoginAudit(user, method);
+      } catch (e) {
+        toast("Saved locally; check Firestore rules");
+      }
+    }
+
+    function renderUserBox() {
+      const u = state.currentUser;
+      $("currentUserBox").innerHTML = u
+        ? `<div class="list-item"><strong>Active:</strong> ${u.name}<br><span class="meta">${u.phone || ""} • ${u.email || ""}</span></div>`
+        : "";
+    }
+
+    $("authBtn").addEventListener("click", () => {
+      if (state.currentUser) {
+        $("authName").value = state.currentUser.name || "";
+        $("authPhone").value = state.currentUser.phone || "";
+        $("authEmail").value = state.currentUser.email || "";
+        $("authAddress").value = state.currentUser.address || "";
+      }
+      renderUserBox();
+      openModal("authModal");
+    });
+
+    $("authForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const user = {
+        name: $("authName").value.trim(),
+        phone: $("authPhone").value.trim(),
+        email: $("authEmail").value.trim().toLowerCase(),
+        address: $("authAddress").value.trim()
       };
+      await saveUserProfile(user, "register_form");
+      toast("Account synced");
+      closeModal("authModal");
+    });
 
-      if (editId) state.products = state.products.map(p => p.id === editId ? { ...p, ...payload } : p);
-      else state.products.unshift(payload);
-
-      state.products = enforceUniqueProducts(state.products);
-      saveStorage(STORAGE_KEYS.products, state.products);
-      resetAdminProductForm();
-      renderAdminPanel();
-      refreshCurrentCatalogTab();
-      showToast("Product saved");
-    }
-
-    function deleteAdminProduct(id) {
-      state.products = state.products.filter(p => p.id !== id);
-      saveStorage(STORAGE_KEYS.products, state.products);
-      renderAdminPanel();
-      refreshCurrentCatalogTab();
-      showToast("Product deleted");
-    }
-
-    function exportAdminJSON() {
-      const blob = new Blob([JSON.stringify({
-        products: state.products,
-        orders: state.orders,
-        users: state.users,
-        loginAudit: state.loginAudit
-      }, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "apnastore-backup.json";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("JSON exported");
-    }
-
-    function resetDemoData() {
-      Object.values(STORAGE_KEYS).forEach(k => {
-        try { localStorage.removeItem(k); } catch {}
-      });
-      state.products = enforceUniqueProducts(DEFAULT_PRODUCTS);
-      state.orders = [];
-      state.cart = {};
-      state.wishlist = ["ff1", "cd1"];
-      state.users = [];
-      state.session = null;
-      state.loginAudit = [];
-      updateCartBadge();
-      syncAuthUI();
-      renderAdminPanel();
-      refreshCurrentCatalogTab();
-      showToast("Demo data reset");
-    }
-
-    // Keyboard shortcut Ctrl+Shift+A for hidden Admin PIN
-    document.addEventListener("keydown", e => {
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") {
-        e.preventDefault();
-        openAdminPinModal();
+    $("googleSignInBtn").addEventListener("click", async () => {
+      try {
+        const res = await signInWithPopup(auth, googleProvider);
+        const gUser = res.user;
+        const user = {
+          name: gUser.displayName || "Google Customer",
+          email: (gUser.email || "").toLowerCase(),
+          phone: state.currentUser?.phone || "",
+          address: state.currentUser?.address || ""
+        };
+        await saveUserProfile(user, "google");
+        toast("Google sign-in synced");
+        closeModal("authModal");
+      } catch (err) {
+        toast("Google sign-in failed: " + err.code);
       }
     });
 
-    // Boot
-    function initApp() {
-      const savedProducts = loadStorage(STORAGE_KEYS.products, null);
-      state.products = enforceUniqueProducts([
-        ...(Array.isArray(savedProducts) ? savedProducts : []),
-        ...DEFAULT_PRODUCTS
-      ]);
-      state.orders = loadStorage(STORAGE_KEYS.orders, []);
-      state.cart = loadStorage(STORAGE_KEYS.cart, {});
-      state.wishlist = loadStorage(STORAGE_KEYS.wishlist, ["ff1", "cd1"]);
-      state.users = loadStorage(STORAGE_KEYS.users, []);
-      state.session = loadStorage(STORAGE_KEYS.session, null);
-      state.loginAudit = loadStorage(STORAGE_KEYS.loginAudit, []);
-      state.settings = loadStorage(STORAGE_KEYS.settings, state.settings);
+    $("openCartBtn").addEventListener("click", () => {
+      renderCartModal();
+      openModal("cartModal");
+    });
 
-      updateCartBadge();
-      syncAuthUI();
-      renderHome();
-      renderAisles();
-      renderOrders();
-      renderCart();
-      renderAccount();
+    $("placeOrderBtn").addEventListener("click", async () => {
+      if (!state.cart.length) return toast("Cart is empty");
+      if (!state.currentUser || !state.currentUser.phone || !state.currentUser.address) {
+        closeModal("cartModal");
+        openModal("authModal");
+        return toast("Please complete registration before checkout");
+      }
+      const total = state.cart.reduce((s, i) => s + i.qty * i.price, 0);
+      const order = {
+        customer: state.currentUser,
+        items: state.cart,
+        total,
+        paymentMethod: $("paymentMethod").value,
+        status: "Placed",
+        deviceId: state.deviceId,
+        createdAt: serverTimestamp()
+      };
+      try {
+        await addDoc(collection(db, "orders"), order);
+        state.cart = [];
+        localStorage.setItem("apna_cart", "[]");
+        renderCartBar();
+        renderCartModal();
+        closeModal("cartModal");
+        toast("Order placed & synced!");
+      } catch (e) {
+        toast("Order sync failed");
+      }
+    });
 
-      // Safe splash auto-dismiss so it never blocks
-      setTimeout(dismissSplash, 2000);
+    $("ordersBtn").addEventListener("click", () => {
+      const email = state.currentUser?.email;
+      const phone = state.currentUser?.phone;
+      const mine = state.orders.filter((o) =>
+        (email && o.customer?.email === email) || (phone && o.customer?.phone === phone)
+      );
+      $("myOrdersList").innerHTML = mine.length
+        ? mine.map((o) => `
+          <div class="list-item">
+            <div class="row"><strong>₹${o.total}</strong><span>${o.status}</span></div>
+            <div class="meta">${o.items.map((i) => `${i.name} (${i.unit}) x${i.qty}`).join(", ")}</div>
+          </div>
+        `).join("")
+        : `<p class="meta">No orders found yet.</p>`;
+      openModal("ordersModal");
+    });
+
+    let tapTimes = [];
+    $("brandHeader").addEventListener("click", () => {
+      const now = Date.now();
+      tapTimes = tapTimes.filter((t) => now - t < 3000);
+      tapTimes.push(now);
+      if (tapTimes.length >= 7) {
+        tapTimes = [];
+        $("adminPinInput").value = "";
+        openModal("pinModal");
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
+        $("adminPinInput").value = "";
+        openModal("pinModal");
+      }
+    });
+
+    $("unlockAdminBtn").addEventListener("click", () => {
+      if ($("adminPinInput").value.trim() === ADMIN_PIN) {
+        closeModal("pinModal");
+        renderAdmin();
+        openModal("adminModal");
+      } else {
+        toast("Invalid PIN");
+      }
+    });
+
+    document.querySelectorAll("[data-admin-tab]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        state.adminTab = btn.dataset.adminTab;
+        renderAdmin();
+      })
+    );
+
+    function renderAdmin() {
+      const box = $("adminContent");
+      if (state.adminTab === "orders") {
+        box.innerHTML = state.orders.length
+          ? state.orders.map((o) => `
+            <div class="list-item">
+              <div class="row">
+                <strong>${o.customer?.name || "Customer"} • ₹${o.total}</strong>
+                <select data-order-status="${o.id}" style="width:auto; padding:4px 8px;">
+                  ${["Placed", "Preparing", "Out for Delivery", "Delivered", "Cancelled"].map((st) =>
+                    `<option ${o.status === st ? "selected" : ""}>${st}</option>`
+                  ).join("")}
+                </select>
+              </div>
+              <div class="meta">${o.customer?.phone || ""} • ${o.customer?.address || ""}</div>
+              <div class="meta">${(o.items || []).map((i) => `${i.name} (${i.unit}) x${i.qty}`).join(", ")}</div>
+            </div>
+          `).join("")
+          : `<p class="meta">No orders yet.</p>`;
+
+        document.querySelectorAll("[data-order-status]").forEach((sel) =>
+          sel.addEventListener("change", async () => {
+            await updateDoc(doc(db, "orders", sel.dataset.orderStatus), { status: sel.value });
+            toast("Order status updated");
+          })
+        );
+      } else if (state.adminTab === "customers") {
+        box.innerHTML = state.users.length
+          ? state.users.map((u) => `
+            <div class="list-item">
+              <strong>${u.name}</strong> • <span class="meta">${u.phone || ""} • ${u.email || ""}</span>
+              <div class="meta">${u.address || ""}</div>
+            </div>
+          `).join("")
+          : `<p class="meta">No registered customers yet.</p>`;
+      } else if (state.adminTab === "audit") {
+        box.innerHTML = state.audit.length
+          ? state.audit.slice(0, 60).map((a) => `
+            <div class="list-item">
+              <strong>${a.name}</strong> (${a.method}) • <span class="meta">${a.email || a.phone || ""}</span>
+              <div class="meta">Device: ${a.deviceId}</div>
+            </div>
+          `).join("")
+          : `<p class="meta">No login audit entries yet.</p>`;
+      } else {
+        box.innerHTML = `
+          <form id="addProdForm" style="display:grid; gap:8px;">
+            <input id="pName" placeholder="Product Name (e.g. Pepsi)" required />
+            <input id="pUnit" placeholder="Variant / Unit (e.g. 300ml Can / 750ml Bottle)" required />
+            <select id="pCat">
+              <option>Grocery</option>
+              <option>Fast Food</option>
+              <option>Cold Drinks</option>
+            </select>
+            <input id="pPrice" type="number" placeholder="Price (₹)" required />
+            <input id="pStock" type="number" placeholder="Stock" value="20" required />
+            <button class="btn primary" type="submit">Add Unique Product</button>
+          </form>
+        `;
+        $("addProdForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const name = $("pName").value.trim();
+          const unit = $("pUnit").value.trim();
+          const key = normalizeKey(name, unit);
+          const dup = state.products.some((p) => normalizeKey(p.name, p.unit) === key);
+          if (dup) return toast("Duplicate product + variant blocked!");
+          const item = {
+            name, unit,
+            category: $("pCat").value,
+            price: Number($("pPrice").value),
+            stock: Number($("pStock").value)
+          };
+          await addDoc(collection(db, "products"), item);
+          toast("Product added & synced");
+          state.adminTab = "orders";
+          renderAdmin();
+        });
+      }
     }
 
-    window.addEventListener("DOMContentLoaded", initApp);
+    function startRealtimeListeners() {
+      const pill = $("syncStatus");
+      const setLive = (ok) => {
+        pill.textContent = ok ? "Firestore Live" : "Offline / Check Config";
+        pill.className = "sync-pill " + (ok ? "live" : "");
+      };
+
+      onSnapshot(collection(db, "products"), (snap) => {
+        setLive(true);
+        const cloud = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        const map = new Map();
+        DEFAULT_PRODUCTS.forEach((p) => map.set(normalizeKey(p.name, p.unit), p));
+        cloud.forEach((p) => map.set(normalizeKey(p.name, p.unit), p));
+        state.products = Array.from(map.values());
+        renderCategories();
+        renderProducts();
+      }, () => setLive(false));
+
+      onSnapshot(collection(db, "users"), (snap) => {
+        state.users = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        if ($("adminModal").classList.contains("open") && state.adminTab === "customers") renderAdmin();
+      });
+
+      onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
+        const fresh = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        if (!ordersInitialized) {
+          fresh.forEach((o) => knownOrderIds.add(o.id));
+          ordersInitialized = true;
+        } else {
+          fresh.forEach((o) => {
+            if (!knownOrderIds.has(o.id)) {
+              knownOrderIds.add(o.id);
+              if (alarmEnabled) startOrderAlarm(o);
+            }
+          });
+        }
+        state.orders = fresh;
+        if ($("adminModal").classList.contains("open") && state.adminTab === "orders") renderAdmin();
+      });
+
+      onSnapshot(query(collection(db, "loginAudit"), orderBy("createdAt", "desc")), (snap) => {
+        state.audit = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        if ($("adminModal").classList.contains("open") && state.adminTab === "audit") renderAdmin();
+      });
+    }
+
+    onAuthStateChanged(auth, (u) => {
+      if (u && !state.currentUser) {
+        state.currentUser = { name: u.displayName || "Customer", email: u.email || "", phone: "", address: "" };
+        renderCartBar();
+      }
+    });
+
+    $("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderProducts();
+    });
+
+    renderCategories();
+    renderProducts();
+    renderCartBar();
+    startRealtimeListeners();
   </script>
 </body>
 </html>
