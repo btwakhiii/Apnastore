@@ -27,7 +27,7 @@
       padding-bottom: 94px;
     }
 
-    /* ===== BLINKIT VIDEO SPLASH SCREEN ===== */
+    /* ===== SPLASH SCREEN ===== */
     #splash {
       position: fixed;
       inset: 0;
@@ -42,40 +42,16 @@
       padding: 24px;
       transition: opacity 0.35s ease, visibility 0.35s ease;
     }
-    #splash.done {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .splash-stage {
-      width: 112px;
-      height: 112px;
-      display: grid;
-      place-items: center;
-      position: relative;
-    }
-    .splash-icon {
-      font-size: 4.1rem;
-      animation: splashPop 0.9s ease-in-out infinite alternate;
-      filter: drop-shadow(0 10px 18px rgba(0,0,0,0.12));
-    }
+    #splash.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash-stage { width: 112px; height: 112px; display: grid; place-items: center; }
+    .splash-icon { font-size: 4.1rem; animation: splashPop 0.9s ease-in-out infinite alternate; }
     @keyframes splashPop {
       0% { transform: scale(0.88) translateY(4px); }
       100% { transform: scale(1.08) translateY(-6px); }
     }
-    .splash-title {
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: #111827;
-    }
+    .splash-title { font-size: 1.5rem; font-weight: 900; color: #111827; }
     .splash-title span { color: var(--green); }
-    .splash-sub {
-      font-size: 1.06rem;
-      color: #8b929c;
-      max-width: 270px;
-      line-height: 1.35;
-      font-weight: 500;
-    }
+    .splash-sub { font-size: 1.02rem; color: #6b7280; max-width: 280px; line-height: 1.35; font-weight: 500; }
     .splash-skip {
       margin-top: 6px;
       border: 1px solid var(--border);
@@ -96,12 +72,7 @@
       top: 0;
       z-index: 40;
     }
-    .hdr-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .hdr-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .brand-tap { cursor: pointer; user-select: none; }
     .brand-mini { font-size: 0.78rem; font-weight: 800; color: #1f2937; }
     .eta-title { font-size: 1.55rem; font-weight: 900; line-height: 1.1; color: #111827; }
@@ -156,14 +127,7 @@
       color: var(--text);
     }
 
-    /* TOP CATEGORY TABS */
-    .top-tabs {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      padding: 10px 2px 2px;
-      scrollbar-width: none;
-    }
+    .top-tabs { display: flex; gap: 14px; overflow-x: auto; padding: 10px 2px 2px; scrollbar-width: none; }
     .top-tabs::-webkit-scrollbar { display: none; }
     .t-tab {
       display: flex;
@@ -182,8 +146,6 @@
     .t-tab img { width: 26px; height: 26px; object-fit: cover; border-radius: 8px; }
 
     .container { max-width: 980px; margin: 0 auto; padding: 10px 12px; }
-
-    /* PROMO STRIP */
     .promo-strip {
       background: linear-gradient(110deg, #064e3b, #047857);
       color: #fff;
@@ -207,40 +169,14 @@
     .promo-strip h3 { margin: 0 0 2px; font-size: 1.04rem; }
     .promo-strip p { margin: 0; font-size: 0.78rem; color: #d1fae5; }
 
-    .sec-title {
-      font-size: 1.08rem;
-      font-weight: 900;
-      margin: 14px 0 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .sec-link {
-      border: none;
-      background: none;
-      color: var(--green);
-      font-weight: 800;
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
+    .sec-title { font-size: 1.08rem; font-weight: 900; margin: 14px 0 10px; display: flex; align-items: center; justify-content: space-between; }
+    .sec-link { border: none; background: none; color: var(--green); font-weight: 800; font-size: 0.84rem; cursor: pointer; }
 
-    /* HORIZONTAL PREVIOUSLY BOUGHT */
-    .h-scroll {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      scrollbar-width: none;
-    }
+    .h-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
     .h-scroll::-webkit-scrollbar { display: none; }
     .h-scroll .prod-card { min-width: 152px; max-width: 152px; flex-shrink: 0; }
 
-    /* PRODUCT CARD */
-    .prod-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
+    .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     @media (min-width: 720px) { .prod-grid { grid-template-columns: repeat(3, 1fr); } }
     .prod-card {
       background: var(--card);
@@ -262,303 +198,73 @@
       position: relative;
     }
     .prod-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .unit-tag {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #4b5563;
-      background: #f3f4f6;
-      padding: 2px 6px;
-      border-radius: 6px;
-      width: fit-content;
-    }
-    .prod-name {
-      font-size: 0.84rem;
-      font-weight: 800;
-      line-height: 1.25;
-      min-height: 2.1em;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
+    .unit-tag { display: inline-block; font-size: 0.68rem; font-weight: 700; color: #4b5563; background: #f3f4f6; padding: 2px 6px; border-radius: 6px; width: fit-content; }
+    .prod-name { font-size: 0.84rem; font-weight: 800; line-height: 1.25; min-height: 2.1em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .off-text { color: var(--blue); font-weight: 800; font-size: 0.7rem; }
     .meta-row { font-size: 0.68rem; color: var(--muted); font-weight: 600; }
-    .price-add-row {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin-top: auto;
-      gap: 4px;
-    }
+    .price-add-row { display: flex; align-items: flex-end; justify-content: space-between; margin-top: auto; gap: 4px; }
     .price-now { font-size: 0.96rem; font-weight: 900; }
     .price-mrp { font-size: 0.72rem; color: #9ca3af; text-decoration: line-through; margin-left: 3px; }
-    .add-btn {
-      border: 1.5px solid var(--green);
-      background: #f4fff6;
-      color: var(--green);
-      font-weight: 900;
-      font-size: 0.76rem;
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .qty-stepper {
-      display: flex;
-      align-items: center;
-      background: var(--green);
-      color: #fff;
-      border-radius: 8px;
-      overflow: hidden;
-      font-weight: 900;
-      font-size: 0.8rem;
-    }
-    .qty-stepper button {
-      border: none;
-      background: transparent;
-      color: #fff;
-      padding: 5px 8px;
-      font-weight: 900;
-      cursor: pointer;
-    }
+    .add-btn { border: 1.5px solid var(--green); background: #f4fff6; color: var(--green); font-weight: 900; font-size: 0.76rem; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+    .qty-stepper { display: flex; align-items: center; background: var(--green); color: #fff; border-radius: 8px; overflow: hidden; font-weight: 900; font-size: 0.8rem; }
+    .qty-stepper button { border: none; background: transparent; color: #fff; padding: 5px 8px; font-weight: 900; cursor: pointer; }
 
-    /* 4-COL CATEGORY TILES */
-    .cat-tile-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .cat-tile {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 5px;
-      cursor: pointer;
-    }
-    .cat-tile-img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: #eef4f7;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid #e5e7eb;
-    }
+    .cat-tile-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .cat-tile { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; cursor: pointer; }
+    .cat-tile-img { width: 100%; aspect-ratio: 1 / 1; background: #eef4f7; border-radius: 14px; overflow: hidden; border: 1px solid #e5e7eb; }
     .cat-tile-img img { width: 100%; height: 100%; object-fit: cover; }
     .cat-tile-name { font-size: 0.72rem; font-weight: 800; color: #1f2937; line-height: 1.2; }
 
-    /* SPLIT CATEGORIES VIEW */
-    .split-view {
-      display: grid;
-      grid-template-columns: 86px 1fr;
-      gap: 10px;
-      align-items: start;
-    }
-    .side-cats {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 6px 4px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      position: sticky;
-      top: 165px;
-    }
-    .side-cat-btn {
-      border: none;
-      background: transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      padding: 8px 4px;
-      border-radius: 10px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #4b5563;
-      cursor: pointer;
-      border-left: 3px solid transparent;
-    }
+    .split-view { display: grid; grid-template-columns: 86px 1fr; gap: 10px; align-items: start; }
+    .side-cats { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 6px 4px; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 165px; }
+    .side-cat-btn { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border-radius: 10px; font-size: 0.68rem; font-weight: 700; color: #4b5563; cursor: pointer; border-left: 3px solid transparent; }
     .side-cat-btn img { width: 38px; height: 38px; object-fit: cover; border-radius: 10px; }
-    .side-cat-btn.active {
-      background: var(--green-soft);
-      color: var(--green);
-      border-left-color: var(--green);
-    }
+    .side-cat-btn.active { background: var(--green-soft); color: var(--green); border-left-color: var(--green); }
 
-    /* ACCOUNT VIEW */
-    .account-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-    .acc-quick-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .acc-quick-btn {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .acc-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 0;
-      border-bottom: 1px solid #f1f5f9;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .account-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+    .acc-quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    .acc-quick-btn { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .acc-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
     .acc-row:last-child { border-bottom: none; }
 
-    /* FLOATING BOTTOM NAV */
-    .bottom-nav-wrap {
-      position: fixed;
-      left: 12px;
-      right: 12px;
-      bottom: 10px;
-      z-index: 50;
-      display: flex;
-      justify-content: center;
-      pointer-events: none;
-    }
-    .bottom-nav {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 520px;
-      background: rgba(255,255,255,0.97);
-      border: 1px solid #e5e7eb;
-      border-radius: 999px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 5px 6px;
-      gap: 2px;
-    }
-    .nav-btn {
-      border: none;
-      background: transparent;
-      color: #4b5563;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 6px 2px;
-      border-radius: 999px;
-      cursor: pointer;
-      position: relative;
-    }
+    .bottom-nav-wrap { position: fixed; left: 12px; right: 12px; bottom: 10px; z-index: 50; display: flex; justify-content: center; pointer-events: none; }
+    .bottom-nav { pointer-events: auto; width: 100%; max-width: 520px; background: rgba(255,255,255,0.97); border: 1px solid #e5e7eb; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); display: grid; grid-template-columns: repeat(5, 1fr); padding: 5px 6px; gap: 2px; }
+    .nav-btn { border: none; background: transparent; color: #4b5563; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.68rem; font-weight: 700; padding: 6px 2px; border-radius: 999px; cursor: pointer; position: relative; }
     .nav-btn.active { background: #f3f4f6; color: #111827; font-weight: 900; }
     .nav-btn span:first-child { font-size: 1.15rem; }
-    .cart-badge {
-      position: absolute;
-      top: 1px;
-      right: 16%;
-      background: var(--green);
-      color: #fff;
-      font-size: 0.62rem;
-      font-weight: 900;
-      padding: 1px 5px;
-      border-radius: 999px;
-    }
+    .cart-badge { position: absolute; top: 1px; right: 16%; background: var(--green); color: #fff; font-size: 0.62rem; font-weight: 900; padding: 1px 5px; border-radius: 999px; }
 
-    /* MODALS */
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: rgba(15,23,42,0.55);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-    }
+    .backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(15,23,42,0.55); display: none; align-items: flex-end; justify-content: center; }
     @media (min-width: 640px) { .backdrop { align-items: center; padding: 16px; } }
     .backdrop.open { display: flex; }
-    .sheet {
-      background: #fff;
-      width: 100%;
-      max-width: 600px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-top-left-radius: 22px;
-      border-top-right-radius: 22px;
-      padding: 18px;
-    }
+    .sheet { background: #fff; width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; border-top-left-radius: 22px; border-top-right-radius: 22px; padding: 18px; }
     @media (min-width: 640px) { .sheet { border-radius: 22px; } }
 
-    .btn {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text);
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
+    .btn { border: 1px solid var(--border); background: #f8fafc; color: var(--text); padding: 9px 12px; border-radius: 10px; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
     .btn.green { background: var(--green); color: #fff; border: none; }
     .btn.orange { background: var(--orange); color: #fff; border: none; }
     .btn.red { background: var(--red); color: #fff; border: none; }
     .btn.blue { background: var(--blue); color: #fff; border: none; }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #f9fafb;
-      color: var(--text);
-      font-size: 0.9rem;
-    }
+    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #f9fafb; color: var(--text); font-size: 0.9rem; }
     .box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-bottom: 9px; }
     .muted { color: var(--muted); font-size: 0.8rem; }
     .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
     .stat-card { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 10px; }
     .stat-card .lbl { font-size: 0.72rem; color: #166534; font-weight: 700; }
     .stat-card .val { font-size: 1.2rem; font-weight: 900; color: #14532d; margin-top: 2px; }
-    .toast {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10000;
-      background: #111827;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      display: none;
-    }
+    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 10000; background: #111827; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; display: none; }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
   <!-- SPLASH SCREEN -->
-  <div id="splash" onclick="hideSplash()">
+  <div id="splash">
     <div class="splash-stage"><span id="splashIcon" class="splash-icon">🎁</span></div>
     <div class="splash-title">Apna <span>store</span></div>
     <div class="splash-sub">Everything you need, delivered at your doorstep</div>
-    <button type="button" class="splash-skip" onclick="event.stopPropagation(); hideSplash();">Enter Store →</button>
+    <button type="button" class="splash-skip" id="skipSplashBtn">Enter Store →</button>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -566,7 +272,7 @@
   <!-- HEADER -->
   <header class="top-header">
     <div class="hdr-top">
-      <div id="brandTap" class="brand-tap" title="Tap 7 times for Admin Panel">
+      <div id="brandTap" class="brand-tap" title="Tap 7 times for Partner Login">
         <div class="brand-mini">Apna store in</div>
         <div class="eta-title">12 minutes</div>
         <div id="headerAddr" class="addr-line">HOME • Set delivery address ▾</div>
@@ -578,7 +284,7 @@
     </div>
     <div class="search-box">
       <span>🔍</span>
-      <input id="searchInput" type="search" placeholder="Search for atta, dal, coke, momos..." />
+      <input id="searchInput" type="search" placeholder="Search pepsi, coke, sprite, bhindi, atta..." />
       <span>🎤</span>
     </div>
     <div id="topTabs" class="top-tabs"></div>
@@ -589,7 +295,7 @@
       <div class="promo-strip">
         <div>
           <span class="promo-pill">ZERO DELIVERY ABOVE ₹199</span>
-          <h3>Fresh Grocery & Street Food</h3>
+          <h3>Fresh Grocery, Cold Drinks & Street Food</h3>
           <p>Cash on Delivery & UPI • Fast 12 min doorstep drop</p>
         </div>
         <div style="font-size:2.4rem;">🛍️</div>
@@ -642,7 +348,7 @@
       <div class="account-card">
         <div style="font-weight:900; margin-bottom:6px;">Your information</div>
         <div class="acc-row" id="accAddrRow"><span>📍 Address book</span><span id="accAddrVal" class="muted" style="max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Add address ›</span></div>
-        <div class="acc-row" id="accAdminRow"><span>🔐 Admin panel</span><span class="muted">Owner PIN ›</span></div>
+        <div class="acc-row" id="accAdminRow"><span>🔐 Partner / Admin panel</span><span id="accAdminStatus" class="muted">Sign in ›</span></div>
       </div>
     </section>
   </main>
@@ -711,35 +417,65 @@
     </div>
   </div>
 
+  <!-- PARTNER / ADMIN LOGIN MODAL (NO PASSWORD SHOWN IN UI) -->
   <div id="pinModal" class="backdrop">
-    <div class="sheet" style="max-width:360px;">
-      <div class="row"><h3 style="margin:0;">Admin Unlock</h3><button class="btn" data-close="pinModal">✕</button></div>
-      <p class="muted">Enter 4-digit Owner PIN (8285)</p>
-      <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" />
-      <button id="pinUnlockBtn" class="btn green" style="width:100%; margin-top:10px;">Unlock Admin Panel</button>
+    <div class="sheet" style="max-width:380px;">
+      <div class="row"><h3 style="margin:0;">Partner / Admin Login</h3><button class="btn" data-close="pinModal">✕</button></div>
+      <p class="muted" style="margin:8px 0 10px;">Firebase Email/Password se sign in karo taaki live orders sync hon.</p>
+      <form id="adminLoginForm" style="display:grid; gap:9px;">
+        <input id="adminEmailInput" type="email" placeholder="Partner / Admin Email" required autocomplete="username" />
+        <input id="adminPassInput" type="password" placeholder="Password" required autocomplete="current-password" />
+        <button id="pinUnlockBtn" class="btn green" type="submit" style="width:100%;">Sign In & Open Panel</button>
+      </form>
     </div>
   </div>
 
   <div id="adminModal" class="backdrop">
     <div class="sheet" style="max-width:780px;">
-      <div class="row"><h3 style="margin:0;">🛠️ Admin Panel — Apna store</h3><button class="btn" data-close="adminModal">✕</button></div>
+      <div class="row">
+        <h3 style="margin:0;">🛠️ Admin Panel — Apna store</h3>
+        <div class="row">
+          <button id="adminLogoutBtn" class="btn red" type="button">Logout</button>
+          <button class="btn" data-close="adminModal">✕</button>
+        </div>
+      </div>
       <div class="row" style="margin:10px 0;">
-        <button id="enableRingBtn" class="btn orange">🔔 Enable & Test Order Ring</button>
-        <button id="stopRingBtn" class="btn red hidden">🔇 Stop Ring</button>
+        <button id="enableRingBtn" class="btn orange" type="button">🔔 Enable & Test Order Ring</button>
+        <button id="stopRingBtn" class="btn red hidden" type="button">🔇 Stop Ring</button>
       </div>
       <div id="adminStats" class="stats-grid"></div>
       <div class="row" style="margin-bottom:12px;">
-        <button class="btn green" data-atab="orders">Orders</button>
-        <button class="btn" data-atab="products">Items & Delete</button>
-        <button class="btn" data-atab="add">+ Add Item</button>
-        <button class="btn" data-atab="customers">Customers</button>
+        <button class="btn green" data-atab="orders" type="button">Orders</button>
+        <button class="btn" data-atab="products" type="button">Items & Delete</button>
+        <button class="btn" data-atab="add" type="button">+ Add Item</button>
+        <button class="btn" data-atab="customers" type="button">Customers</button>
       </div>
       <div id="adminBody"></div>
     </div>
   </div>
 
-  <script>
-    const ADMIN_PIN = "8285";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, query, orderBy,
+      updateDoc, doc, getDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDUXWOIgFzy8PlcTSS6xGK0vzdZQtvTDW8",
+      authDomain: "quick-drop-local.firebaseapp.com",
+      projectId: "quick-drop-local",
+      storageBucket: "quick-drop-local.firebasestorage.app",
+      messagingSenderId: "1035987622256",
+      appId: "1:1035987622256:web:7cbbfbe2fb96a45daf97b5",
+      measurementId: "G-ZD63ENTXLD"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
     const $ = (id) => document.getElementById(id);
 
     const splashIcons = ["🎁", "🍬", "💄"];
@@ -753,7 +489,9 @@
       const sp = $("splash");
       if (sp) sp.classList.add("done");
     }
-    setTimeout(hideSplash, 2200);
+    setTimeout(hideSplash, 2000);
+    $("splash").addEventListener("click", hideSplash);
+    $("skipSplashBtn").addEventListener("click", (e) => { e.stopPropagation(); hideSplash(); });
 
     function toast(msg) {
       const t = $("toast");
@@ -776,28 +514,218 @@
       { name: "Fast Food", icon: "🍕", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=300&q=80" }
     ];
 
-    const DEFAULT_PRODUCTS = [
-      { id: "s-bingo", name: "Bingo Mad Angles Achaari Masti Chips", category: "Snacks & Chips", unit: "56 g", price: 19, mrp: 20, cost: 14, stock: 50, rating: "4.6", desc: "Crispy achaari masala chips.", image: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=500&q=80" },
-      { id: "c-slice", name: "Slice Mango Drink", category: "Cold Drinks", unit: "600 ml", price: 38, mrp: 40, cost: 30, stock: 40, rating: "4.7", desc: "Chilled mango drink.", image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500&q=80" },
-      { id: "v-apple", name: "Kashmir Delicious Apple (Seb)", category: "Vegetables & Fruits", unit: "500 g", price: 153, mrp: 183, cost: 115, stock: 25, rating: "4.6", desc: "Very sweet Kashmiri apples.", image: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=500&q=80" },
-      { id: "v-orange", name: "Nagpur Orange", category: "Vegetables & Fruits", unit: "500 g", price: 52, mrp: 64, cost: 36, stock: 30, rating: "4.5", desc: "Fresh juicy Nagpur oranges.", image: "https://images.unsplash.com/photo-1547514701-42782101795e?w=500&q=80" },
-      { id: "v-coriander", name: "Coriander Bunch (Dhaniya Patta)", category: "Vegetables & Fruits", unit: "100 g", price: 12, mrp: 15, cost: 8, stock: 40, rating: "4.5", desc: "Fresh green coriander.", image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=500&q=80" },
-      { id: "v-onion", name: "Onion (Pyaz)", category: "Vegetables & Fruits", unit: "1 kg", price: 49, mrp: 63, cost: 35, stock: 45, rating: "4.4", desc: "Fresh red onions.", image: "https://images.unsplash.com/photo-1508747703725-719777637510?w=500&q=80" },
-      { id: "g-atta", name: "Aashirvaad Atta 5kg", category: "Atta, Rice & Dal", unit: "5 kg Bag", price: 245, mrp: 290, cost: 210, stock: 20, rating: "4.8", desc: "Whole wheat chakki atta.", image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=500&q=80" },
-      { id: "g-dal", name: "Toor Dal 1kg", category: "Atta, Rice & Dal", unit: "1 kg Pack", price: 155, mrp: 185, cost: 128, stock: 25, rating: "4.6", desc: "High-protein toor dal.", image: "https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=500&q=80" },
-      { id: "o-oil", name: "Fortune Sunflower Oil", category: "Oil & Masala", unit: "1 L Pouch", price: 148, mrp: 175, cost: 125, stock: 18, rating: "4.7", desc: "Light cooking oil.", image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500&q=80" },
-      { id: "d-milk", name: "Amul Taaza Toned Milk", category: "Dairy & Bread", unit: "500 ml", price: 28, mrp: 30, cost: 25, stock: 50, rating: "4.9", desc: "Fresh toned milk.", image: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=500&q=80" },
-      { id: "f-pizza", name: "Cheese Burst Pizza", category: "Fast Food", unit: "Medium", price: 199, mrp: 249, cost: 120, stock: 15, rating: "4.7", desc: "Loaded cheese crust pizza.", image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&q=80" },
-      { id: "f-momos", name: "Steamed Momos (8 pcs)", category: "Fast Food", unit: "8 pcs Plate", price: 80, mrp: 100, cost: 45, stock: 30, rating: "4.6", desc: "Hot veg dumplings.", image: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=500&q=80" }
-    ];
+    // Unique SVG data-URI generator so EVERY single product has its own distinct image (zero reuse)
+    function makeUniqueImg(label, sub, bg1, bg2, emoji) {
+      const safeLabel = String(label).slice(0, 22).replace(/[<>&"]/g, "");
+      const safeSub = String(sub).slice(0, 14).replace(/[<>&"]/g, "");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+        <rect width="400" height="300" rx="24" fill="url(#g)"/>
+        <circle cx="200" cy="112" r="56" fill="rgba(255,255,255,0.22)"/>
+        <text x="200" y="132" text-anchor="middle" font-size="60">${emoji}</text>
+        <text x="200" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="800" fill="#ffffff">${safeLabel}</text>
+        <text x="200" y="246" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="600" fill="rgba(255,255,255,0.9)">${safeSub}</text>
+      </svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    function buildCatalog() {
+      const items = [];
+      let idx = 1;
+      const pushItem = (cat, name, unit, price, mrp, cost, emoji, c1, c2, desc) => {
+        const id = "apna_" + (idx++) + "_" + name.toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 14);
+        items.push({
+          id,
+          name,
+          category: cat,
+          unit,
+          price,
+          mrp,
+          cost,
+          stock: 30,
+          rating: (4.4 + ((idx % 6) * 0.1)).toFixed(1),
+          desc,
+          image: makeUniqueImg(name, unit, c1, c2, emoji)
+        });
+      };
+
+      // COLD DRINKS (Pepsi, Coke, Mountain Dew, Sprite + all major drinks)
+      const coldDrinks = [
+        ["Pepsi Black Can", "300 ml", 40, 40, 30, "🥤", "#0f172a", "#1e3a8a"],
+        ["Pepsi Regular Bottle", "750 ml", 45, 48, 34, "🍾", "#1d4ed8", "#0284c7"],
+        ["Pepsi Diet Can", "330 ml", 42, 45, 32, "🧊", "#0369a1", "#0f172a"],
+        ["Coca-Cola Original Can", "300 ml", 40, 40, 30, "🥤", "#b91c1c", "#450a0a"],
+        ["Coca-Cola Zero Sugar", "300 ml", 42, 45, 31, "⚫", "#111827", "#7f1d1d"],
+        ["Coca-Cola PET Bottle", "750 ml", 45, 48, 34, "🍾", "#dc2626", "#991b1b"],
+        ["Mountain Dew Bottle", "750 ml", 45, 48, 34, "⚡", "#15803d", "#65a30d"],
+        ["Mountain Dew Can", "300 ml", 40, 42, 30, "🔋", "#166534", "#84cc16"],
+        ["Sprite Lime Bottle", "750 ml", 45, 48, 34, "🍋", "#059669", "#10b981"],
+        ["Sprite Zero Can", "300 ml", 40, 42, 30, "✨", "#047857", "#34d399"],
+        ["Thums Up Strong", "750 ml", 45, 48, 34, "💥", "#1e293b", "#dc2626"],
+        ["Limca Lemon Fizz", "750 ml", 45, 48, 34, "🍋", "#65a30d", "#bef264"],
+        ["Fanta Orange Drink", "750 ml", 45, 48, 34, "🍊", "#ea580c", "#fb923c"],
+        ["Mirinda Orange", "750 ml", 45, 48, 34, "🧡", "#d97706", "#f97316"],
+        ["7UP Nimbooz Fizz", "750 ml", 45, 48, 34, "🟩", "#16a34a", "#4ade80"],
+        ["Maaza Mango Drink", "600 ml", 40, 42, 30, "🥭", "#ea580c", "#facc15"],
+        ["Frooti Mango Tetrapack", "1 L", 65, 70, 50, "🧃", "#ca8a04", "#f97316"],
+        ["Slice Mango Drink", "600 ml", 38, 40, 29, "🍹", "#f59e0b", "#fbbf24"],
+        ["Appy Fizz Apple", "600 ml", 40, 42, 30, "🍎", "#78350f", "#d97706"],
+        ["Sting Energy Drink", "250 ml", 20, 20, 15, "⚡", "#e11d48", "#be123c"],
+        ["Red Bull Energy Can", "250 ml", 125, 125, 95, "🐂", "#1e3a8a", "#dc2626"],
+        ["Paper Boat Aamras", "250 ml", 35, 38, 26, "🥭", "#c2410c", "#eab308"],
+        ["Bisleri Packaged Water", "1 L", 20, 20, 13, "💧", "#0284c7", "#38bdf8"],
+        ["Tonic Water Club Soda", "750 ml", 35, 38, 24, "🫧", "#0e7490", "#67e8f9"]
+      ];
+      coldDrinks.forEach(([n, u, p, m, c, e, c1, c2]) => pushItem("Cold Drinks", n, u, p, m, c, e, c1, c2, `${n} chilled doorstep delivery.`));
+
+      // VEGETABLES & FRUITS (Saari vegetables)
+      const vegs = [
+        ["Aloo (Potato)", "1 kg", 32, 38, 22, "🥔", "#92400e", "#d97706"],
+        ["Pyaz (Onion)", "1 kg", 49, 63, 35, "🧅", "#7e22ce", "#c084fc"],
+        ["Tamatar (Desi Tomato)", "500 g", 28, 35, 19, "🍅", "#dc2626", "#ef4444"],
+        ["Bhindi (Ladyfinger)", "500 g", 36, 44, 25, "🌿", "#15803d", "#4ade80"],
+        ["Gobhi (Cauliflower)", "1 pc", 34, 42, 23, "🥦", "#4d7c0f", "#d9f99d"],
+        ["Patta Gobhi (Cabbage)", "1 pc", 26, 32, 17, "🥬", "#16a34a", "#86efac"],
+        ["Baingan (Brinjal)", "500 g", 29, 36, 20, "🍆", "#581c87", "#9333ea"],
+        ["Shimla Mirch (Capsicum)", "500 g", 48, 58, 33, "🫑", "#15803d", "#22c55e"],
+        ["Hari Mirch (Green Chilli)", "200 g", 18, 24, 12, "🌶️", "#166534", "#22c55e"],
+        ["Palak (Spinach)", "250 g", 20, 26, 13, "🍃", "#14532d", "#16a34a"],
+        ["Methi (Fenugreek Leaves)", "250 g", 24, 30, 15, "🌱", "#065f46", "#10b981"],
+        ["Dhaniya (Coriander Bunch)", "100 g", 12, 15, 8, "🌿", "#047857", "#34d399"],
+        ["Pudina (Mint Leaves)", "100 g", 14, 18, 9, "🍃", "#0f766e", "#2dd4bf"],
+        ["Gajar (Carrot)", "500 g", 28, 35, 19, "🥕", "#ea580c", "#fb923c"],
+        ["Mooli (Radish)", "500 g", 22, 28, 14, "🤍", "#64748b", "#cbd5e1"],
+        ["Chukandar (Beetroot)", "500 g", 30, 38, 20, "🟣", "#831843", "#db2777"],
+        ["Lauki (Bottle Gourd)", "1 pc", 28, 36, 18, "🥒", "#15803d", "#86efac"],
+        ["Karela (Bitter Gourd)", "500 g", 38, 46, 26, "🥬", "#166534", "#4ade80"],
+        ["Torai (Ridge Gourd)", "500 g", 34, 42, 23, "🌿", "#3f6212", "#a3e635"],
+        ["Kheera (Cucumber)", "500 g", 25, 32, 16, "🥒", "#059669", "#6ee7b7"],
+        ["Arbi (Colocasia)", "500 g", 36, 45, 24, "🤎", "#78350f", "#b45309"],
+        ["Kathal (Jackfruit)", "500 g", 55, 68, 38, "🍈", "#854d0e", "#ca8a04"],
+        ["Adrak (Ginger)", "250 g", 32, 40, 22, "🫚", "#b45309", "#f59e0b"],
+        ["Lehsun (Garlic)", "250 g", 58, 70, 42, "🧄", "#94a3b8", "#e2e8f0"],
+        ["Nimbu (Lemon)", "250 g", 26, 32, 17, "🍋", "#ca8a04", "#fde047"],
+        ["Mushroom Button", "200 g", 55, 65, 38, "🍄", "#78716c", "#d6d3d1"],
+        ["Sweet Corn", "2 pcs", 30, 38, 20, "🌽", "#eab308", "#fef08a"],
+        ["Kashmiri Apple (Seb)", "500 g", 153, 183, 115, "🍎", "#991b1b", "#ef4444"],
+        ["Nagpur Orange", "500 g", 52, 64, 36, "🍊", "#c2410c", "#fb923c"],
+        ["Banana Yelakki", "6 pcs", 38, 45, 26, "🍌", "#ca8a04", "#fde047"]
+      ];
+      vegs.forEach(([n, u, p, m, c, e, c1, c2]) => pushItem("Vegetables & Fruits", n, u, p, m, c, e, c1, c2, `Fresh farm ${n} delivered in 12 mins.`));
+
+      // ATTA, RICE & DAL (20 items)
+      const grains = [
+        ["Aashirvaad Shudh Chakki Atta", "5 kg", 245, 290, 210, "🌾", "#b45309", "#fbbf24"],
+        ["Fortune Chakki Fresh Atta", "10 kg", 460, 520, 395, "🌾", "#92400e", "#f59e0b"],
+        ["India Gate Basmati Rice", "5 kg", 520, 595, 440, "🍚", "#d97706", "#fef3c7"],
+        ["Daawat Rozana Gold Rice", "1 kg", 95, 115, 76, "🍚", "#ca8a04", "#fde68a"],
+        ["Arhar / Toor Dal", "1 kg", 155, 185, 128, "🫘", "#d97706", "#facc15"],
+        ["Chana Dal", "1 kg", 105, 125, 84, "🟡", "#eab308", "#fef08a"],
+        ["Moong Dal Yellow", "1 kg", 132, 155, 108, "💛", "#ca8a04", "#fde047"],
+        ["Urad Dal Whole", "1 kg", 148, 172, 120, "⚫", "#334155", "#94a3b8"],
+        ["Masoor Dal Red", "1 kg", 112, 134, 90, "🔴", "#b91c1c", "#f87171"],
+        ["Rajma Chitra", "500 g", 88, 105, 68, "🫘", "#9f1239", "#fb7185"],
+        ["Kabuli Chana", "500 g", 84, 100, 65, "🤍", "#a8a29e", "#e7e5e4"],
+        ["Poha Thick", "500 g", 38, 46, 28, "🥣", "#d97706", "#fde68a"],
+        ["Sooji / Rava", "500 g", 36, 44, 27, "🥣", "#ca8a04", "#fef9c3"],
+        ["Besan Gram Flour", "500 g", 56, 68, 42, "🟨", "#eab308", "#facc15"],
+        ["Tata Sampann Dalia", "500 g", 48, 58, 35, "🌾", "#92400e", "#fcd34d"],
+        ["Sabudana", "500 g", 62, 74, 46, "⚪", "#475569", "#e2e8f0"],
+        ["Maida All Purpose Flour", "1 kg", 44, 52, 32, "🥖", "#64748b", "#f1f5f9"],
+        ["Multigrain Atta", "5 kg", 275, 320, 232, "🌿", "#78350f", "#d97706"],
+        ["Kala Chana", "1 kg", 115, 135, 92, "🤎", "#451a03", "#92400e"],
+        ["Moth Dal", "500 g", 68, 80, 50, "🟤", "#78350f", "#b45309"]
+      ];
+      grains.forEach(([n, u, p, m, c, e, c1, c2]) => pushItem("Atta, Rice & Dal", n, u, p, m, c, e, c1, c2, `${n} pantry pack.`));
+
+      // OIL & MASALA (15 items)
+      const oilMasala = [
+        ["Fortune Sunflower Oil", "1 L", 148, 175, 125, "🫗", "#ca8a04", "#fde047"],
+        ["Dhara Mustard Oil (Kachi Ghani)", "1 L", 162, 188, 136, "🛢️", "#a16207", "#eab308"],
+        ["Saffola Gold Blended Oil", "1 L", 178, 205, 148, "💛", "#d97706", "#fbbf24"],
+        ["Tata Salt Iodized", "1 kg", 28, 30, 22, "🧂", "#0284c7", "#bae6fd"],
+        ["MDH Kitchen King Masala", "100 g", 78, 88, 58, "🌶️", "#991b1b", "#f97316"],
+        ["Everest Garam Masala", "100 g", 82, 92, 62, "🫙", "#7c2d12", "#ea580c"],
+        ["Catch Haldi Powder", "200 g", 56, 65, 40, "🟡", "#ca8a04", "#facc15"],
+        ["MDH Deggi Mirch", "100 g", 74, 85, 54, "🔴", "#b91c1c", "#ef4444"],
+        ["Dhaniya Powder", "200 g", 52, 62, 38, "🌿", "#4d7c0f", "#a3e635"],
+        ["Jeera Whole Cumin", "100 g", 64, 76, 46, "🌱", "#78350f", "#d97706"],
+        ["Rai Mustard Seeds", "100 g", 24, 30, 16, "⚫", "#1e293b", "#64748b"],
+        ["Hing Asafoetida", "50 g", 68, 78, 48, "✨", "#b45309", "#fde68a"],
+        ["Chana Masala", "100 g", 66, 75, 47, "🍛", "#9a3412", "#f59e0b"],
+        ["Pav Bhaji Masala", "100 g", 72, 82, 52, "🍲", "#dc2626", "#f97316"],
+        ["Ghee Cow Pure", "500 ml", 340, 390, 285, "🧈", "#d97706", "#fef08a"]
+      ];
+      oilMasala.forEach(([n, u, p, m, c, e, c1, c2]) => pushItem("Oil & Masala", n, u, p, m, c, e, c1, c2, `${n} authentic kitchen essential.`));
+
+      // DAIRY & BREAD (12 items)
+      const dairy = [
+        ["Amul Taaza Toned Milk", "500 ml", 28, 30, 25, "🥛", "#1d4ed8", "#93c5fd"],
+        ["Mother Dairy Full Cream Milk", "1 L", 68, 70, 60, "🐄", "#0369a1", "#e0f2fe"],
+        ["Amul Butter Pasteurized", "100 g", 58, 60, 48, "🧈", "#eab308", "#fef08a"],
+        ["Amul Fresh Paneer", "200 g", 88, 95, 70, "🧀", "#0f766e", "#ccfbf1"],
+        ["Britannia Brown Bread", "400 g", 45, 50, 34, "🍞", "#78350f", "#d97706"],
+        ["Harvest Gold White Bread", "400 g", 35, 40, 26, "🥪", "#b45309", "#fef3c7"],
+        ["Amul Masti Dahi Cup", "400 g", 38, 42, 29, "🥣", "#2563eb", "#dbeafe"],
+        ["Farm Eggs Pack", "6 pcs", 48, 55, 36, "🥚", "#a16207", "#fde68a"],
+        ["Cheese Slices Pack", "200 g", 135, 150, 105, "🧀", "#f59e0b", "#fde047"],
+        ["Burger Buns", "4 pcs", 36, 42, 26, "🍔", "#92400e", "#fbbf24"],
+        ["Pav Ladi", "6 pcs", 32, 38, 23, "🥯", "#b45309", "#fde68a"],
+        ["Flavoured Milk Badam", "180 ml", 30, 32, 22, "🥤", "#78350f", "#f59e0b"]
+      ];
+      dairy.forEach(([n, u, p, m, c, e, c1, c2]) => pushItem("Dairy & Bread", n, u, p, m, c, e, c1, c2, `Chilled ${n} fresh stock.`));
+
+      // SNACKS & CHIPS (12 items)
+      const snacks = [
+        ["Bingo Mad Angles Achaari", "56 g", 19, 20, 14, "🔺", "#dc2626", "#facc15"],
+        ["Lay's India's Magic Masala", "50 g", 20, 20, 15, "🥔", "#0284c7", "#38bdf8"],
+        ["Kurkure Masala Munch", "75 g", 20, 20, 15, "🥨", "#ea580c", "#fb923c"],
+        ["Haldiram Bhujia Sev", "200 g", 55, 60, 40, "🍜", "#b45309", "#f59e0b"],
+        ["Maggi 2-Min Masala Noodles", "280 g", 56, 60, 43, "🍝", "#eab308", "#ef4444"],
+        ["Dark Fantasy Choco Fills", "75 g", 35, 40, 26, "🍪", "#451a03", "#92400e"],
+        ["Oreo Original Cream", "120 g", 30, 35, 22, "⚫", "#0f172a", "#2563eb"],
+        ["Hide & Seek Fab", "100 g", 30, 32, 22, "🍫", "#78350f", "#d97706"],
+        ["Act II Butter Popcorn", "90 g", 35, 38, 25, "🍿", "#ca8a04", "#fde047"],
+        ["Dairy Milk Silk", "60 g", 80, 85, 60, "🍫", "#4c1d95", "#7c3aed"],
+        ["KitKat 4 Finger", "41 g", 30, 30, 22, "🍫", "#b91c1c", "#f87171"],
+        ["Nachos Cheese Dip Combo", "150 g", 95, 110, 70, "🌮", "#ea580c", "#facc15"]
+      ];
+      snacks.forEach(([n, u, p, m, c, e, c1, c2]) => pushItem("Snacks & Chips", n, u, p, m, c, e, c1, c2, `Crunchy ${n} snack pack.`));
+
+      // FAST FOOD (10 items)
+      const fastFood = [
+        ["Cheese Burst Pizza", "Medium", 199, 249, 120, "🍕", "#dc2626", "#f59e0b"],
+        ["Steamed Veg Momos", "8 pcs", 80, 100, 45, "🥟", "#ea580c", "#fde047"],
+        ["Crispy Aloo Tikki Burger", "1 pc", 69, 85, 38, "🍔", "#b45309", "#f97316"],
+        ["Paneer Maharaja Wrap", "1 Roll", 119, 145, 68, "🌯", "#15803d", "#f59e0b"],
+        ["Peri Peri French Fries", "Large", 99, 120, 52, "🍟", "#ca8a04", "#ef4444"],
+        ["White Sauce Pasta", "Bowl", 149, 179, 82, "🍝", "#475569", "#fbbf24"],
+        ["Cold Coffee Frappe", "300 ml", 89, 110, 48, "☕", "#451a03", "#d97706"],
+        ["Veg Hakka Noodles", "Box", 129, 155, 72, "🍜", "#0f766e", "#f97316"],
+        ["Garlic Bread Sticks", "4 pcs", 85, 99, 46, "🥖", "#a16207", "#84cc16"],
+        ["Paneer Tikka Sandwich", "2 pcs", 95, 115, 52, "🥪", "#9a3412", "#fbbf24"]
+      ];
+      fastFood.forEach(([n, u, p, m, c, e, c1, c2]) => pushItem("Fast Food", n, u, p, m, c, e, c1, c2, `Hot & fresh ${n} made to order.`));
+
+      return items;
+    }
+
+    const DEFAULT_PRODUCTS = buildCatalog();
 
     const state = {
-      products: loadJSON("apna_v2_products", DEFAULT_PRODUCTS),
-      orders: loadJSON("apna_v2_orders", []),
-      customers: loadJSON("apna_v2_customers", []),
-      cart: loadJSON("apna_v2_cart", []),
-      user: loadJSON("apna_v2_user", null),
-      activeCat: "All", search: "", sort: "default", view: "home", adminTab: "orders", detailId: null, detailQty: 1
+      products: loadJSON("apna_v3_products", DEFAULT_PRODUCTS),
+      orders: [],
+      customers: loadJSON("apna_v3_customers", []),
+      cart: loadJSON("apna_v3_cart", []),
+      user: loadJSON("apna_v3_user", null),
+      activeCat: "All",
+      search: "",
+      sort: "default",
+      view: "home",
+      adminTab: "orders",
+      detailId: null,
+      detailQty: 1,
+      isPartnerAdmin: false
     };
 
     const openSheet = (id) => $(id).classList.add("open");
@@ -898,12 +826,12 @@
     }
 
     function renderHome() {
-      $("prevBoughtRow").innerHTML = state.products.slice(0, 6).map(cardHTML).join("");
+      $("prevBoughtRow").innerHTML = state.products.slice(0, 8).map(cardHTML).join("");
       bindCardEvents($("prevBoughtRow"));
       renderTiles("groceryTiles", CATEGORIES.slice(1, 5));
       renderTiles("snackTiles", CATEGORIES.slice(5, 8).concat([CATEGORIES[0]]));
-      $("allItemsHeading").textContent = state.activeCat === "All" ? "All items" : state.activeCat;
       const list = filteredProducts();
+      $("allItemsHeading").textContent = (state.activeCat === "All" ? "All items" : state.activeCat) + ` (${list.length})`;
       $("homeProdGrid").innerHTML = list.length ? list.map(cardHTML).join("") : `<p class="muted">No items found.</p>`;
       bindCardEvents($("homeProdGrid"));
     }
@@ -915,8 +843,8 @@
         </button>
       `).join("");
       $("sideCats").querySelectorAll("[data-scat]").forEach((b) => b.addEventListener("click", () => { state.activeCat = b.dataset.scat; renderTopTabs(); renderSplitCats(); }));
-      $("splitCatTitle").textContent = state.activeCat;
       const list = filteredProducts();
+      $("splitCatTitle").textContent = `${state.activeCat} (${list.length})`;
       $("splitProdGrid").innerHTML = list.length ? list.map(cardHTML).join("") : `<p class="muted">No items.</p>`;
       bindCardEvents($("splitProdGrid"));
     }
@@ -925,6 +853,7 @@
       $("accName").textContent = state.user ? state.user.name : "Your account";
       $("accPhone").textContent = state.user ? `${state.user.phone}${state.user.email ? " • " + state.user.email : ""}` : "Not registered yet";
       $("accAddrVal").textContent = state.user && state.user.address ? state.user.address : "Add address ›";
+      $("accAdminStatus").textContent = state.isPartnerAdmin ? "Active ›" : "Sign in ›";
     }
 
     function switchView(v) {
@@ -943,7 +872,7 @@
       const idx = state.cart.findIndex((i) => i.id === id);
       if (idx >= 0) { state.cart[idx].qty += delta; if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1); }
       else if (delta > 0) { state.cart.push({ id: p.id, name: p.name, unit: p.unit, price: p.price, cost: p.cost || Math.round(p.price * 0.78), qty: delta }); toast(`${p.name} added`); }
-      saveJSON("apna_v2_cart", state.cart); renderHeader();
+      saveJSON("apna_v3_cart", state.cart); renderHeader();
       if (state.view === "home") renderHome();
       if (state.view === "cats") renderSplitCats();
       if ($("cartModal").classList.contains("open")) renderCart();
@@ -979,28 +908,48 @@
     $("authForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const user = { name: $("uName").value.trim(), phone: $("uPhone").value.trim(), email: $("uEmail").value.trim(), address: $("uAddr").value.trim() };
-      state.user = user; saveJSON("apna_v2_user", user);
+      state.user = user; saveJSON("apna_v3_user", user);
       const idx = state.customers.findIndex((c) => c.phone === user.phone);
       if (idx >= 0) state.customers[idx] = user; else state.customers.unshift(user);
-      saveJSON("apna_v2_customers", state.customers);
+      saveJSON("apna_v3_customers", state.customers);
       renderHeader(); renderAccount(); closeSheet("authModal"); toast("Profile saved!");
     });
 
-    $("placeOrderBtn").addEventListener("click", () => {
+    $("placeOrderBtn").addEventListener("click", async () => {
       if (!state.cart.length) return toast("Cart is empty!");
       if (!state.user || !state.user.phone || !state.user.address) { closeSheet("cartModal"); openAuth(); return toast("Address & phone save karein"); }
       const sub = cartSubtotal(), delFee = sub < 199 ? 20 : 0, total = sub + delFee;
       const profit = state.cart.reduce((s, i) => s + ((i.price - (i.cost || Math.round(i.price * 0.78))) * i.qty), 0);
-      const order = { id: "APNA" + Date.now().toString().slice(-6), time: new Date().toLocaleString(), customer: { ...state.user }, items: state.cart.slice(), total, profit, payment: $("payMode").value, status: "Placed" };
-      state.orders.unshift(order); saveJSON("apna_v2_orders", state.orders);
-      state.cart = []; saveJSON("apna_v2_cart", state.cart);
-      renderHeader(); renderCart(); renderHome(); closeSheet("cartModal");
-      startOrderRing(); toast(`🔔 Order #${order.id} placed!`);
+      const orderCode = "APNA" + Date.now().toString().slice(-6);
+      const order = {
+        orderCode,
+        time: new Date().toLocaleString(),
+        customer: { ...state.user },
+        items: state.cart.slice(),
+        total,
+        profit,
+        payment: $("payMode").value,
+        status: "Placed",
+        createdAt: serverTimestamp()
+      };
+      try {
+        await addDoc(collection(db, "orders"), order);
+        const localOrders = loadJSON("apna_v3_my_orders", []);
+        localOrders.unshift({ id: orderCode, ...order, createdAt: Date.now() });
+        saveJSON("apna_v3_my_orders", localOrders);
+
+        state.cart = []; saveJSON("apna_v3_cart", state.cart);
+        renderHeader(); renderCart(); renderHome(); closeSheet("cartModal");
+        startOrderRing(); toast(`🔔 Order #${orderCode} placed!`);
+      } catch (err) {
+        toast("Order sync error: " + err.message);
+      }
     });
 
     function openOrders() {
-      const list = state.user ? state.orders.filter((o) => o.customer.phone === state.user.phone) : state.orders;
-      $("myOrdersList").innerHTML = list.length ? list.map((o) => `<div class="box"><div class="row"><strong>#${o.id} • ₹${o.total}</strong><span class="unit-tag" style="background:#dcfce7;color:#166534;">${o.status}</span></div><div class="muted">${o.time} • ${o.payment}</div><div class="muted">${o.items.map((i) => `${i.name} x${i.qty}`).join(", ")}</div></div>`).join("") : `<p class="muted">No orders yet.</p>`;
+      const source = state.isPartnerAdmin && state.orders.length ? state.orders : loadJSON("apna_v3_my_orders", []);
+      const list = state.user && !state.isPartnerAdmin ? source.filter((o) => o.customer && o.customer.phone === state.user.phone) : source;
+      $("myOrdersList").innerHTML = list.length ? list.map((o) => `<div class="box"><div class="row"><strong>#${o.id || o.orderCode} • ₹${o.total}</strong><span class="unit-tag" style="background:#dcfce7;color:#166534;">${o.status}</span></div><div class="muted">${o.time} • ${o.payment}</div><div class="muted">${(o.items || []).map((i) => `${i.name} x${i.qty}`).join(", ")}</div></div>`).join("") : `<p class="muted">No orders yet.</p>`;
       openSheet("ordersModal");
     }
 
@@ -1019,30 +968,110 @@
       const body = $("adminBody");
       if (state.adminTab === "orders") {
         body.innerHTML = state.orders.length ? state.orders.map((o) => `
-          <div class="box"><div class="row"><strong>#${o.id} • ${o.customer.name} • ₹${o.total} (Profit ₹${o.profit || 0})</strong>
-          <select data-ostatus="${o.id}" style="width:auto;padding:5px 8px;">${["Placed","Preparing","Out for Delivery","Delivered","Cancelled"].map((s)=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></div>
-          <div class="muted">📞 ${o.customer.phone} • 📍 ${o.customer.address}</div>
-          <div class="muted">🛒 ${o.items.map((i)=>`${i.name} x${i.qty}`).join(", ")}</div>${contactLinks(o.customer,o.id,o.total)}</div>
-        `).join("") : `<p class="muted">No orders yet.</p>`;
-        body.querySelectorAll("[data-ostatus]").forEach((sel) => sel.addEventListener("change", () => { const o = state.orders.find((x)=>x.id===sel.dataset.ostatus); if(o){ o.status=sel.value; saveJSON("apna_v2_orders", state.orders); toast("Status updated"); } }));
+          <div class="box"><div class="row"><strong>#${o.id} • ${(o.customer && o.customer.name) || "Customer"} • ₹${o.total} (Profit ₹${o.profit || 0})</strong>
+          <select data-ostatus="${o.docId}" style="width:auto;padding:5px 8px;">${["Placed","Preparing","Out for Delivery","Delivered","Cancelled"].map((s)=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></div>
+          <div class="muted">📞 ${(o.customer && o.customer.phone) || ""} • 📍 ${(o.customer && o.customer.address) || ""}</div>
+          <div class="muted">🛒 ${(o.items || []).map((i)=>`${i.name} x${i.qty}`).join(", ")}</div>${contactLinks(o.customer,o.id,o.total)}</div>
+        `).join("") : `<p class="muted">No live orders yet.</p>`;
+        body.querySelectorAll("[data-ostatus]").forEach((sel) => sel.addEventListener("change", async () => {
+          try {
+            await updateDoc(doc(db, "orders", sel.dataset.ostatus), { status: sel.value });
+            toast("Status updated");
+          } catch (e) { toast("Update failed: " + e.message); }
+        }));
       } else if (state.adminTab === "products") {
         body.innerHTML = state.products.map((p) => {
           const margin = p.price - (p.cost || Math.round(p.price * 0.78));
           const pct = p.price > 0 ? Math.round((margin / p.price) * 100) : 0;
           return `<div class="box row"><div style="display:flex;align-items:center;gap:10px;"><img src="${p.image}" style="width:48px;height:48px;object-fit:cover;border-radius:8px;" /><div><strong>${p.name}</strong><div class="muted">${p.unit} • Stock ${p.stock}</div><div style="font-size:0.78rem;color:var(--green);font-weight:800;">Sell ₹${p.price} | Cost ₹${p.cost||0} | Margin ₹${margin} (${pct}%)</div></div></div><button class="btn red" data-delprod="${p.id}">Delete</button></div>`;
         }).join("");
-        body.querySelectorAll("[data-delprod]").forEach((b) => b.addEventListener("click", () => { state.products = state.products.filter((x)=>x.id!==b.dataset.delprod); saveJSON("apna_v2_products", state.products); renderHome(); renderAdmin(); toast("Deleted!"); }));
+        body.querySelectorAll("[data-delprod]").forEach((b) => b.addEventListener("click", () => { state.products = state.products.filter((x)=>x.id!==b.dataset.delprod); saveJSON("apna_v3_products", state.products); renderHome(); renderAdmin(); toast("Deleted!"); }));
       } else if (state.adminTab === "add") {
         body.innerHTML = `<form id="addProdForm" style="display:grid;gap:8px;"><input id="pName" placeholder="Product Name *" required /><input id="pUnit" placeholder="Unit *" required /><select id="pCat">${CATEGORIES.slice(1).map((c)=>`<option>${c.name}</option>`).join("")}</select><div class="row" style="flex-wrap:nowrap;"><input id="pPrice" type="number" placeholder="Sell ₹ *" required /><input id="pMrp" type="number" placeholder="MRP ₹" /></div><div class="row" style="flex-wrap:nowrap;"><input id="pCost" type="number" placeholder="Cost ₹ *" required /><input id="pStock" type="number" placeholder="Stock" value="20" required /></div><input id="pImg" placeholder="Image URL (https://...)" required /><textarea id="pDesc" rows="2" placeholder="Description"></textarea><button class="btn green" type="submit">+ Add Product</button></form>`;
         $("addProdForm").addEventListener("submit", (e) => {
           e.preventDefault();
           state.products.unshift({ id:"p_"+Date.now(), name:$("pName").value.trim(), unit:$("pUnit").value.trim(), category:$("pCat").value, price:Number($("pPrice").value), mrp:Number($("pMrp").value||$("pPrice").value), cost:Number($("pCost").value), stock:Number($("pStock").value||20), image:$("pImg").value.trim(), desc:$("pDesc").value.trim(), rating:"4.7" });
-          saveJSON("apna_v2_products", state.products); renderHome(); toast("Item added!"); state.adminTab="products"; renderAdmin();
+          saveJSON("apna_v3_products", state.products); renderHome(); toast("Item added!"); state.adminTab="products"; renderAdmin();
         });
       } else {
         body.innerHTML = state.customers.length ? state.customers.map((c) => `<div class="box"><strong>${c.name}</strong><div class="muted">📞 ${c.phone} • 📍 ${c.address}</div>${contactLinks(c,"",0)}</div>`).join("") : `<p class="muted">No customers yet.</p>`;
       }
     }
+
+    let unsubOrders = null;
+    let initialSnapshotDone = false;
+    function startOrdersListener() {
+      if (unsubOrders) return;
+      initialSnapshotDone = false;
+      const qOrders = query(collection(db, "orders"), orderBy("createdAt", "desc"));
+      unsubOrders = onSnapshot(qOrders, (snap) => {
+        const prevLen = state.orders.length;
+        state.orders = snap.docs.map((d) => {
+          const data = d.data();
+          return { docId: d.id, id: data.orderCode || d.id, ...data };
+        });
+        if ($("adminModal").classList.contains("open")) renderAdmin();
+        if (initialSnapshotDone && state.orders.length > prevLen) {
+          startOrderRing();
+          toast("🔔 Naya order aaya!");
+        }
+        initialSnapshotDone = true;
+      }, (err) => {
+        toast("Orders sync error: " + err.message);
+      });
+    }
+    function stopOrdersListener() {
+      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+      state.orders = [];
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        state.isPartnerAdmin = false;
+        stopOrdersListener();
+        renderAccount();
+        return;
+      }
+      try {
+        const roleSnap = await getDoc(doc(db, "users", user.uid));
+        const hasAdminDoc = roleSnap.exists() && roleSnap.data().role === "admin";
+        state.isPartnerAdmin = hasAdminDoc;
+        if (hasAdminDoc) startOrdersListener();
+        else { stopOrdersListener(); toast("Is account ko Firestore users/{uid} mein role: 'admin' chahiye."); }
+      } catch (e) {
+        state.isPartnerAdmin = false;
+        toast("Role check failed: " + e.message);
+      }
+      renderAccount();
+    });
+
+    $("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const cred = await signInWithEmailAndPassword(auth, $("adminEmailInput").value.trim(), $("adminPassInput").value);
+        const roleSnap = await getDoc(doc(db, "users", cred.user.uid));
+        if (!roleSnap.exists() || roleSnap.data().role !== "admin") {
+          await signOut(auth);
+          return toast("Access denied: Admin role nahi mila.");
+        }
+        state.isPartnerAdmin = true;
+        startOrdersListener();
+        closeSheet("pinModal");
+        $("adminPassInput").value = "";
+        renderAdmin();
+        openSheet("adminModal");
+        toast("Admin unlocked!");
+      } catch (err) {
+        toast("Login failed: " + err.message);
+      }
+    });
+
+    $("adminLogoutBtn").addEventListener("click", async () => {
+      stopRing();
+      await signOut(auth);
+      closeSheet("adminModal");
+      toast("Logged out");
+    });
 
     document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => {
       const n = b.dataset.nav;
@@ -1058,15 +1087,19 @@
     $("accEditBtn").addEventListener("click", openAuth);
     $("accAddrRow").addEventListener("click", openAuth);
     $("accHelpBtn").addEventListener("click", () => toast("Apna store support ready!"));
-    $("accAdminRow").addEventListener("click", () => { $("pinInput").value=""; openSheet("pinModal"); });
+
+    function openAdminGate() {
+      if (state.isPartnerAdmin) { renderAdmin(); openSheet("adminModal"); }
+      else { $("adminPassInput").value = ""; openSheet("pinModal"); }
+    }
+    $("accAdminRow").addEventListener("click", openAdminGate);
 
     let taps = [];
-    $("brandTap").addEventListener("click", () => { const now=Date.now(); taps=taps.filter((t)=>now-t<3000); taps.push(now); if(taps.length>=7){ taps=[]; $("pinInput").value=""; openSheet("pinModal"); } });
-    document.addEventListener("keydown", (e) => { if(e.ctrlKey && e.shiftKey && e.key.toLowerCase()==="a"){ $("pinInput").value=""; openSheet("pinModal"); } });
-    $("pinUnlockBtn").addEventListener("click", () => { if($("pinInput").value.trim()===ADMIN_PIN){ closeSheet("pinModal"); renderAdmin(); openSheet("adminModal"); } else toast("Wrong PIN"); });
+    $("brandTap").addEventListener("click", () => { const now=Date.now(); taps=taps.filter((t)=>now-t<3000); taps.push(now); if(taps.length>=7){ taps=[]; openAdminGate(); } });
+    document.addEventListener("keydown", (e) => { if(e.ctrlKey && e.shiftKey && e.key.toLowerCase()==="a"){ openAdminGate(); } });
     document.querySelectorAll("[data-atab]").forEach((b) => b.addEventListener("click", () => { state.adminTab=b.dataset.atab; renderAdmin(); }));
 
-    renderHeader(); renderTopTabs(); renderHome();
+    renderHeader(); renderTopTabs(); renderHome(); renderAccount();
   </script>
 </body>
 </html>
