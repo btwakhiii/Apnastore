@@ -6,30 +6,65 @@
   <title>Apna store — Quick Commerce</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #0b1220;
+      --bg: #070d19;
+      --surface: #10192d;
+      --surface-2: #17233d;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #22c55e;
-      --accent-2: #f97316;
-      --danger: #ef4444;
-      --border: #334155;
+      --green: #16a34a;
+      --green-bright: #22c55e;
+      --orange: #f97316;
+      --red: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top, #132240 0%, var(--bg) 58%);
       color: var(--text);
-      padding-bottom: 84px;
+      padding-bottom: 92px;
+      min-height: 100vh;
     }
+
+    /* Splash Screen */
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: linear-gradient(145deg, #070d19, #0f291e);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #splash.hide { opacity: 0; visibility: hidden; }
+    .splash-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, var(--green-bright), var(--orange));
+      display: grid;
+      place-items: center;
+      font-size: 2.3rem;
+      box-shadow: 0 18px 40px rgba(34, 197, 94, 0.32);
+      animation: pop 0.7s ease;
+    }
+    @keyframes pop {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(10px);
+      z-index: 35;
+      background: rgba(7, 13, 25, 0.88);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
       display: flex;
@@ -37,145 +72,134 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .brand {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      user-select: none;
-      cursor: pointer;
+    .brand-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--green-bright), var(--orange));
+      display: grid; place-items: center; font-size: 1.2rem;
     }
-    .brand span { color: var(--accent); }
-    .sync-pill {
-      font-size: 0.72rem;
-      padding: 4px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      white-space: nowrap;
+    .brand { font-size: 1.15rem; font-weight: 800; line-height: 1.05; }
+    .brand span { color: var(--green-bright); }
+    .sub-tag { font-size: 0.7rem; color: var(--muted); }
+    .pill {
+      font-size: 0.72rem; padding: 5px 9px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
     }
-    .sync-pill.live { color: #86efac; border-color: #166534; background: rgba(22,101,52,0.22); }
+    .pill.live { color: #86efac; border-color: rgba(34,197,94,0.45); background: rgba(22,163,74,0.16); }
+
     .btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.88rem;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 9px 13px; border-radius: 12px; font-weight: 700; font-size: 0.86rem; cursor: pointer;
     }
-    .btn.primary { background: var(--accent); color: #052e16; border-color: transparent; }
-    .btn.warn { background: var(--accent-2); color: #fff; border-color: transparent; }
-    .btn.danger { background: var(--danger); color: #fff; border-color: transparent; }
-    .container { max-width: 980px; margin: 0 auto; padding: 14px; }
-    .bar {
+    .btn.primary { background: linear-gradient(135deg, var(--green-bright), var(--green)); color: #052e16; border: none; }
+    .btn.warn { background: linear-gradient(135deg, #fb923c, var(--orange)); color: #fff; border: none; }
+    .btn.danger { background: var(--red); color: #fff; border: none; }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 14px; }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(125deg, rgba(22,163,74,0.22), rgba(249,115,22,0.18));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
     }
+    .hero h2 { margin: 0; font-size: 1.25rem; }
+    .hero p { margin: 4px 0 0; color: #cbd5e1; font-size: 0.86rem; }
+
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
     .chip {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.84rem;
-      cursor: pointer;
-      white-space: nowrap;
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 0.84rem; font-weight: 600; cursor: pointer; white-space: nowrap;
     }
-    .chip.active { background: var(--accent); color: #052e16; border-color: transparent; font-weight: 700; }
+    .chip.active { background: var(--green-bright); color: #052e16; border-color: transparent; }
+
     input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 0.92rem;
+      width: 100%; padding: 11px 13px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.92rem;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
-    }
+    .search-box { flex: 1; min-width: 210px; max-width: 310px; }
+
+    /* Product Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow);
     }
-    .meta { color: var(--muted); font-size: 0.8rem; }
-    .price { font-size: 1.05rem; font-weight: 800; color: #4ade80; }
-    .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+    .thumb {
+      height: 138px; width: 100%; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #1b2c4d, #0f172a);
+      display: grid; place-items: center;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-emoji { font-size: 3.1rem; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.45)); }
+    .cat-tag {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(7, 13, 25, 0.78); backdrop-filter: blur(6px);
+      border: 1px solid var(--border); padding: 4px 9px; border-radius: 999px; font-size: 0.72rem;
+    }
+    .card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 10px; }
+    .title { font-weight: 800; font-size: 1rem; }
+    .meta { color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .price { font-size: 1.12rem; font-weight: 900; color: #4ade80; }
+
+    /* Bottom Cart Bar */
     .cart-bar {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: #020617;
-      border-top: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 35;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      background: rgba(7, 13, 25, 0.94); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border); padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.82);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 50;
+
+    /* Modals */
+    .backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 14px;
     }
-    .modal-backdrop.open { display: flex; }
+    .backdrop.open { display: flex; }
     .modal {
-      width: 100%;
-      max-width: 560px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      width: 100%; max-width: 580px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px;
     }
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
-    .list-item {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 8px;
-      font-size: 0.85rem;
+    .tabs { display: flex; gap: 7px; flex-wrap: wrap; margin: 12px 0; }
+    .item-row {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 13px;
+      padding: 11px; margin-bottom: 9px; font-size: 0.86rem;
     }
     .toast {
-      position: fixed;
-      top: 68px;
-      right: 14px;
-      background: #14532d;
-      color: #dcfce7;
-      border: 1px solid #22c55e;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      display: none;
-      z-index: 70;
+      position: fixed; top: 72px; right: 14px; z-index: 90;
+      background: #14532d; color: #dcfce7; border: 1px solid var(--green-bright);
+      padding: 11px 15px; border-radius: 12px; font-size: 0.86rem; font-weight: 700; display: none;
     }
   </style>
 </head>
 <body>
+  <div id="splash">
+    <div class="splash-logo">⚡</div>
+    <div style="font-size:1.7rem; font-weight:900;">Apna <span style="color:#22c55e;">store</span></div>
+    <div class="meta">Fast Grocery • Street Food • Chilled Drinks</div>
+  </div>
+
   <header>
-    <div id="brandHeader" class="brand" title="Tap 7 times for Admin">Apna <span>store</span></div>
+    <div id="brandHeader" class="brand-wrap" title="Tap 7 times for Admin">
+      <div class="brand-badge">🛒</div>
+      <div>
+        <div class="brand">Apna <span>store</span></div>
+        <div class="sub-tag">Quick Commerce</div>
+      </div>
+    </div>
     <div class="row">
-      <div id="syncStatus" class="sync-pill">Syncing...</div>
+      <div id="syncStatus" class="pill">Connecting...</div>
       <button id="authBtn" class="btn">Account</button>
     </div>
   </header>
@@ -183,18 +207,27 @@
   <div id="toast" class="toast"></div>
 
   <main class="container">
-    <div class="bar">
+    <section class="hero">
+      <div>
+        <h2>Fresh Grocery & Hot Bites Delivered Fast</h2>
+        <p>Unique cold-drink cans/bottles, street favorites, and real-time partner order sync.</p>
+      </div>
+      <div id="userBanner" class="pill">Guest • Register before checkout</div>
+    </section>
+
+    <div class="controls">
       <div class="cats" id="catChips"></div>
-      <div style="flex:1; min-width:190px; max-width:280px;">
-        <input id="searchInput" type="search" placeholder="Search grocery, momos, pizza, cola..." />
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Search atta, momos, pizza, cola..." />
       </div>
     </div>
+
     <div id="productGrid" class="grid"></div>
   </main>
 
   <div class="cart-bar">
     <div>
-      <div id="cartSummary" style="font-weight:700;">Cart: 0 items</div>
+      <div id="cartSummary" style="font-weight:800;">Cart: 0 items • ₹0</div>
       <div id="userSummary" class="meta">Not signed in</div>
     </div>
     <div class="row">
@@ -203,39 +236,38 @@
     </div>
   </div>
 
-  <!-- Auth / Account Modal -->
-  <div id="authModal" class="modal-backdrop">
+  <!-- Auth Modal -->
+  <div id="authModal" class="backdrop">
     <div class="modal">
       <div class="row">
         <h3 style="margin:0;">Account & Registration</h3>
         <button class="btn" data-close="authModal">✕</button>
       </div>
-      <p class="meta">Registration/login is required before checkout. Profiles & login audits sync to Firestore.</p>
+      <p class="meta">Complete registration or Google sign-in before checkout.</p>
       <div class="tabs">
-        <button id="tabRegister" class="btn primary">Register / Login</button>
-        <button id="googleSignInBtn" class="btn warn">Google Sign-In</button>
+        <button id="googleSignInBtn" class="btn warn">G Continue with Google</button>
       </div>
       <form id="authForm" style="display:grid; gap:10px;">
         <input id="authName" placeholder="Full Name *" required />
         <input id="authPhone" placeholder="Phone Number (10 digits) *" required />
         <input id="authEmail" type="email" placeholder="Email Address *" required />
         <textarea id="authAddress" rows="2" placeholder="Delivery Address *" required></textarea>
-        <button class="btn primary" type="submit">Save & Continue</button>
+        <button class="btn primary" type="submit">Save & Sync Profile</button>
       </form>
       <div id="currentUserBox" style="margin-top:12px;"></div>
     </div>
   </div>
 
-  <!-- Cart & Checkout Modal -->
-  <div id="cartModal" class="modal-backdrop">
+  <!-- Cart Modal -->
+  <div id="cartModal" class="backdrop">
     <div class="modal">
       <div class="row">
-        <h3 style="margin:0;">Cart & Checkout</h3>
+        <h3 style="margin:0;">Your Cart</h3>
         <button class="btn" data-close="cartModal">✕</button>
       </div>
       <div id="cartItems" style="margin:12px 0;"></div>
       <div class="row" style="margin-bottom:12px;">
-        <strong>Total</strong>
+        <strong>Total Payable</strong>
         <strong id="cartTotal" class="price">₹0</strong>
       </div>
       <select id="paymentMethod" style="margin-bottom:10px;">
@@ -247,18 +279,18 @@
   </div>
 
   <!-- Orders Modal -->
-  <div id="ordersModal" class="modal-backdrop">
+  <div id="ordersModal" class="backdrop">
     <div class="modal">
       <div class="row">
         <h3 style="margin:0;">My Orders</h3>
         <button class="btn" data-close="ordersModal">✕</button>
       </div>
-      <div id="myOrdersList" style="margin-top:10px;"></div>
+      <div id="myOrdersList" style="margin-top:12px;"></div>
     </div>
   </div>
 
-  <!-- Admin PIN Modal -->
-  <div id="pinModal" class="modal-backdrop">
+  <!-- PIN Modal -->
+  <div id="pinModal" class="backdrop">
     <div class="modal" style="max-width:360px;">
       <div class="row">
         <h3 style="margin:0;">Admin Unlock</h3>
@@ -266,26 +298,26 @@
       </div>
       <p class="meta">Enter 4-digit Admin PIN</p>
       <input id="adminPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" />
-      <button id="unlockAdminBtn" class="btn primary" style="width:100%; margin-top:10px;">Unlock</button>
+      <button id="unlockAdminBtn" class="btn primary" style="width:100%; margin-top:10px;">Unlock Panel</button>
     </div>
   </div>
 
-  <!-- Admin Panel Modal -->
-  <div id="adminModal" class="modal-backdrop">
-    <div class="modal" style="max-width:740px;">
+  <!-- Admin Panel -->
+  <div id="adminModal" class="backdrop">
+    <div class="modal" style="max-width:760px;">
       <div class="row">
-        <h3 style="margin:0;">Admin Panel (Live Firestore Sync)</h3>
+        <h3 style="margin:0;">Admin Panel (Firestore Live)</h3>
         <button class="btn" data-close="adminModal">✕</button>
       </div>
-      <div class="row" style="margin: 8px 0;">
+      <div class="row" style="margin:10px 0;">
         <button id="enableAlarmBtn" class="btn warn">🔔 Enable Order Alarm</button>
         <button id="stopAlarmBtn" class="btn danger" style="display:none;">🔇 Stop Alarm</button>
       </div>
       <div class="tabs">
         <button class="btn primary" data-admin-tab="orders">Orders</button>
-        <button class="btn" data-admin-tab="customers">Customers Directory</button>
+        <button class="btn" data-admin-tab="customers">Customers</button>
         <button class="btn" data-admin-tab="audit">Login Audit</button>
-        <button class="btn" data-admin-tab="addProduct">+ Unique Product</button>
+        <button class="btn" data-admin-tab="addProduct">+ Add Product</button>
       </div>
       <div id="adminContent"></div>
     </div>
@@ -313,14 +345,15 @@
     };
 
     const DEFAULT_PRODUCTS = [
-      { id: "g-atta", name: "Aashirvaad Atta 5kg", category: "Grocery", price: 245, unit: "Bag", stock: 20 },
-      { id: "g-dal", name: "Toor Dal 1kg", category: "Grocery", price: 155, unit: "Pack", stock: 25 },
-      { id: "f-chowmein", name: "Street Veg Chowmein", category: "Fast Food", price: 90, unit: "Plate", stock: 30 },
-      { id: "f-momos", name: "Steamed Momos (8 pcs)", category: "Fast Food", price: 80, unit: "Plate", stock: 30 },
-      { id: "f-pizza", name: "Cheese Burst Pizza", category: "Fast Food", price: 199, unit: "Medium", stock: 15 },
-      { id: "d-coke-can", name: "Coca-Cola Can", category: "Cold Drinks", price: 40, unit: "300ml Can", stock: 40 },
-      { id: "d-coke-btl", name: "Coca-Cola Bottle", category: "Cold Drinks", price: 65, unit: "750ml Bottle", stock: 35 },
-      { id: "d-sprite-can", name: "Sprite Can", category: "Cold Drinks", price: 40, unit: "300ml Can", stock: 30 }
+      { id: "g-atta", name: "Aashirvaad Atta 5kg", category: "Grocery", price: 245, unit: "Bag", stock: 20, emoji: "🌾", image: "" },
+      { id: "g-dal", name: "Toor Dal 1kg", category: "Grocery", price: 155, unit: "Pack", stock: 25, emoji: "🫘", image: "" },
+      { id: "g-oil", name: "Fortune Sunflower Oil", category: "Grocery", price: 148, unit: "1L Pouch", stock: 18, emoji: "🫗", image: "" },
+      { id: "f-chowmein", name: "Street Veg Chowmein", category: "Fast Food", price: 90, unit: "Full Plate", stock: 30, emoji: "🍜", image: "" },
+      { id: "f-momos", name: "Steamed Momos (8 pcs)", category: "Fast Food", price: 80, unit: "Plate", stock: 30, emoji: "🥟", image: "" },
+      { id: "f-pizza", name: "Cheese Burst Pizza", category: "Fast Food", price: 199, unit: "Medium", stock: 15, emoji: "🍕", image: "" },
+      { id: "d-coke-can", name: "Coca-Cola Can", category: "Cold Drinks", price: 40, unit: "300ml Can", stock: 40, emoji: "🥤", image: "" },
+      { id: "d-coke-btl", name: "Coca-Cola Bottle", category: "Cold Drinks", price: 65, unit: "750ml Bottle", stock: 35, emoji: "🍾", image: "" },
+      { id: "d-sprite-can", name: "Sprite Can", category: "Cold Drinks", price: 40, unit: "300ml Can", stock: 30, emoji: "🥂", image: "" }
     ];
 
     const app = initializeApp(FIREBASE_CONFIG);
@@ -342,11 +375,9 @@
     };
     localStorage.setItem("apna_device", state.deviceId);
 
-    let alarmAudioCtx = null;
-    let alarmInterval = null;
-    let knownOrderIds = new Set();
-    let ordersInitialized = false;
-    let alarmEnabled = false;
+    // Alarm + Vibration
+    let alarmAudioCtx = null, alarmInterval = null, alarmEnabled = false, ordersInitialized = false;
+    const knownOrderIds = new Set();
 
     function playBeep() {
       if (!alarmAudioCtx) return;
@@ -355,10 +386,8 @@
       osc.type = "square";
       osc.frequency.setValueAtTime(880, alarmAudioCtx.currentTime);
       gain.gain.setValueAtTime(0.25, alarmAudioCtx.currentTime);
-      osc.connect(gain);
-      gain.connect(alarmAudioCtx.destination);
-      osc.start();
-      osc.stop(alarmAudioCtx.currentTime + 0.35);
+      osc.connect(gain); gain.connect(alarmAudioCtx.destination);
+      osc.start(); osc.stop(alarmAudioCtx.currentTime + 0.35);
     }
 
     function startOrderAlarm(order) {
@@ -372,455 +401,77 @@
       $("stopAlarmBtn").style.display = "inline-block";
       toast(`🚨 Naya Order! ₹${order.total} - ${order.customer?.name || "Customer"}`);
       if ("Notification" in window && Notification.permission === "granted") {
-        new Notification("Apna store — Naya Order!", {
-          body: `${order.customer?.name || "Customer"} • ₹${order.total}`
-        });
+        new Notification("Apna store — Naya Order!", { body: `${order.customer?.name || "Customer"} • ₹${order.total}` });
       }
     }
 
     function stopOrderAlarm() {
-      if (alarmInterval) {
-        clearInterval(alarmInterval);
-        alarmInterval = null;
-      }
+      if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
       $("stopAlarmBtn").style.display = "none";
     }
 
     const $ = (id) => document.getElementById(id);
     const toast = (msg) => {
-      const el = $("toast");
-      el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(window._t);
-      window._t = setTimeout(() => (el.style.display = "none"), 2600);
+      const el = $("toast"); el.textContent = msg; el.style.display = "block";
+      clearTimeout(window._t); window._t = setTimeout(() => (el.style.display = "none"), 2600);
     };
 
     $("enableAlarmBtn").addEventListener("click", () => {
       alarmAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (alarmAudioCtx.state === "suspended") alarmAudioCtx.resume();
-      alarmEnabled = true;
-      playBeep();
+      alarmEnabled = true; playBeep();
       $("enableAlarmBtn").textContent = "✅ Alarm Active";
-      if ("Notification" in window && Notification.permission === "default") {
-        Notification.requestPermission();
-      }
-      toast("Order Alarm ON ho gaya!");
+      if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
+      toast("Order Alarm ON!");
     });
     $("stopAlarmBtn").addEventListener("click", stopOrderAlarm);
 
     const openModal = (id) => $(id).classList.add("open");
     const closeModal = (id) => $(id).classList.remove("open");
-    document.querySelectorAll("[data-close]").forEach((b) =>
-      b.addEventListener("click", () => closeModal(b.dataset.close))
-    );
+    document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => closeModal(b.dataset.close)));
 
-    function normalizeKey(name, unit = "") {
-      return `${name.trim().toLowerCase()}__${unit.trim().toLowerCase()}`;
-    }
+    const normalizeKey = (name, unit = "") => `${name.trim().toLowerCase()}__${unit.trim().toLowerCase()}`;
 
     function renderCategories() {
       const cats = ["All", ...new Set(state.products.map((p) => p.category))];
-      $("catChips").innerHTML = cats
-        .map((c) => `<button class="chip ${state.selectedCategory === c ? "active" : ""}" data-cat="${c}">${c}</button>`)
-        .join("");
-      document.querySelectorAll("[data-cat]").forEach((btn) =>
-        btn.addEventListener("click", () => {
-          state.selectedCategory = btn.dataset.cat;
-          renderCategories();
-          renderProducts();
-        })
-      );
+      $("catChips").innerHTML = cats.map((c) =>
+        `<button class="chip ${state.selectedCategory === c ? "active" : ""}" data-cat="${c}">${c}</button>`
+      ).join("");
+      document.querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => {
+        state.selectedCategory = b.dataset.cat; renderCategories(); renderProducts();
+      }));
     }
 
     function renderProducts() {
       const q = state.search.trim().toLowerCase();
       const list = state.products.filter((p) => {
         const catOk = state.selectedCategory === "All" || p.category === state.selectedCategory;
-        const qOk = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.unit.toLowerCase().includes(q);
+        const qOk = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.unit || "").toLowerCase().includes(q);
         return catOk && qOk;
       });
       $("productGrid").innerHTML = list.map((p) => `
-        <div class="card">
-          <div>
-            <div class="meta">${p.category} • ${p.unit}</div>
-            <div style="font-weight:700; margin-top:4px;">${p.name}</div>
-            <div class="meta">Stock: ${p.stock}</div>
-          </div>
-          <div class="row">
-            <div class="price">₹${p.price}</div>
-            <button class="btn primary" data-add="${p.id}">Add</button>
-          </div>
-        </div>
-      `).join("");
-
-      document.querySelectorAll("[data-add]").forEach((btn) =>
-        btn.addEventListener("click", () => addToCart(btn.dataset.add))
-      );
-    }
-
-    function addToCart(productId) {
-      const prod = state.products.find((p) => p.id === productId);
-      if (!prod) return;
-      const existing = state.cart.find((i) => i.id === productId);
-      if (existing) existing.qty += 1;
-      else state.cart.push({ id: prod.id, name: prod.name, unit: prod.unit, price: prod.price, qty: 1 });
-      localStorage.setItem("apna_cart", JSON.stringify(state.cart));
-      renderCartBar();
-      toast(`${prod.name} added`);
-    }
-
-    function renderCartBar() {
-      const count = state.cart.reduce((s, i) => s + i.qty, 0);
-      const total = state.cart.reduce((s, i) => s + i.qty * i.price, 0);
-      $("cartSummary").textContent = `Cart: ${count} items • ₹${total}`;
-      $("userSummary").textContent = state.currentUser
-        ? `${state.currentUser.name} (${state.currentUser.phone || state.currentUser.email})`
-        : "Not signed in (required for checkout)";
-    }
-
-    function renderCartModal() {
-      if (!state.cart.length) {
-        $("cartItems").innerHTML = `<p class="meta">Your cart is empty.</p>`;
-        $("cartTotal").textContent = "₹0";
-        return;
-      }
-      $("cartItems").innerHTML = state.cart.map((item, idx) => `
-        <div class="list-item row">
-          <div>
-            <strong>${item.name}</strong>
-            <div class="meta">${item.unit} • ₹${item.price} each</div>
-          </div>
-          <div class="row">
-            <button class="btn" data-qty="${idx}:-1">-</button>
-            <span>${item.qty}</span>
-            <button class="btn" data-qty="${idx}:1">+</button>
-          </div>
-        </div>
-      `).join("");
-      const total = state.cart.reduce((s, i) => s + i.qty * i.price, 0);
-      $("cartTotal").textContent = `₹${total}`;
-      document.querySelectorAll("[data-qty]").forEach((btn) =>
-        btn.addEventListener("click", () => {
-          const [idx, d] = btn.dataset.qty.split(":").map(Number);
-          state.cart[idx].qty += d;
-          if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
-          localStorage.setItem("apna_cart", JSON.stringify(state.cart));
-          renderCartBar();
-          renderCartModal();
-        })
-      );
-    }
-
-    async function recordLoginAudit(user, method) {
-      try {
-        await addDoc(collection(db, "loginAudit"), {
-          userKey: user.email || user.phone,
-          name: user.name,
-          email: user.email || "",
-          phone: user.phone || "",
-          method,
-          deviceId: state.deviceId,
-          userAgent: navigator.userAgent.slice(0, 120),
-          createdAt: serverTimestamp()
-        });
-      } catch (e) {
-        console.warn("Audit sync error:", e);
-      }
-    }
-
-    async function saveUserProfile(user, method = "form") {
-      const docId = (user.email || user.phone).replace(/[^a-zA-Z0-9_-]/g, "_");
-      const payload = { ...user, deviceId: state.deviceId, updatedAt: serverTimestamp() };
-      state.currentUser = user;
-      localStorage.setItem("apna_user", JSON.stringify(user));
-      renderCartBar();
-      renderUserBox();
-      try {
-        await setDoc(doc(db, "users", docId), payload, { merge: true });
-        await recordLoginAudit(user, method);
-      } catch (e) {
-        toast("Saved locally; check Firestore rules");
-      }
-    }
-
-    function renderUserBox() {
-      const u = state.currentUser;
-      $("currentUserBox").innerHTML = u
-        ? `<div class="list-item"><strong>Active:</strong> ${u.name}<br><span class="meta">${u.phone || ""} • ${u.email || ""}</span></div>`
-        : "";
-    }
-
-    $("authBtn").addEventListener("click", () => {
-      if (state.currentUser) {
-        $("authName").value = state.currentUser.name || "";
-        $("authPhone").value = state.currentUser.phone || "";
-        $("authEmail").value = state.currentUser.email || "";
-        $("authAddress").value = state.currentUser.address || "";
-      }
-      renderUserBox();
-      openModal("authModal");
-    });
-
-    $("authForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const user = {
-        name: $("authName").value.trim(),
-        phone: $("authPhone").value.trim(),
-        email: $("authEmail").value.trim().toLowerCase(),
-        address: $("authAddress").value.trim()
-      };
-      await saveUserProfile(user, "register_form");
-      toast("Account synced");
-      closeModal("authModal");
-    });
-
-    $("googleSignInBtn").addEventListener("click", async () => {
-      try {
-        const res = await signInWithPopup(auth, googleProvider);
-        const gUser = res.user;
-        const user = {
-          name: gUser.displayName || "Google Customer",
-          email: (gUser.email || "").toLowerCase(),
-          phone: state.currentUser?.phone || "",
-          address: state.currentUser?.address || ""
-        };
-        await saveUserProfile(user, "google");
-        toast("Google sign-in synced");
-        closeModal("authModal");
-      } catch (err) {
-        toast("Google sign-in failed: " + err.code);
-      }
-    });
-
-    $("openCartBtn").addEventListener("click", () => {
-      renderCartModal();
-      openModal("cartModal");
-    });
-
-    $("placeOrderBtn").addEventListener("click", async () => {
-      if (!state.cart.length) return toast("Cart is empty");
-      if (!state.currentUser || !state.currentUser.phone || !state.currentUser.address) {
-        closeModal("cartModal");
-        openModal("authModal");
-        return toast("Please complete registration before checkout");
-      }
-      const total = state.cart.reduce((s, i) => s + i.qty * i.price, 0);
-      const order = {
-        customer: state.currentUser,
-        items: state.cart,
-        total,
-        paymentMethod: $("paymentMethod").value,
-        status: "Placed",
-        deviceId: state.deviceId,
-        createdAt: serverTimestamp()
-      };
-      try {
-        await addDoc(collection(db, "orders"), order);
-        state.cart = [];
-        localStorage.setItem("apna_cart", "[]");
-        renderCartBar();
-        renderCartModal();
-        closeModal("cartModal");
-        toast("Order placed & synced!");
-      } catch (e) {
-        toast("Order sync failed");
-      }
-    });
-
-    $("ordersBtn").addEventListener("click", () => {
-      const email = state.currentUser?.email;
-      const phone = state.currentUser?.phone;
-      const mine = state.orders.filter((o) =>
-        (email && o.customer?.email === email) || (phone && o.customer?.phone === phone)
-      );
-      $("myOrdersList").innerHTML = mine.length
-        ? mine.map((o) => `
-          <div class="list-item">
-            <div class="row"><strong>₹${o.total}</strong><span>${o.status}</span></div>
-            <div class="meta">${o.items.map((i) => `${i.name} (${i.unit}) x${i.qty}`).join(", ")}</div>
-          </div>
-        `).join("")
-        : `<p class="meta">No orders found yet.</p>`;
-      openModal("ordersModal");
-    });
-
-    let tapTimes = [];
-    $("brandHeader").addEventListener("click", () => {
-      const now = Date.now();
-      tapTimes = tapTimes.filter((t) => now - t < 3000);
-      tapTimes.push(now);
-      if (tapTimes.length >= 7) {
-        tapTimes = [];
-        $("adminPinInput").value = "";
-        openModal("pinModal");
-      }
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
-        $("adminPinInput").value = "";
-        openModal("pinModal");
-      }
-    });
-
-    $("unlockAdminBtn").addEventListener("click", () => {
-      if ($("adminPinInput").value.trim() === ADMIN_PIN) {
-        closeModal("pinModal");
-        renderAdmin();
-        openModal("adminModal");
-      } else {
-        toast("Invalid PIN");
-      }
-    });
-
-    document.querySelectorAll("[data-admin-tab]").forEach((btn) =>
-      btn.addEventListener("click", () => {
-        state.adminTab = btn.dataset.adminTab;
-        renderAdmin();
-      })
-    );
-
-    function renderAdmin() {
-      const box = $("adminContent");
-      if (state.adminTab === "orders") {
-        box.innerHTML = state.orders.length
-          ? state.orders.map((o) => `
-            <div class="list-item">
-              <div class="row">
-                <strong>${o.customer?.name || "Customer"} • ₹${o.total}</strong>
-                <select data-order-status="${o.id}" style="width:auto; padding:4px 8px;">
-                  ${["Placed", "Preparing", "Out for Delivery", "Delivered", "Cancelled"].map((st) =>
-                    `<option ${o.status === st ? "selected" : ""}>${st}</option>`
-                  ).join("")}
-                </select>
-              </div>
-              <div class="meta">${o.customer?.phone || ""} • ${o.customer?.address || ""}</div>
-              <div class="meta">${(o.items || []).map((i) => `${i.name} (${i.unit}) x${i.qty}`).join(", ")}</div>
-            </div>
-          `).join("")
-          : `<p class="meta">No orders yet.</p>`;
-
-        document.querySelectorAll("[data-order-status]").forEach((sel) =>
-          sel.addEventListener("change", async () => {
-            await updateDoc(doc(db, "orders", sel.dataset.orderStatus), { status: sel.value });
-            toast("Order status updated");
-          })
-        );
-      } else if (state.adminTab === "customers") {
-        box.innerHTML = state.users.length
-          ? state.users.map((u) => `
-            <div class="list-item">
-              <strong>${u.name}</strong> • <span class="meta">${u.phone || ""} • ${u.email || ""}</span>
-              <div class="meta">${u.address || ""}</div>
-            </div>
-          `).join("")
-          : `<p class="meta">No registered customers yet.</p>`;
-      } else if (state.adminTab === "audit") {
-        box.innerHTML = state.audit.length
-          ? state.audit.slice(0, 60).map((a) => `
-            <div class="list-item">
-              <strong>${a.name}</strong> (${a.method}) • <span class="meta">${a.email || a.phone || ""}</span>
-              <div class="meta">Device: ${a.deviceId}</div>
-            </div>
-          `).join("")
-          : `<p class="meta">No login audit entries yet.</p>`;
-      } else {
-        box.innerHTML = `
-          <form id="addProdForm" style="display:grid; gap:8px;">
-            <input id="pName" placeholder="Product Name (e.g. Pepsi)" required />
-            <input id="pUnit" placeholder="Variant / Unit (e.g. 300ml Can / 750ml Bottle)" required />
-            <select id="pCat">
-              <option>Grocery</option>
-              <option>Fast Food</option>
-              <option>Cold Drinks</option>
-            </select>
-            <input id="pPrice" type="number" placeholder="Price (₹)" required />
-            <input id="pStock" type="number" placeholder="Stock" value="20" required />
-            <button class="btn primary" type="submit">Add Unique Product</button>
-          </form>
-        `;
-        $("addProdForm").addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const name = $("pName").value.trim();
-          const unit = $("pUnit").value.trim();
-          const key = normalizeKey(name, unit);
-          const dup = state.products.some((p) => normalizeKey(p.name, p.unit) === key);
-          if (dup) return toast("Duplicate product + variant blocked!");
-          const item = {
-            name, unit,
-            category: $("pCat").value,
-            price: Number($("pPrice").value),
-            stock: Number($("pStock").value)
-          };
-          await addDoc(collection(db, "products"), item);
-          toast("Product added & synced");
-          state.adminTab = "orders";
-          renderAdmin();
-        });
-      }
-    }
-
-    function startRealtimeListeners() {
-      const pill = $("syncStatus");
-      const setLive = (ok) => {
-        pill.textContent = ok ? "Firestore Live" : "Offline / Check Config";
-        pill.className = "sync-pill " + (ok ? "live" : "");
-      };
-
-      onSnapshot(collection(db, "products"), (snap) => {
-        setLive(true);
-        const cloud = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        const map = new Map();
-        DEFAULT_PRODUCTS.forEach((p) => map.set(normalizeKey(p.name, p.unit), p));
-        cloud.forEach((p) => map.set(normalizeKey(p.name, p.unit), p));
-        state.products = Array.from(map.values());
-        renderCategories();
-        renderProducts();
-      }, () => setLive(false));
-
-      onSnapshot(collection(db, "users"), (snap) => {
-        state.users = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        if ($("adminModal").classList.contains("open") && state.adminTab === "customers") renderAdmin();
-      });
-
-      onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
-        const fresh = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        if (!ordersInitialized) {
-          fresh.forEach((o) => knownOrderIds.add(o.id));
-          ordersInitialized = true;
-        } else {
-          fresh.forEach((o) => {
-            if (!knownOrderIds.has(o.id)) {
-              knownOrderIds.add(o.id);
-              if (alarmEnabled) startOrderAlarm(o);
+        <article class="card">
+          <div class="thumb">
+            <span class="cat-tag">${p.category}</span>
+            ${p.image
+              ? `<img src="${p.image}" alt="${p.name}" onerror="this.remove();" />`
+              : `<span class="thumb-emoji">${p.emoji || "🛍️"}</span>`
             }
-          });
-        }
-        state.orders = fresh;
-        if ($("adminModal").classList.contains("open") && state.adminTab === "orders") renderAdmin();
-      });
-
-      onSnapshot(query(collection(db, "loginAudit"), orderBy("createdAt", "desc")), (snap) => {
-        state.audit = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        if ($("adminModal").classList.contains("open") && state.adminTab === "audit") renderAdmin();
-      });
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="title">${p.name}</div>
+              <div class="meta">${p.unit} • Stock: ${p.stock}</div>
+            </div>
+            <div class="row">
+              <div class="price">₹${p.price}</div>
+              <button class="btn primary" data-add="${p.id}">+ Add</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+      document.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => addToCart(b.dataset.add)));
     }
 
-    onAuthStateChanged(auth, (u) => {
-      if (u && !state.currentUser) {
-        state.currentUser = { name: u.displayName || "Customer", email: u.email || "", phone: "", address: "" };
-        renderCartBar();
-      }
-    });
-
-    $("searchInput").addEventListener("input", (e) => {
-      state.search = e.target.value;
-      renderProducts();
-    });
-
-    renderCategories();
-    renderProducts();
-    renderCartBar();
-    startRealtimeListeners();
-  </script>
-</body>
-</html>
+    function addToCart(id) {
+      const prod = state.products.find((p) => p.
