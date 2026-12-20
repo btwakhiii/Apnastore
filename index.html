@@ -27,7 +27,6 @@
       padding-bottom: 94px;
     }
 
-    /* ===== SPLASH SCREEN ===== */
     #splash {
       position: fixed;
       inset: 0;
@@ -64,7 +63,6 @@
       cursor: pointer;
     }
 
-    /* ===== TOP HEADER ===== */
     .top-header {
       background: linear-gradient(180deg, #f8d23c 0%, #fde68a 76%, #f4f6f9 100%);
       padding: 12px 14px 8px;
@@ -134,7 +132,7 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      min-width: 58px;
+      min-width: 62px;
       cursor: pointer;
       color: #374151;
       font-size: 0.72rem;
@@ -209,7 +207,7 @@
     .qty-stepper { display: flex; align-items: center; background: var(--green); color: #fff; border-radius: 8px; overflow: hidden; font-weight: 900; font-size: 0.8rem; }
     .qty-stepper button { border: none; background: transparent; color: #fff; padding: 5px 8px; font-weight: 900; cursor: pointer; }
 
-    .cat-tile-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .cat-tile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
     .cat-tile { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; cursor: pointer; }
     .cat-tile-img { width: 100%; aspect-ratio: 1 / 1; background: #eef4f7; border-radius: 14px; overflow: hidden; border: 1px solid #e5e7eb; }
     .cat-tile-img img { width: 100%; height: 100%; object-fit: cover; }
@@ -259,7 +257,6 @@
 </head>
 <body>
 
-  <!-- SPLASH SCREEN -->
   <div id="splash">
     <div class="splash-stage"><span id="splashIcon" class="splash-icon">🎁</span></div>
     <div class="splash-title">Apna <span>store</span></div>
@@ -269,7 +266,6 @@
 
   <div id="toast" class="toast"></div>
 
-  <!-- HEADER -->
   <header class="top-header">
     <div class="hdr-top">
       <div id="brandTap" class="brand-tap" title="Tap 7 times for Partner Login">
@@ -284,7 +280,7 @@
     </div>
     <div class="search-box">
       <span>🔍</span>
-      <input id="searchInput" type="search" placeholder="Search pepsi, coke, sprite, bhindi, atta..." />
+      <input id="searchInput" type="search" placeholder="Search pepsi, kurkure, lays, doritos, atta..." />
       <span>🎤</span>
     </div>
     <div id="topTabs" class="top-tabs"></div>
@@ -307,11 +303,8 @@
       </div>
       <div id="prevBoughtRow" class="h-scroll"></div>
 
-      <div class="sec-title"><span>Grocery & Kitchen</span></div>
-      <div id="groceryTiles" class="cat-tile-grid"></div>
-
-      <div class="sec-title"><span>Snacks, Drinks & Fast Food</span></div>
-      <div id="snackTiles" class="cat-tile-grid"></div>
+      <div class="sec-title"><span>Shop by Category</span></div>
+      <div id="catTiles" class="cat-tile-grid"></div>
 
       <div class="sec-title"><span id="allItemsHeading">All items</span></div>
       <div id="homeProdGrid" class="prod-grid"></div>
@@ -417,7 +410,6 @@
     </div>
   </div>
 
-  <!-- PARTNER / ADMIN LOGIN MODAL -->
   <div id="pinModal" class="backdrop">
     <div class="sheet" style="max-width:380px;">
       <div class="row"><h3 style="margin:0;">Partner / Admin Login</h3><button class="btn" data-close="pinModal">✕</button></div>
@@ -475,7 +467,6 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
-
     const $ = (id) => document.getElementById(id);
 
     const splashIcons = ["🎁", "🍬", "💄"];
@@ -484,12 +475,8 @@
       sIdx = (sIdx + 1) % splashIcons.length;
       if ($("splashIcon")) $("splashIcon").textContent = splashIcons[sIdx];
     }, 550);
-    function hideSplash() {
-      clearInterval(splashTimer);
-      const sp = $("splash");
-      if (sp) sp.classList.add("done");
-    }
-    setTimeout(hideSplash, 2000);
+    function hideSplash() { clearInterval(splashTimer); $("splash")?.classList.add("done"); }
+    setTimeout(hideSplash, 1800);
     $("splash").addEventListener("click", hideSplash);
     $("skipSplashBtn").addEventListener("click", (e) => { e.stopPropagation(); hideSplash(); });
 
@@ -504,416 +491,92 @@
     function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
     const CATEGORIES = [
-      { name: "All", icon: "🛍️", img: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=300&q=80" },
-      { name: "Vegetables & Fruits", icon: "🥬", img: "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=300&q=80" },
-      { name: "Atta, Rice & Dal", icon: "🌾", img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=300&q=80" },
-      { name: "Oil & Masala", icon: "🫗", img: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=300&q=80" },
-      { name: "Dairy & Bread", icon: "🥛", img: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=300&q=80" },
-      { name: "Snacks & Chips", icon: "🍟", img: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=300&q=80" },
-      { name: "Cold Drinks", icon: "🥤", img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=300&q=80" },
-      { name: "Fast Food", icon: "🍕", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80" }
+      { name: "All", img: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=300&q=80" },
+      { name: "Cold Drinks", img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=300&q=80" },
+      { name: "Vegetables", img: "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=300&q=80" },
+      { name: "Fast Food", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80" },
+      { name: "Snacks", img: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=300&q=80" },
+      { name: "Kirana Store", img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=300&q=80" }
     ];
 
-    function makeUniqueImg(label, sub, bg1, bg2, emoji) {
-      const safeLabel = String(label).slice(0, 22).replace(/[<>&"]/g, "");
-      const safeSub = String(sub).slice(0, 14).replace(/[<>&"]/g, "");
+    function makeFallback(label, unit, bg1, bg2, emoji) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
         <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
         <rect width="400" height="300" rx="24" fill="url(#g)"/>
-        <circle cx="200" cy="112" r="56" fill="rgba(255,255,255,0.22)"/>
-        <text x="200" y="132" text-anchor="middle" font-size="60">${emoji}</text>
-        <text x="200" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="800" fill="#ffffff">${safeLabel}</text>
-        <text x="200" y="246" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="600" fill="rgba(255,255,255,0.9)">${safeSub}</text>
+        <text x="200" y="128" text-anchor="middle" font-size="60">${emoji}</text>
+        <text x="200" y="212" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="800" fill="#ffffff">${String(label).slice(0,22)}</text>
+        <text x="200" y="246" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="600" fill="rgba(255,255,255,0.9)">${unit}</text>
       </svg>`;
       return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
 
-    // Distinct photo pool so adjacent/similar items don't repeat the same image
-    const PHOTO_POOL = [
-      "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1624517452488-04869289c4ca?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1622543925917-763c34d1a86e?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1568584711075-3d021a7c3ca3?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1615484477778-ca3b77940c25?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1588252303782-cb80119abd6d?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1590502593747-42a996133562?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1504545102780-26774c1bb073?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1585996746159-6b54c0b89217?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1551462147-ff29053bfc14?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1578849278619-e73505e9610f?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1573140247632-f8fd74997d5c?auto=format&fit=crop&w=400&q=80"
-    ];
+    // Strictly 35 items with unique Unsplash photo URLs (zero repetition)
+    const DEFAULT_PRODUCTS = [
+      // 5 Cold Drinks
+      { cat:"Cold Drinks", name:"Pepsi Black Can", unit:"300 ml", price:40, mrp:42, cost:30, emoji:"🥤", c1:"#0f172a", c2:"#1e3a8a", img:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Cold Drinks", name:"Coca-Cola Original Can", unit:"300 ml", price:40, mrp:42, cost:30, emoji:"🥤", c1:"#b91c1c", c2:"#450a0a", img:"https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Cold Drinks", name:"Mountain Dew Bottle", unit:"750 ml", price:45, mrp:48, cost:34, emoji:"⚡", c1:"#15803d", c2:"#65a30d", img:"https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Cold Drinks", name:"Sprite Lime Bottle", unit:"750 ml", price:45, mrp:48, cost:34, emoji:"🍋", c1:"#059669", c2:"#10b981", img:"https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Cold Drinks", name:"Fanta Orange Drink", unit:"750 ml", price:45, mrp:48, cost:34, emoji:"🍊", c1:"#ea580c", c2:"#fb923c", img:"https://images.unsplash.com/photo-1624517452488-04869289c4ca?auto=format&fit=crop&w=400&q=80" },
 
-    const ITEM_PHOTO_MAP = {
-      "pepsi black can": PHOTO_POOL[0],
-      "pepsi regular bottle": PHOTO_POOL[9],
-      "pepsi diet can": PHOTO_POOL[8],
-      "coca-cola original can": PHOTO_POOL[1],
-      "coca-cola zero sugar": PHOTO_POOL[7],
-      "coca-cola pet bottle": PHOTO_POOL[52],
-      "mountain dew bottle": PHOTO_POOL[3],
-      "mountain dew can": PHOTO_POOL[2],
-      "sprite lime bottle": PHOTO_POOL[2],
-      "sprite zero can": PHOTO_POOL[23],
-      "thums up strong": PHOTO_POOL[5],
-      "limca lemon fizz": PHOTO_POOL[20],
-      "fanta orange drink": PHOTO_POOL[4],
-      "mirinda orange": PHOTO_POOL[6],
-      "7up nimbooz fizz": PHOTO_POOL[18],
-      "maaza mango drink": PHOTO_POOL[5],
-      "frooti mango tetrapack": PHOTO_POOL[37],
-      "slice mango drink": PHOTO_POOL[6],
-      "appy fizz apple": PHOTO_POOL[26],
-      "sting energy drink": PHOTO_POOL[7],
-      "red bull energy can": PHOTO_POOL[1],
-      "paper boat aamras": PHOTO_POOL[57],
-      "bisleri packaged water": PHOTO_POOL[8],
-      "tonic water club soda": PHOTO_POOL[9],
+      // 10 Vegetables
+      { cat:"Vegetables", name:"Aloo (Potato)", unit:"1 kg", price:32, mrp:38, cost:22, emoji:"🥔", c1:"#92400e", c2:"#d97706", img:"https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Vegetables", name:"Pyaz (Onion)", unit:"1 kg", price:49, mrp:60, cost:35, emoji:"🧅", c1:"#7e22ce", c2:"#c084fc", img:"https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Vegetables", name:"Tamatar (Tomato)", unit:"500 g", price:28, mrp:35, cost:19, emoji:"🍅", c1:"#dc2626", c2:"#ef4444", img:"https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Vegetables", name:"Bhindi (Ladyfinger)", unit:"500 g", price:36, mrp:44, cost:25, emoji:"🌿", c1:"#15803d", c2:"#4ade80", img:"https://images.unsplash.com/photo-1666847746591-59845a284f53?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Vegetables", name:"Gobhi (Cauliflower)", unit:"1 pc", price:34, mrp:42, cost:23, emoji:"🥦", c1:"#4d7c0f", c2:"#d9f99d", img:"https://images.unsplash.com/photo-1568584711075-3d021a7c3ca3?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Vegetables", name:"Patta Gobhi (Cabbage)", unit:"1 pc", price:26, mrp:32, cost:17, emoji:"🥬", c1:"#16a34a", c2:"#86efac", img:"https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Vegetables", name:"Baingan (Brinjal)", unit:"500 g", price:29, mrp:36, cost:20, emoji:"🍆", c1:"#581c87", c2:"#9333ea", img:"https://images.unsplash.com/photo-1615484477778-ca3b77940c25?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Vegetables", name:"Shimla Mirch (Capsicum)", unit:"500 g", price:48, mrp:58, cost:33, emoji:"🫑", c1:"#15803d", c2:"#22c55e", img:"https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Vegetables", name:"Hari Mirch (Green Chilli)", unit:"200 g", price:18, mrp:24, cost:12, emoji:"🌶️", c1:"#166534", c2:"#22c55e", img:"https://images.unsplash.com/photo-1588252303782-cb80119abd6d?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Vegetables", name:"Gajar (Carrot)", unit:"500 g", price:28, mrp:35, cost:19, emoji:"🥕", c1:"#ea580c", c2:"#fb923c", img:"https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=400&q=80" },
 
-      "aloo (potato)": PHOTO_POOL[10],
-      "pyaz (onion)": PHOTO_POOL[11],
-      "tamatar (desi tomato)": PHOTO_POOL[12],
-      "bhindi (ladyfinger)": PHOTO_POOL[18],
-      "gobhi (cauliflower)": PHOTO_POOL[13],
-      "patta gobhi (cabbage)": PHOTO_POOL[14],
-      "baingan (brinjal)": PHOTO_POOL[15],
-      "shimla mirch (capsicum)": PHOTO_POOL[16],
-      "hari mirch (green chilli)": PHOTO_POOL[17],
-      "palak (spinach)": PHOTO_POOL[18],
-      "methi (fenugreek leaves)": PHOTO_POOL[14],
-      "dhaniya (coriander bunch)": PHOTO_POOL[20],
-      "pudina (mint leaves)": PHOTO_POOL[23],
-      "gajar (carrot)": PHOTO_POOL[19],
-      "mooli (radish)": PHOTO_POOL[22],
-      "chukandar (beetroot)": PHOTO_POOL[12],
-      "lauki (bottle gourd)": PHOTO_POOL[20],
-      "karela (bitter gourd)": PHOTO_POOL[16],
-      "torai (ridge gourd)": PHOTO_POOL[13],
-      "kheera (cucumber)": PHOTO_POOL[20],
-      "arbi (colocasia)": PHOTO_POOL[10],
-      "kathal (jackfruit)": PHOTO_POOL[27],
-      "adrak (ginger)": PHOTO_POOL[21],
-      "lehsun (garlic)": PHOTO_POOL[22],
-      "nimbu (lemon)": PHOTO_POOL[23],
-      "mushroom button": PHOTO_POOL[24],
-      "sweet corn": PHOTO_POOL[25],
-      "kashmiri apple (seb)": PHOTO_POOL[26],
-      "nagpur orange": PHOTO_POOL[6],
-      "banana yelakki": PHOTO_POOL[27],
+      // 10 Fast Food
+      { cat:"Fast Food", name:"Cheese Burst Pizza", unit:"Medium", price:199, mrp:249, cost:120, emoji:"🍕", c1:"#dc2626", c2:"#f59e0b", img:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Fast Food", name:"Steamed Veg Momos", unit:"8 pcs", price:80, mrp:100, cost:45, emoji:"🥟", c1:"#ea580c", c2:"#fde047", img:"https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Fast Food", name:"Crispy Aloo Tikki Burger", unit:"1 pc", price:69, mrp:85, cost:38, emoji:"🍔", c1:"#b45309", c2:"#f97316", img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Fast Food", name:"Paneer Maharaja Wrap", unit:"1 Roll", price:119, mrp:145, cost:68, emoji:"🌯", c1:"#15803d", c2:"#f59e0b", img:"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Fast Food", name:"Peri Peri French Fries", unit:"Large", price:99, mrp:120, cost:52, emoji:"🍟", c1:"#ca8a04", c2:"#ef4444", img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Fast Food", name:"White Sauce Pasta", unit:"Bowl", price:149, mrp:179, cost:82, emoji:"🍝", c1:"#475569", c2:"#fbbf24", img:"https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Fast Food", name:"Cold Coffee Frappe", unit:"300 ml", price:89, mrp:110, cost:48, emoji:"☕", c1:"#451a03", c2:"#d97706", img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Fast Food", name:"Veg Hakka Noodles", unit:"Box", price:129, mrp:155, cost:72, emoji:"🍜", c1:"#0f766e", c2:"#f97316", img:"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Fast Food", name:"Garlic Bread Sticks", unit:"4 pcs", price:85, mrp:99, cost:46, emoji:"🥖", c1:"#a16207", c2:"#84cc16", img:"https://images.unsplash.com/photo-1573140247632-f8fd74997d5c?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Fast Food", name:"Paneer Tikka Sandwich", unit:"2 pcs", price:95, mrp:115, cost:52, emoji:"🥪", c1:"#9a3412", c2:"#fbbf24", img:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=400&q=80" },
 
-      "aashirvaad shudh chakki atta": PHOTO_POOL[28],
-      "fortune chakki fresh atta": PHOTO_POOL[32],
-      "india gate basmati rice": PHOTO_POOL[29],
-      "daawat rozana gold rice": PHOTO_POOL[25],
-      "arhar / toor dal": PHOTO_POOL[30],
-      "chana dal": PHOTO_POOL[32],
-      "moong dal yellow": PHOTO_POOL[36],
-      "urad dal whole": PHOTO_POOL[31],
-      "masoor dal red": PHOTO_POOL[12],
-      "rajma chitra": PHOTO_POOL[31],
-      "kabuli chana": PHOTO_POOL[32],
-      "poha thick": PHOTO_POOL[28],
-      "sooji / rava": PHOTO_POOL[40],
-      "besan gram flour": PHOTO_POOL[36],
-      "tata sampann dalia": PHOTO_POOL[29],
-      "sabudana": PHOTO_POOL[22],
-      "maida all purpose flour": PHOTO_POOL[40],
-      "multigrain atta": PHOTO_POOL[30],
-      "kala chana": PHOTO_POOL[31],
-      "moth dal": PHOTO_POOL[32],
+      // 5 Snacks (Kurkure, Lay's, Mad Angles, Crax, Doritos)
+      { cat:"Snacks", name:"Kurkure Masala Munch", unit:"75 g", price:20, mrp:20, cost:15, emoji:"🥨", c1:"#ea580c", c2:"#fb923c", img:"https://images.unsplash.com/photo-1600952841320-proxy-kurkure?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Snacks", name:"Lay's India's Magic Masala", unit:"50 g", price:20, mrp:20, cost:15, emoji:"🥔", c1:"#0284c7", c2:"#38bdf8", img:"https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Snacks", name:"Bingo Mad Angles Achaari", unit:"56 g", price:19, mrp:20, cost:14, emoji:"🔺", c1:"#dc2626", c2:"#facc15", img:"https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Snacks", name:"Crax Corn Rings", unit:"65 g", price:20, mrp:22, cost:14, emoji:"⭕", c1:"#d97706", c2:"#fde047", img:"https://images.unsplash.com/photo-1578849278619-e73505e9610f?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Snacks", name:"Doritos Nacho Cheese", unit:"82 g", price:35, mrp:40, cost:25, emoji:"🌮", c1:"#b91c1c", c2:"#f97316", img:"https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=400&q=80" },
 
-      "fortune sunflower oil": PHOTO_POOL[33],
-      "dhara mustard oil (kachi ghani)": PHOTO_POOL[37],
-      "saffola gold blended oil": PHOTO_POOL[36],
-      "tata salt iodized": PHOTO_POOL[34],
-      "mdh kitchen king masala": PHOTO_POOL[35],
-      "everest garam masala": PHOTO_POOL[31],
-      "catch haldi powder": PHOTO_POOL[36],
-      "mdh deggi mirch": PHOTO_POOL[17],
-      "dhaniya powder": PHOTO_POOL[18],
-      "jeera whole cumin": PHOTO_POOL[35],
-      "rai mustard seeds": PHOTO_POOL[32],
-      "hing asafoetida": PHOTO_POOL[33],
-      "chana masala": PHOTO_POOL[30],
-      "pav bhaji masala": PHOTO_POOL[12],
-      "ghee cow pure": PHOTO_POOL[37],
-
-      "amul taaza toned milk": PHOTO_POOL[38],
-      "mother dairy full cream milk": PHOTO_POOL[41],
-      "amul butter pasteurized": PHOTO_POOL[37],
-      "amul fresh paneer": PHOTO_POOL[39],
-      "britannia brown bread": PHOTO_POOL[40],
-      "harvest gold white bread": PHOTO_POOL[59],
-      "amul masti dahi cup": PHOTO_POOL[41],
-      "farm eggs pack": PHOTO_POOL[42],
-      "cheese slices pack": PHOTO_POOL[43],
-      "burger buns": PHOTO_POOL[44],
-      "pav ladi": PHOTO_POOL[40],
-      "flavoured milk badam": PHOTO_POOL[57],
-
-      "bingo mad angles achaari": PHOTO_POOL[50],
-      "lay's india's magic masala": PHOTO_POOL[45],
-      "kurkure masala munch": PHOTO_POOL[55],
-      "haldiram bhujia sev": PHOTO_POOL[46],
-      "maggi 2-min masala noodles": PHOTO_POOL[46],
-      "dark fantasy choco fills": PHOTO_POOL[47],
-      "oreo original cream": PHOTO_POOL[47],
-      "hide & seek fab": PHOTO_POOL[49],
-      "act ii butter popcorn": PHOTO_POOL[48],
-      "dairy milk silk": PHOTO_POOL[49],
-      "kitkat 4 finger": PHOTO_POOL[47],
-      "nachos cheese dip combo": PHOTO_POOL[50],
-
-      "cheese burst pizza": PHOTO_POOL[51],
-      "steamed veg momos": PHOTO_POOL[52],
-      "crispy aloo tikki burger": PHOTO_POOL[53],
-      "paneer maharaja wrap": PHOTO_POOL[54],
-      "peri peri french fries": PHOTO_POOL[55],
-      "white sauce pasta": PHOTO_POOL[56],
-      "cold coffee frappe": PHOTO_POOL[57],
-      "veg hakka noodles": PHOTO_POOL[46],
-      "garlic bread sticks": PHOTO_POOL[59],
-      "paneer tikka sandwich": PHOTO_POOL[58]
-    };
-
-    function getDistinctPhoto(name, index) {
-      const key = String(name).toLowerCase().trim();
-      if (ITEM_PHOTO_MAP[key]) return ITEM_PHOTO_MAP[key];
-      return PHOTO_POOL[index % PHOTO_POOL.length];
-    }
-
-    function buildCatalog() {
-      const items = [];
-      let idx = 0;
-      const pushItem = (cat, name, unit, price, mrp, cost, emoji, c1, c2, desc) => {
-        const id = "apna_" + (idx + 1) + "_" + name.toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 14);
-        items.push({
-          id,
-          name,
-          category: cat,
-          unit,
-          price,
-          mrp,
-          cost,
-          stock: 30,
-          rating: (4.4 + ((idx % 6) * 0.1)).toFixed(1),
-          desc,
-          image: getDistinctPhoto(name, idx),
-          fallbackImg: makeUniqueImg(name, unit, c1, c2, emoji)
-        });
-        idx++;
-      };
-
-      const coldDrinks = [
-        ["Pepsi Black Can", "300 ml", 40, 40, 30, "🥤", "#0f172a", "#1e3a8a"],
-        ["Pepsi Regular Bottle", "750 ml", 45, 48, 34, "🍾", "#1d4ed8", "#0284c7"],
-        ["Pepsi Diet Can", "330 ml", 42, 45, 32, "🧊", "#0369a1", "#0f172a"],
-        ["Coca-Cola Original Can", "300 ml", 40, 40, 30, "🥤", "#b91c1c", "#450a0a"],
-        ["Coca-Cola Zero Sugar", "300 ml", 42, 45, 31, "⚫", "#111827", "#7f1d1d"],
-        ["Coca-Cola PET Bottle", "750 ml", 45, 48, 34, "🍾", "#dc2626", "#991b1b"],
-        ["Mountain Dew Bottle", "750 ml", 45, 48, 34, "⚡", "#15803d", "#65a30d"],
-        ["Mountain Dew Can", "300 ml", 40, 42, 30, "🔋", "#166534", "#84cc16"],
-        ["Sprite Lime Bottle", "750 ml", 45, 48, 34, "🍋", "#059669", "#10b981"],
-        ["Sprite Zero Can", "300 ml", 40, 42, 30, "✨", "#047857", "#34d399"],
-        ["Thums Up Strong", "750 ml", 45, 48, 34, "💥", "#1e293b", "#dc2626"],
-        ["Limca Lemon Fizz", "750 ml", 45, 48, 34, "🍋", "#65a30d", "#bef264"],
-        ["Fanta Orange Drink", "750 ml", 45, 48, 34, "🍊", "#ea580c", "#fb923c"],
-        ["Mirinda Orange", "750 ml", 45, 48, 34, "🧡", "#d97706", "#f97316"],
-        ["7UP Nimbooz Fizz", "750 ml", 45, 48, 34, "🟩", "#16a34a", "#4ade80"],
-        ["Maaza Mango Drink", "600 ml", 40, 42, 30, "🥭", "#ea580c", "#facc15"],
-        ["Frooti Mango Tetrapack", "1 L", 65, 70, 50, "🧃", "#ca8a04", "#f97316"],
-        ["Slice Mango Drink", "600 ml", 38, 40, 29, "🍹", "#f59e0b", "#fbbf24"],
-        ["Appy Fizz Apple", "600 ml", 40, 42, 30, "🍎", "#78350f", "#d97706"],
-        ["Sting Energy Drink", "250 ml", 20, 20, 15, "⚡", "#e11d48", "#be123c"],
-        ["Red Bull Energy Can", "250 ml", 125, 125, 95, "🐂", "#1e3a8a", "#dc2626"],
-        ["Paper Boat Aamras", "250 ml", 35, 38, 26, "🥭", "#c2410c", "#eab308"],
-        ["Bisleri Packaged Water", "1 L", 20, 20, 13, "💧", "#0284c7", "#38bdf8"],
-        ["Tonic Water Club Soda", "750 ml", 35, 38, 24, "🫧", "#0e7490", "#67e8f9"]
-      ];
-      coldDrinks.forEach(([n, u, p, m, c, e, c1, c2]) => pushItem("Cold Drinks", n, u, p, m, c, e, c1, c2, `${n} chilled doorstep delivery.`));
-
-      const vegs = [
-        ["Aloo (Potato)", "1 kg", 32, 38, 22, "🥔", "#92400e", "#d97706"],
-        ["Pyaz (Onion)", "1 kg", 49, 63, 35, "🧅", "#7e22ce", "#c084fc"],
-        ["Tamatar (Desi Tomato)", "500 g", 28, 35, 19, "🍅", "#dc2626", "#ef4444"],
-        ["Bhindi (Ladyfinger)", "500 g", 36, 44, 25, "🌿", "#15803d", "#4ade80"],
-        ["Gobhi (Cauliflower)", "1 pc", 34, 42, 23, "🥦", "#4d7c0f", "#d9f99d"],
-        ["Patta Gobhi (Cabbage)", "1 pc", 26, 32, 17, "🥬", "#16a34a", "#86efac"],
-        ["Baingan (Brinjal)", "500 g", 29, 36, 20, "🍆", "#581c87", "#9333ea"],
-        ["Shimla Mirch (Capsicum)", "500 g", 48, 58, 33, "🫑", "#15803d", "#22c55e"],
-        ["Hari Mirch (Green Chilli)", "200 g", 18, 24, 12, "🌶️", "#166534", "#22c55e"],
-        ["Palak (Spinach)", "250 g", 20, 26, 13, "🍃", "#14532d", "#16a34a"],
-        ["Methi (Fenugreek Leaves)", "250 g", 24, 30, 15, "🌱", "#065f46", "#10b981"],
-        ["Dhaniya (Coriander Bunch)", "100 g", 12, 15, 8, "🌿", "#047857", "#34d399"],
-        ["Pudina (Mint Leaves)", "100 g", 14, 18, 9, "🍃", "#0f766e", "#2dd4bf"],
-        ["Gajar (Carrot)", "500 g", 28, 35, 19, "🥕", "#ea580c", "#fb923c"],
-        ["Mooli (Radish)", "500 g", 22, 28, 14, "🤍", "#64748b", "#cbd5e1"],
-        ["Chukandar (Beetroot)", "500 g", 30, 38, 20, "🟣", "#831843", "#db2777"],
-        ["Lauki (Bottle Gourd)", "1 pc", 28, 36, 18, "🥒", "#15803d", "#86efac"],
-        ["Karela (Bitter Gourd)", "500 g", 38, 46, 26, "🥬", "#166534", "#4ade80"],
-        ["Torai (Ridge Gourd)", "500 g", 34, 42, 23, "🌿", "#3f6212", "#a3e635"],
-        ["Kheera (Cucumber)", "500 g", 25, 32, 16, "🥒", "#059669", "#6ee7b7"],
-        ["Arbi (Colocasia)", "500 g", 36, 45, 24, "🤎", "#78350f", "#b45309"],
-        ["Kathal (Jackfruit)", "500 g", 55, 68, 38, "🍈", "#854d0e", "#ca8a04"],
-        ["Adrak (Ginger)", "250 g", 32, 40, 22, "🫚", "#b45309", "#f59e0b"],
-        ["Lehsun (Garlic)", "250 g", 58, 70, 42, "🧄", "#94a3b8", "#e2e8f0"],
-        ["Nimbu (Lemon)", "250 g", 26, 32, 17, "🍋", "#ca8a04", "#fde047"],
-        ["Mushroom Button", "200 g", 55, 65, 38, "🍄", "#78716c", "#d6d3d1"],
-        ["Sweet Corn", "2 pcs", 30, 38, 20, "🌽", "#eab308", "#fef08a"],
-        ["Kashmiri Apple (Seb)", "500 g", 153, 183, 115, "🍎", "#991b1b", "#ef4444"],
-        ["Nagpur Orange", "500 g", 52, 64, 36, "🍊", "#c2410c", "#fb923c"],
-        ["Banana Yelakki", "6 pcs", 38, 45, 26, "🍌", "#ca8a04", "#fde047"]
-      ];
-      vegs.forEach(([n, u, p, m, c, e, c1, c2]) => pushItem("Vegetables & Fruits", n, u, p, m, c, e, c1, c2, `Fresh farm ${n} delivered in 12 mins.`));
-
-      const grains = [
-        ["Aashirvaad Shudh Chakki Atta", "5 kg", 245, 290, 210, "🌾", "#b45309", "#fbbf24"],
-        ["Fortune Chakki Fresh Atta", "10 kg", 460, 520, 395, "🌾", "#92400e", "#f59e0b"],
-        ["India Gate Basmati Rice", "5 kg", 520, 595, 440, "🍚", "#d97706", "#fef3c7"],
-        ["Daawat Rozana Gold Rice", "1 kg", 95, 115, 76, "🍚", "#ca8a04", "#fde68a"],
-        ["Arhar / Toor Dal", "1 kg", 155, 185, 128, "🫘", "#d97706", "#facc15"],
-        ["Chana Dal", "1 kg", 105, 125, 84, "🟡", "#eab308", "#fef08a"],
-        ["Moong Dal Yellow", "1 kg", 132, 155, 108, "💛", "#ca8a04", "#fde047"],
-        ["Urad Dal Whole", "1 kg", 148, 172, 120, "⚫", "#334155", "#94a3b8"],
-        ["Masoor Dal Red", "1 kg", 112, 134, 90, "🔴", "#b91c1c", "#f87171"],
-        ["Rajma Chitra", "500 g", 88, 105, 68, "🫘", "#9f1239", "#fb7185"],
-        ["Kabuli Chana", "500 g", 84, 100, 65, "🤍", "#a8a29e", "#e7e5e4"],
-        ["Poha Thick", "500 g", 38, 46, 28, "🥣", "#d97706", "#fde68a"],
-        ["Sooji / Rava", "500 g", 36, 44, 27, "🥣", "#ca8a04", "#fef9c3"],
-        ["Besan Gram Flour", "500 g", 56, 68, 42, "🟨", "#eab308", "#facc15"],
-        ["Tata Sampann Dalia", "500 g", 48, 58, 35, "🌾", "#92400e", "#fcd34d"],
-        ["Sabudana", "500 g", 62, 74, 46, "⚪", "#475569", "#e2e8f0"],
-        ["Maida All Purpose Flour", "1 kg", 44, 52, 32, "🥖", "#64748b", "#f1f5f9"],
-        ["Multigrain Atta", "5 kg", 275, 320, 232, "🌿", "#78350f", "#d97706"],
-        ["Kala Chana", "1 kg", 115, 135, 92, "🤎", "#451a03", "#92400e"],
-        ["Moth Dal", "500 g", 68, 80, 50, "🟤", "#78350f", "#b45309"]
-      ];
-      grains.forEach(([n, u, p, m, c, e, c1, c2]) => pushItem("Atta, Rice & Dal", n, u, p, m, c, e, c1, c2, `${n} pantry pack.`));
-
-      const oilMasala = [
-        ["Fortune Sunflower Oil", "1 L", 148, 175, 125, "🫗", "#ca8a04", "#fde047"],
-        ["Dhara Mustard Oil (Kachi Ghani)", "1 L", 162, 188, 136, "🛢️", "#a16207", "#eab308"],
-        ["Saffola Gold Blended Oil", "1 L", 178, 205, 148, "💛", "#d97706", "#fbbf24"],
-        ["Tata Salt Iodized", "1 kg", 28, 30, 22, "🧂", "#0284c7", "#bae6fd"],
-        ["MDH Kitchen King Masala", "100 g", 78, 88, 58, "🌶️", "#991b1b", "#f97316"],
-        ["Everest Garam Masala", "100 g", 82, 92, 62, "🫙", "#7c2d12", "#ea580c"],
-        ["Catch Haldi Powder", "200 g", 56, 65, 40, "🟡", "#ca8a04", "#facc15"],
-        ["MDH Deggi Mirch", "100 g", 74, 85, 54, "🔴", "#b91c1c", "#ef4444"],
-        ["Dhaniya Powder", "200 g", 52, 62, 38, "🌿", "#4d7c0f", "#a3e635"],
-        ["Jeera Whole Cumin", "100 g", 64, 76, 46, "🌱", "#78350f", "#d97706"],
-        ["Rai Mustard Seeds", "100 g", 24, 30, 16, "⚫", "#1e293b", "#64748b"],
-        ["Hing Asafoetida", "50 g", 68, 78, 48, "✨", "#b45309", "#fde68a"],
-        ["Chana Masala", "100 g", 66, 75, 47, "🍛", "#9a3412", "#f59e0b"],
-        ["Pav Bhaji Masala", "100 g", 72, 82, 52, "🍲", "#dc2626", "#f97316"],
-        ["Ghee Cow Pure", "500 ml", 340, 390, 285, "🧈", "#d97706", "#fef08a"]
-      ];
-      oilMasala.forEach(([n, u, p, m, c, e, c1, c2]) => pushItem("Oil & Masala", n, u, p, m, c, e, c1, c2, `${n} authentic kitchen essential.`));
-
-      const dairy = [
-        ["Amul Taaza Toned Milk", "500 ml", 28, 30, 25, "🥛", "#1d4ed8", "#93c5fd"],
-        ["Mother Dairy Full Cream Milk", "1 L", 68, 70, 60, "🐄", "#0369a1", "#e0f2fe"],
-        ["Amul Butter Pasteurized", "100 g", 58, 60, 48, "🧈", "#eab308", "#fef08a"],
-        ["Amul Fresh Paneer", "200 g", 88, 95, 70, "🧀", "#0f766e", "#ccfbf1"],
-        ["Britannia Brown Bread", "400 g", 45, 50, 34, "🍞", "#78350f", "#d97706"],
-        ["Harvest Gold White Bread", "400 g", 35, 40, 26, "🥪", "#b45309", "#fef3c7"],
-        ["Amul Masti Dahi Cup", "400 g", 38, 42, 29, "🥣", "#2563eb", "#dbeafe"],
-        ["Farm Eggs Pack", "6 pcs", 48, 55, 36, "🥚", "#a16207", "#fde68a"],
-        ["Cheese Slices Pack", "200 g", 135, 150, 105, "🧀", "#f59e0b", "#fde047"],
-        ["Burger Buns", "4 pcs", 36, 42, 26, "🍔", "#92400e", "#fbbf24"],
-        ["Pav Ladi", "6 pcs", 32, 38, 23, "🥯", "#b45309", "#fde68a"],
-        ["Flavoured Milk Badam", "180 ml", 30, 32, 22, "🥤", "#78350f", "#f59e0b"]
-      ];
-      dairy.forEach(([n, u, p, m, c, e, c1, c2]) => pushItem("Dairy & Bread", n, u, p, m, c, e, c1, c2, `Chilled ${n} fresh stock.`));
-
-      const snacks = [
-        ["Bingo Mad Angles Achaari", "56 g", 19, 20, 14, "🔺", "#dc2626", "#facc15"],
-        ["Lay's India's Magic Masala", "50 g", 20, 20, 15, "🥔", "#0284c7", "#38bdf8"],
-        ["Kurkure Masala Munch", "75 g", 20, 20, 15, "🥨", "#ea580c", "#fb923c"],
-        ["Haldiram Bhujia Sev", "200 g", 55, 60, 40, "🍜", "#b45309", "#f59e0b"],
-        ["Maggi 2-Min Masala Noodles", "280 g", 56, 60, 43, "🍝", "#eab308", "#ef4444"],
-        ["Dark Fantasy Choco Fills", "75 g", 35, 40, 26, "🍪", "#451a03", "#92400e"],
-        ["Oreo Original Cream", "120 g", 30, 35, 22, "⚫", "#0f172a", "#2563eb"],
-        ["Hide & Seek Fab", "100 g", 30, 32, 22, "🍫", "#78350f", "#d97706"],
-        ["Act II Butter Popcorn", "90 g", 35, 38, 25, "🍿", "#ca8a04", "#fde047"],
-        ["Dairy Milk Silk", "60 g", 80, 85, 60, "🍫", "#4c1d95", "#7c3aed"],
-        ["KitKat 4 Finger", "41 g", 30, 30, 22, "🍫", "#b91c1c", "#f87171"],
-        ["Nachos Cheese Dip Combo", "150 g", 95, 110, 70, "🌮", "#ea580c", "#facc15"]
-      ];
-      snacks.forEach(([n, u, p, m, c, e, c1, c2]) => pushItem("Snacks & Chips", n, u, p, m, c, e, c1, c2, `Crunchy ${n} snack pack.`));
-
-      const fastFood = [
-        ["Cheese Burst Pizza", "Medium", 199, 249, 120, "🍕", "#dc2626", "#f59e0b"],
-        ["Steamed Veg Momos", "8 pcs", 80, 100, 45, "🥟", "#ea580c", "#fde047"],
-        ["Crispy Aloo Tikki Burger", "1 pc", 69, 85, 38, "🍔", "#b45309", "#f97316"],
-        ["Paneer Maharaja Wrap", "1 Roll", 119, 145, 68, "🌯", "#15803d", "#f59e0b"],
-        ["Peri Peri French Fries", "Large", 99, 120, 52, "🍟", "#ca8a04", "#ef4444"],
-        ["White Sauce Pasta", "Bowl", 149, 179, 82, "🍝", "#475569", "#fbbf24"],
-        ["Cold Coffee Frappe", "300 ml", 89, 110, 48, "☕", "#451a03", "#d97706"],
-        ["Veg Hakka Noodles", "Box", 129, 155, 72, "🍜", "#0f766e", "#f97316"],
-        ["Garlic Bread Sticks", "4 pcs", 85, 99, 46, "🥖", "#a16207", "#84cc16"],
-        ["Paneer Tikka Sandwich", "2 pcs", 95, 115, 52, "🥪", "#9a3412", "#fbbf24"]
-      ];
-      fastFood.forEach(([n, u, p, m, c, e, c1, c2]) => pushItem("Fast Food", n, u, p, m, c, e, c1, c2, `Hot & fresh ${n} made to order.`));
-
-      return items;
-    }
-
-    const DEFAULT_PRODUCTS = buildCatalog();
+      // 5 Kirana Store Items
+      { cat:"Kirana Store", name:"Aashirvaad Chakki Atta", unit:"5 kg", price:245, mrp:290, cost:210, emoji:"🌾", c1:"#b45309", c2:"#fbbf24", img:"https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Kirana Store", name:"India Gate Basmati Rice", unit:"5 kg", price:520, mrp:595, cost:440, emoji:"🍚", c1:"#d97706", c2:"#fef3c7", img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Kirana Store", name:"Arhar / Toor Dal", unit:"1 kg", price:155, mrp:185, cost:128, emoji:"🫘", c1:"#d97706", c2:"#facc15", img:"https://images.unsplash.com/photo-1585996746159-6b54c0b89217?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Kirana Store", name:"Fortune Sunflower Oil", unit:"1 L", price:148, mrp:175, cost:125, emoji:"🫗", c1:"#ca8a04", c2:"#fde047", img:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=80" },
+      { cat:"Kirana Store", name:"Amul Taaza Toned Milk", unit:"500 ml", price:28, mrp:30, cost:25, emoji:"🥛", c1:"#1d4ed8", c2:"#93c5fd", img:"https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=80" }
+    ].map((item, i) => ({
+      id: "apna_" + (i + 1),
+      name: item.name,
+      category: item.cat,
+      unit: item.unit,
+      price: item.price,
+      mrp: item.mrp,
+      cost: item.cost,
+      stock: 30,
+      rating: (4.4 + ((i % 6) * 0.1)).toFixed(1),
+      desc: `${item.name} (${item.unit}) — fresh Apna store delivery in 12 mins.`,
+      image: item.img,
+      fallbackImg: makeFallback(item.name, item.unit, item.c1, item.c2, item.emoji)
+    }));
 
     const state = {
-      products: loadJSON("apna_v5_products", DEFAULT_PRODUCTS),
+      products: loadJSON("apna_v6_products", DEFAULT_PRODUCTS),
       orders: [],
-      customers: loadJSON("apna_v3_customers", []),
-      cart: loadJSON("apna_v3_cart", []),
-      user: loadJSON("apna_v3_user", null),
+      customers: loadJSON("apna_v6_customers", []),
+      cart: loadJSON("apna_v6_cart", []),
+      user: loadJSON("apna_v6_user", null),
       activeCat: "All",
       search: "",
       sort: "default",
@@ -1020,21 +683,16 @@
       return list;
     }
 
-    function renderTiles(id, cats) {
-      $(id).innerHTML = cats.map((c) => `
+    function renderHome() {
+      $("prevBoughtRow").innerHTML = state.products.slice(0, 8).map(cardHTML).join("");
+      bindCardEvents($("prevBoughtRow"));
+      $("catTiles").innerHTML = CATEGORIES.slice(1).map((c) => `
         <div class="cat-tile" data-tilecat="${c.name}">
           <div class="cat-tile-img"><img src="${c.img}" alt="${c.name}" /></div>
           <div class="cat-tile-name">${c.name}</div>
         </div>
       `).join("");
-      $(id).querySelectorAll("[data-tilecat]").forEach((el) => el.addEventListener("click", () => { state.activeCat = el.dataset.tilecat; switchView("cats"); }));
-    }
-
-    function renderHome() {
-      $("prevBoughtRow").innerHTML = state.products.slice(0, 8).map(cardHTML).join("");
-      bindCardEvents($("prevBoughtRow"));
-      renderTiles("groceryTiles", CATEGORIES.slice(1, 5));
-      renderTiles("snackTiles", CATEGORIES.slice(5, 8).concat([CATEGORIES[0]]));
+      $("catTiles").querySelectorAll("[data-tilecat]").forEach((el) => el.addEventListener("click", () => { state.activeCat = el.dataset.tilecat; switchView("cats"); }));
       const list = filteredProducts();
       $("allItemsHeading").textContent = (state.activeCat === "All" ? "All items" : state.activeCat) + ` (${list.length})`;
       $("homeProdGrid").innerHTML = list.length ? list.map(cardHTML).join("") : `<p class="muted">No items found.</p>`;
@@ -1058,10 +716,8 @@
       $("accName").textContent = state.user ? state.user.name : "Your account";
       $("accPhone").textContent = state.user ? `${state.user.phone}${state.user.email ? " • " + state.user.email : ""}` : "Not registered yet";
       $("accAddrVal").textContent = state.user && state.user.address ? state.user.address : "Add address ›";
-      $("accAdminStatus").textContent = state.isPartnerAdmin ? "Active ›" : "Sign in ›";
-      if ($("accAdminRow")) {
-        $("accAdminRow").classList.toggle("hidden", !state.isPartnerAdmin);
-      }
+      $("accAdminStatus").textContent = state.isPartnerAdmin ? "Active ›" : "Hidden";
+      if ($("accAdminRow")) $("accAdminRow").classList.toggle("hidden", !state.isPartnerAdmin);
     }
 
     function switchView(v) {
@@ -1079,8 +735,8 @@
       const p = state.products.find((x) => x.id === id); if (!p) return;
       const idx = state.cart.findIndex((i) => i.id === id);
       if (idx >= 0) { state.cart[idx].qty += delta; if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1); }
-      else if (delta > 0) { state.cart.push({ id: p.id, name: p.name, unit: p.unit, price: p.price, cost: p.cost || Math.round(p.price * 0.78), qty: delta }); toast(`${p.name} added`); }
-      saveJSON("apna_v3_cart", state.cart); renderHeader();
+      else if (delta > 0) { state.cart.push({ id: p.id, name: p.name, unit: p.unit, price: p.price, cost: p.cost, qty: delta }); toast(`${p.name} added`); }
+      saveJSON("apna_v6_cart", state.cart); renderHeader();
       if (state.view === "home") renderHome();
       if (state.view === "cats") renderSplitCats();
       if ($("cartModal").classList.contains("open")) renderCart();
@@ -1116,10 +772,10 @@
     $("authForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const user = { name: $("uName").value.trim(), phone: $("uPhone").value.trim(), email: $("uEmail").value.trim(), address: $("uAddr").value.trim() };
-      state.user = user; saveJSON("apna_v3_user", user);
+      state.user = user; saveJSON("apna_v6_user", user);
       const idx = state.customers.findIndex((c) => c.phone === user.phone);
       if (idx >= 0) state.customers[idx] = user; else state.customers.unshift(user);
-      saveJSON("apna_v3_customers", state.customers);
+      saveJSON("apna_v6_customers", state.customers);
       renderHeader(); renderAccount(); closeSheet("authModal"); toast("Profile saved!");
     });
 
@@ -1142,11 +798,11 @@
       };
       try {
         await addDoc(collection(db, "orders"), order);
-        const localOrders = loadJSON("apna_v3_my_orders", []);
+        const localOrders = loadJSON("apna_v6_my_orders", []);
         localOrders.unshift({ id: orderCode, ...order, createdAt: Date.now() });
-        saveJSON("apna_v3_my_orders", localOrders);
+        saveJSON("apna_v6_my_orders", localOrders);
 
-        state.cart = []; saveJSON("apna_v3_cart", state.cart);
+        state.cart = []; saveJSON("apna_v6_cart", state.cart);
         renderHeader(); renderCart(); renderHome(); closeSheet("cartModal");
         toast(`✅ Order #${orderCode} placed!`);
       } catch (err) {
@@ -1155,7 +811,7 @@
     });
 
     function openOrders() {
-      const source = state.isPartnerAdmin && state.orders.length ? state.orders : loadJSON("apna_v3_my_orders", []);
+      const source = state.isPartnerAdmin && state.orders.length ? state.orders : loadJSON("apna_v6_my_orders", []);
       const list = state.user && !state.isPartnerAdmin ? source.filter((o) => o.customer && o.customer.phone === state.user.phone) : source;
       $("myOrdersList").innerHTML = list.length ? list.map((o) => `<div class="box"><div class="row"><strong>#${o.id || o.orderCode} • ₹${o.total}</strong><span class="unit-tag" style="background:#dcfce7;color:#166534;">${o.status}</span></div><div class="muted">${o.time} • ${o.payment}</div><div class="muted">${(o.items || []).map((i) => `${i.name} x${i.qty}`).join(", ")}</div></div>`).join("") : `<p class="muted">No orders yet.</p>`;
       openSheet("ordersModal");
@@ -1193,13 +849,13 @@
           const pct = p.price > 0 ? Math.round((margin / p.price) * 100) : 0;
           return `<div class="box row"><div style="display:flex;align-items:center;gap:10px;"><img src="${p.image}" style="width:48px;height:48px;object-fit:cover;border-radius:8px;" onerror="if(this.dataset.fb){return;} this.dataset.fb='1'; this.src='${p.fallbackImg || ""}';" /><div><strong>${p.name}</strong><div class="muted">${p.unit} • Stock ${p.stock}</div><div style="font-size:0.78rem;color:var(--green);font-weight:800;">Sell ₹${p.price} | Cost ₹${p.cost||0} | Margin ₹${margin} (${pct}%)</div></div></div><button class="btn red" data-delprod="${p.id}">Delete</button></div>`;
         }).join("");
-        body.querySelectorAll("[data-delprod]").forEach((b) => b.addEventListener("click", () => { state.products = state.products.filter((x)=>x.id!==b.dataset.delprod); saveJSON("apna_v5_products", state.products); renderHome(); renderAdmin(); toast("Deleted!"); }));
+        body.querySelectorAll("[data-delprod]").forEach((b) => b.addEventListener("click", () => { state.products = state.products.filter((x)=>x.id!==b.dataset.delprod); saveJSON("apna_v6_products", state.products); renderHome(); renderAdmin(); toast("Deleted!"); }));
       } else if (state.adminTab === "add") {
         body.innerHTML = `<form id="addProdForm" style="display:grid;gap:8px;"><input id="pName" placeholder="Product Name *" required /><input id="pUnit" placeholder="Unit *" required /><select id="pCat">${CATEGORIES.slice(1).map((c)=>`<option>${c.name}</option>`).join("")}</select><div class="row" style="flex-wrap:nowrap;"><input id="pPrice" type="number" placeholder="Sell ₹ *" required /><input id="pMrp" type="number" placeholder="MRP ₹" /></div><div class="row" style="flex-wrap:nowrap;"><input id="pCost" type="number" placeholder="Cost ₹ *" required /><input id="pStock" type="number" placeholder="Stock" value="20" required /></div><input id="pImg" placeholder="Image URL (https://...)" required /><textarea id="pDesc" rows="2" placeholder="Description"></textarea><button class="btn green" type="submit">+ Add Product</button></form>`;
         $("addProdForm").addEventListener("submit", (e) => {
           e.preventDefault();
           state.products.unshift({ id:"p_"+Date.now(), name:$("pName").value.trim(), unit:$("pUnit").value.trim(), category:$("pCat").value, price:Number($("pPrice").value), mrp:Number($("pMrp").value||$("pPrice").value), cost:Number($("pCost").value), stock:Number($("pStock").value||20), image:$("pImg").value.trim(), desc:$("pDesc").value.trim(), rating:"4.7" });
-          saveJSON("apna_v5_products", state.products); renderHome(); toast("Item added!"); state.adminTab="products"; renderAdmin();
+          saveJSON("apna_v6_products", state.products); renderHome(); toast("Item added!"); state.adminTab="products"; renderAdmin();
         });
       } else {
         body.innerHTML = state.customers.length ? state.customers.map((c) => `<div class="box"><strong>${c.name}</strong><div class="muted">📞 ${c.phone} • 📍 ${c.address}</div>${contactLinks(c,"",0)}</div>`).join("") : `<p class="muted">No customers yet.</p>`;
