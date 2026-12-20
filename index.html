@@ -23,24 +23,44 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 84px;
+      padding-bottom: 86px;
     }
 
-    /* Splash */
+    /* Animated Splash */
     #splash {
-      position: fixed; inset: 0; z-index: 120;
-      background: linear-gradient(160deg, #15803d, #16a34a);
+      position: fixed; inset: 0; z-index: 200;
+      background: linear-gradient(155deg, #14532d, #16a34a 55%, #22c55e);
       color: #fff;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
     }
     #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .splash-box {
-      width: 78px; height: 78px; border-radius: 24px;
-      background: rgba(255,255,255,0.18); display: grid; place-items: center; font-size: 2.2rem;
+    .splash-ring {
+      width: 92px; height: 92px; border-radius: 28px;
+      background: rgba(255,255,255,0.2);
+      display: grid; place-items: center; font-size: 2.6rem;
+      box-shadow: 0 0 0 0 rgba(255,255,255,0.55);
+      animation: pulseRing 1.1s ease-out infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(255,255,255,0.55); }
+      70% { transform: scale(1.04); box-shadow: 0 0 0 22px rgba(255,255,255,0); }
+      100% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+    }
+    .splash-bar {
+      width: 170px; height: 5px; border-radius: 999px;
+      background: rgba(255,255,255,0.25); overflow: hidden; margin-top: 4px;
+    }
+    .splash-bar > i {
+      display: block; height: 100%; width: 40%; background: #fde047;
+      border-radius: 999px; animation: barSlide 1s ease-in-out infinite;
+    }
+    @keyframes barSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(350%); }
     }
 
-    /* Top Green Header */
+    /* Header */
     .top-bar {
       background: linear-gradient(180deg, var(--green-dark), var(--green));
       color: #fff; padding: 14px 16px 18px;
@@ -57,7 +77,7 @@
       display: inline-block; background: #fde047; color: #14532d;
       font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;
     }
-    .loc-title { font-weight: 800; font-size: 0.94rem; margin-top: 2px; }
+    .loc-title { font-weight: 800; font-size: 0.92rem; margin-top: 2px; }
     .sync-pill {
       font-size: 0.7rem; padding: 4px 9px; border-radius: 999px;
       background: rgba(255,255,255,0.18); color: #fff; font-weight: 700;
@@ -65,7 +85,6 @@
     .search-wrap {
       margin-top: 12px; background: #fff; border-radius: 16px;
       padding: 4px 12px; display: flex; align-items: center; gap: 8px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
     }
     .search-wrap input {
       border: none; outline: none; width: 100%; padding: 9px 4px;
@@ -74,42 +93,39 @@
 
     .container { max-width: 980px; margin: 0 auto; padding: 14px; }
 
-    /* Banner (No 3D text) */
     .banner {
       background: linear-gradient(120deg, #14532d, #16a34a);
       color: #fff; border-radius: 20px; padding: 18px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      margin-bottom: 16px; box-shadow: 0 12px 26px rgba(21,128,61,0.2);
+      margin-bottom: 16px;
     }
     .banner-pill {
       background: #fde047; color: #14532d; font-size: 0.7rem; font-weight: 800;
       padding: 4px 10px; border-radius: 999px; display: inline-block;
     }
-    .banner h2 { margin: 8px 0 4px; font-size: 1.25rem; }
-    .banner p { margin: 0 0 12px; font-size: 0.85rem; color: #dcfce7; }
-    .banner-art { font-size: 3.3rem; }
+    .banner h2 { margin: 8px 0 4px; font-size: 1.22rem; }
+    .banner p { margin: 0 0 12px; font-size: 0.84rem; color: #dcfce7; }
+    .banner-art { font-size: 3.2rem; }
 
     .sec-head { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 10px; }
     .sec-head h3 { margin: 0; font-size: 1.05rem; }
     .link-btn { border: none; background: transparent; color: var(--green-dark); font-weight: 800; cursor: pointer; font-size: 0.86rem; }
 
-    /* Categories */
     .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
     .cat-card {
       background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
-      padding: 12px 8px; text-align: center; cursor: pointer; transition: 0.15s;
+      padding: 12px 8px; text-align: center; cursor: pointer;
     }
     .cat-card.active { border-color: var(--green); background: var(--green-soft); }
     .cat-icon { font-size: 1.7rem; }
     .cat-name { font-size: 0.8rem; font-weight: 700; margin-top: 4px; }
 
-    /* Product Cards */
     .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media (min-width: 720px) { .prod-grid { grid-template-columns: repeat(3, 1fr); } }
     .prod-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 18px;
       padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
-      box-shadow: 0 4px 14px rgba(15,23,42,0.04); cursor: pointer;
+      cursor: pointer;
     }
     .prod-img-box {
       background: #f8fafc; border-radius: 14px; height: 118px;
@@ -124,13 +140,12 @@
     .prod-unit { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
     .prod-title { font-size: 0.92rem; font-weight: 800; margin-top: 2px; }
     .prod-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 4px; }
-    .prod-price { font-weight: 900; font-size: 1rem; color: var(--text); }
+    .prod-price { font-weight: 900; font-size: 1rem; }
     .add-btn {
       border: 1.5px solid var(--green); background: var(--green-soft); color: var(--green-dark);
       font-weight: 800; font-size: 0.8rem; padding: 6px 12px; border-radius: 10px; cursor: pointer;
     }
 
-    /* Bottom Navigation */
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
       background: #fff; border-top: 1px solid var(--border);
@@ -147,9 +162,8 @@
       font-size: 0.65rem; padding: 1px 5px; border-radius: 999px; font-weight: 800;
     }
 
-    /* Modals */
     .backdrop {
-      position: fixed; inset: 0; z-index: 70; background: rgba(15,23,42,0.58);
+      position: fixed; inset: 0; z-index: 90; background: rgba(15,23,42,0.58);
       display: none; align-items: flex-end; justify-content: center;
     }
     @media (min-width: 640px) { .backdrop { align-items: center; padding: 16px; } }
@@ -175,28 +189,19 @@
     .box { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 11px; margin-bottom: 9px; }
     .muted { color: var(--muted); font-size: 0.82rem; }
     .toast {
-      position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 140;
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 250;
       background: #14532d; color: #fff; padding: 10px 16px; border-radius: 999px;
-      font-size: 0.84rem; font-weight: 800; display: none; box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+      font-size: 0.84rem; font-weight: 800; display: none;
     }
   </style>
 </head>
 <body>
   <div id="splash">
-    <div class="splash-box">⚡</div>
-    <div style="font-size:1.6rem; font-weight:900;">Apna store</div>
-    <div style="font-size:0.85rem; opacity:0.9;">Fast Grocery • Street Food • Chilled Drinks</div>
+    <div class="splash-ring">⚡</div>
+    <div style="font-size:1.7rem; font-weight:900;">Apna store</div>
+    <div style="font-size:0.86rem; opacity:0.92;">Fast Grocery • Street Food • Chilled Drinks</div>
+    <div class="splash-bar"><i></i></div>
   </div>
-
-  <script>
-    (function () {
-      function hide() { var s = document.getElementById("splash"); if (s) s.classList.add("hide"); }
-      window.addEventListener("load", function () { setTimeout(hide, 400); });
-      setTimeout(hide, 1400);
-      window.addEventListener("error", hide);
-      window.addEventListener("unhandledrejection", hide);
-    })();
-  </script>
 
   <div id="toast" class="toast"></div>
 
@@ -209,7 +214,7 @@
           <div id="headerAddr" class="loc-title">Home • Register address ▾</div>
         </div>
       </div>
-      <div id="syncBadge" class="sync-pill">Connecting...</div>
+      <div id="syncBadge" class="sync-pill">Local Ready</div>
     </div>
     <div class="search-wrap">
       <span>🔍</span>
@@ -333,7 +338,7 @@
         <h3 style="margin:0;">Admin Unlock</h3>
         <button class="btn" data-close="pinModal">✕</button>
       </div>
-      <p class="muted">Enter 4-digit PIN</p>
+      <p class="muted">Enter 4-digit PIN (8285)</p>
       <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" />
       <button id="pinUnlockBtn" class="btn green" style="width:100%; margin-top:10px;">Unlock Panel</button>
     </div>
@@ -343,7 +348,7 @@
   <div id="adminModal" class="backdrop">
     <div class="sheet" style="max-width:740px;">
       <div class="row">
-        <h3 style="margin:0;">Admin Panel (Live Orders & Customers)</h3>
+        <h3 style="margin:0;">Admin Panel</h3>
         <button class="btn" data-close="adminModal">✕</button>
       </div>
       <div class="row" style="margin:10px 0;">
@@ -360,84 +365,79 @@
     </div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
-    import {
-      getFirestore, collection, doc, setDoc, addDoc, updateDoc,
-      onSnapshot, serverTimestamp, query, orderBy
-    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
-    import {
-      getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+  <script>
+    (function () {
+      const ADMIN_PIN = "8285";
+      const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyDUXWOIgFzy8PlcTSS6xGK0vzdZQtvTDW8",
+        authDomain: "quick-drop-local.firebaseapp.com",
+        projectId: "quick-drop-local",
+        storageBucket: "quick-drop-local.firebasestorage.app",
+        messagingSenderId: "1035987622256",
+        appId: "1:1035987622256:web:7cbbfbe2fb96a45daf97b5",
+        measurementId: "G-ZD63ENTXLD"
+      };
 
-    const ADMIN_PIN = "8285";
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyDUXWOIgFzy8PlcTSS6xGK0vzdZQtvTDW8",
-      authDomain: "quick-drop-local.firebaseapp.com",
-      projectId: "quick-drop-local",
-      storageBucket: "quick-drop-local.firebasestorage.app",
-      messagingSenderId: "1035987622256",
-      appId: "1:1035987622256:web:7cbbfbe2fb96a45daf97b5",
-      measurementId: "G-ZD63ENTXLD"
-    };
+      const CATEGORIES = [
+        { name: "All", icon: "🛍️" },
+        { name: "Grocery", icon: "🥬" },
+        { name: "Fast Food", icon: "🍕" },
+        { name: "Cold Drinks", icon: "🥤" }
+      ];
 
-    const CATEGORIES = [
-      { name: "All", icon: "🛍️" },
-      { name: "Grocery", icon: "🥬" },
-      { name: "Fast Food", icon: "🍕" },
-      { name: "Cold Drinks", icon: "🥤" }
-    ];
+      const DEFAULT_PRODUCTS = [
+        { id: "g-atta", name: "Aashirvaad Atta 5kg", category: "Grocery", price: 245, mrp: 290, unit: "5 kg Bag", stock: 20, emoji: "🌾", image: "", desc: "Whole wheat chakki atta for soft rotis." },
+        { id: "g-dal", name: "Toor Dal 1kg", category: "Grocery", price: 155, mrp: 185, unit: "1 kg Pack", stock: 25, emoji: "🫘", image: "", desc: "Unpolished high-protein arhar/toor dal." },
+        { id: "g-oil", name: "Fortune Sunflower Oil", category: "Grocery", price: 148, mrp: 175, unit: "1 L Pouch", stock: 18, emoji: "🫗", image: "", desc: "Light cooking oil for everyday meals." },
+        { id: "f-chowmein", name: "Street Veg Chowmein", category: "Fast Food", price: 90, mrp: 110, unit: "Full Plate", stock: 30, emoji: "🍜", image: "", desc: "Wok-tossed noodles with crisp veggies." },
+        { id: "f-momos", name: "Steamed Momos (8 pcs)", category: "Fast Food", price: 80, mrp: 100, unit: "8 pcs Plate", stock: 30, emoji: "🥟", image: "", desc: "Hot veg dumplings served with spicy chutney." },
+        { id: "f-pizza", name: "Cheese Burst Pizza", category: "Fast Food", price: 199, mrp: 249, unit: "Medium", stock: 15, emoji: "🍕", image: "", desc: "Loaded cheese crust pizza baked fresh." },
+        { id: "d-coke-can", name: "Coca-Cola Can", category: "Cold Drinks", price: 40, mrp: 45, unit: "300 ml Can", stock: 40, emoji: "🥤", image: "", desc: "Chilled single-serve cola can." },
+        { id: "d-coke-btl", name: "Coca-Cola Bottle", category: "Cold Drinks", price: 65, mrp: 75, unit: "750 ml Bottle", stock: 35, emoji: "🍾", image: "", desc: "Shareable chilled cola bottle." },
+        { id: "d-sprite-can", name: "Sprite Can", category: "Cold Drinks", price: 40, mrp: 45, unit: "300 ml Can", stock: 30, emoji: "🥂", image: "", desc: "Crisp lemon-lime chilled can." }
+      ];
 
-    const DEFAULT_PRODUCTS = [
-      { id: "g-atta", name: "Aashirvaad Atta 5kg", category: "Grocery", price: 245, mrp: 290, unit: "5 kg Bag", stock: 20, emoji: "🌾", image: "", desc: "Whole wheat chakki atta for soft rotis." },
-      { id: "g-dal", name: "Toor Dal 1kg", category: "Grocery", price: 155, mrp: 185, unit: "1 kg Pack", stock: 25, emoji: "🫘", image: "", desc: "Unpolished high-protein arhar/toor dal." },
-      { id: "g-oil", name: "Fortune Sunflower Oil", category: "Grocery", price: 148, mrp: 175, unit: "1 L Pouch", stock: 18, emoji: "🫗", image: "", desc: "Light cooking oil for everyday meals." },
-      { id: "f-chowmein", name: "Street Veg Chowmein", category: "Fast Food", price: 90, mrp: 110, unit: "Full Plate", stock: 30, emoji: "🍜", image: "", desc: "Wok-tossed noodles with crisp veggies." },
-      { id: "f-momos", name: "Steamed Momos (8 pcs)", category: "Fast Food", price: 80, mrp: 100, unit: "8 pcs Plate", stock: 30, emoji: "🥟", image: "", desc: "Hot veg dumplings served with spicy chutney." },
-      { id: "f-pizza", name: "Cheese Burst Pizza", category: "Fast Food", price: 199, mrp: 249, unit: "Medium", stock: 15, emoji: "🍕", image: "", desc: "Loaded cheese crust pizza baked fresh." },
-      { id: "d-coke-can", name: "Coca-Cola Can", category: "Cold Drinks", price: 40, mrp: 45, unit: "300 ml Can", stock: 40, emoji: "🥤", image: "", desc: "Chilled single-serve cola can." },
-      { id: "d-coke-btl", name: "Coca-Cola Bottle", category: "Cold Drinks", price: 65, mrp: 75, unit: "750 ml Bottle", stock: 35, emoji: "🍾", image: "", desc: "Shareable chilled cola bottle." },
-      { id: "d-sprite-can", name: "Sprite Can", category: "Cold Drinks", price: 40, mrp: 45, unit: "300 ml Can", stock: 30, emoji: "🥂", image: "", desc: "Crisp lemon-lime chilled can." }
-    ];
+      const $ = (id) => document.getElementById(id);
+      const norm = (n, u = "") => `${String(n || "").trim().toLowerCase()}__${String(u || "").trim().toLowerCase()}`;
+      const toast = (msg) => {
+        const t = $("toast"); t.textContent = msg; t.style.display = "block";
+        clearTimeout(window._tt); window._tt = setTimeout(() => (t.style.display = "none"), 2800);
+      };
 
-    const $ = (id) => document.getElementById(id);
-    const toast = (msg) => {
-      const t = $("toast"); t.textContent = msg; t.style.display = "block";
-      clearTimeout(window._tt); window._tt = setTimeout(() => (t.style.display = "none"), 2800);
-    };
-    const norm = (n, u = "") => `${n.trim().toLowerCase()}__${u.trim().toLowerCase()}`;
+      const loadJSON = (k, fb) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? fb; } catch { return fb; } };
 
-    const state = {
-      products: [...DEFAULT_PRODUCTS],
-      users: [],
-      orders: [],
-      audit: [],
-      cart: JSON.parse(localStorage.getItem("apna_cart") || "[]"),
-      user: JSON.parse(localStorage.getItem("apna_user") || "null"),
-      cat: "All",
-      search: "",
-      adminTab: "orders",
-      detailId: null,
-      detailQty: 1,
-      deviceId: localStorage.getItem("apna_dev") || ("dev_" + Math.random().toString(36).slice(2, 9))
-    };
-    localStorage.setItem("apna_dev", state.deviceId);
+      const state = {
+        products: [...DEFAULT_PRODUCTS],
+        users: loadJSON("apna_users_cache", []),
+        orders: loadJSON("apna_orders_cache", []),
+        audit: loadJSON("apna_audit_cache", []),
+        cart: loadJSON("apna_cart", []),
+        user: loadJSON("apna_user", null),
+        cat: "All",
+        search: "",
+        adminTab: "orders",
+        detailId: null,
+        detailQty: 1,
+        deviceId: localStorage.getItem("apna_dev") || ("dev_" + Math.random().toString(36).slice(2, 9))
+      };
+      localStorage.setItem("apna_dev", state.deviceId);
 
-    const openSheet = (id) => $(id).classList.add("open");
-    const closeSheet = (id) => $(id).classList.remove("open");
-    document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => closeSheet(b.dataset.close)));
+      // Splash auto dismiss
+      const hideSplash = () => { const s = $("splash"); if (s) s.classList.add("hide"); };
+      setTimeout(hideSplash, 1150);
+      window.addEventListener("error", hideSplash);
 
-    function renderHeaderUser() {
-      $("headerAddr").textContent = state.user?.address
-        ? `${state.user.name || "Home"} • ${state.user.address} ▾`
-        : "Home • Register address ▾";
-      const cnt = state.cart.reduce((s, i) => s + i.qty, 0);
-      $("cartBadge").style.display = cnt ? "inline-block" : "none";
-      $("cartBadge").textContent = cnt;
-    }
+      const openSheet = (id) => $(id).classList.add("open");
+      const closeSheet = (id) => $(id).classList.remove("open");
+      document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => closeSheet(b.dataset.close)));
 
-    function renderCats() {
-      $("catGrid").innerHTML = CATEGORIES.map((c) => `
-        <div class="cat-card ${state.cat === c.name ? "active" : ""}" data-cat="${c.name}">
-          <div class="cat-icon">${c.icon}</div>
-          <div class="cat
+      function renderHeaderUser() {
+        $("headerAddr").textContent = state.user?.address
+          ? `${state.user.name || "Home"} • ${state.user.address} ▾`
+          : "Home • Register address ▾";
+        const cnt = state.cart.reduce((s, i) => s + i.qty, 0);
+        $("cartBadge").style.display = cnt ? "inline-block" : "none";
+        $("cartBadge").textContent = cnt;
+      }
+
+      function renderCats
