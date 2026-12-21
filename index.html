@@ -293,6 +293,8 @@
     .mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
     .mini-grid label { font-size: 0.72rem; font-weight: 700; color: #374151; display: grid; gap: 3px; }
     .mini-grid input { padding: 7px 8px; font-size: 0.84rem; }
+    .oitem-edit-grid { display: grid; grid-template-columns: 1.6fr 0.8fr 0.7fr; gap: 6px; margin-top: 6px; }
+    .oitem-edit-grid input { padding: 6px 8px; font-size: 0.8rem; }
     .issue-chip {
       border: 1px solid var(--border);
       background: #fff;
@@ -451,6 +453,32 @@
     </div>
   </div>
 
+  <div id="editProdModal" class="backdrop">
+    <div class="sheet" style="max-width:460px;">
+      <div class="row"><h3 style="margin:0;">✏️ Edit Product</h3><button class="btn" data-close="editProdModal">✕</button></div>
+      <form id="editProdForm" style="display:grid; gap:8px; margin-top:10px;">
+        <input id="epName" placeholder="Product Name *" required />
+        <input id="epUnit" placeholder="Unit *" required />
+        <select id="epCat"></select>
+        <div class="row" style="flex-wrap:nowrap;">
+          <input id="epPrice" type="number" placeholder="Sell ₹ *" required />
+          <input id="epMrp" type="number" placeholder="MRP ₹" />
+        </div>
+        <div class="row" style="flex-wrap:nowrap;">
+          <input id="epCost" type="number" placeholder="Cost ₹ *" required />
+          <input id="epStock" type="number" placeholder="Stock *" required />
+        </div>
+        <div class="upload-box">
+          <strong style="font-size:0.82rem;color:#14532d;">📷 Change Photo (optional)</strong>
+          <input id="epFile" type="file" accept="image/*" />
+          <img id="epPreview" class="upload-preview" alt="Product preview" />
+        </div>
+        <textarea id="epDesc" rows="2" placeholder="Description"></textarea>
+        <button class="btn green" type="submit">Save Product Changes</button>
+      </form>
+    </div>
+  </div>
+
   <div id="authModal" class="backdrop">
     <div class="sheet">
       <div class="row"><h3 style="margin:0;">Customer Profile & Address</h3><button class="btn" data-close="authModal">✕</button></div>
@@ -539,7 +567,7 @@
       <div id="adminStats" class="stats-grid"></div>
       <div class="row" style="margin-bottom:12px;">
         <button class="btn green" data-atab="orders" type="button">Orders</button>
-        <button class="btn" data-atab="products" type="button">Items & Delete</button>
+        <button class="btn" data-atab="products" type="button">Items & Edit</button>
         <button class="btn" data-atab="add" type="button">+ Add Item</button>
         <button class="btn" data-atab="customers" type="button">Customers</button>
       </div>
@@ -685,6 +713,8 @@
       adminTab: "orders",
       detailId: null,
       detailQty: 1,
+      editingProdId: null,
+      editImageData: "",
       isPartnerAdmin: false,
       supportIssue: "Order Delay / Tracking",
       uploadedImageData: ""
@@ -922,6 +952,68 @@
     $("dPlus").addEventListener("click", () => { state.detailQty += 1; $("dQty").textContent = state.detailQty; });
     $("dAddBtn").addEventListener("click", () => { changeCart(state.detailId, state.detailQty); closeSheet("detailModal"); });
 
+    function openEditProduct(id) {
+      const p = state.products.find((x) => x.id === id);
+      if (!p) return;
+      state.editingProdId = id;
+      state.editImageData = p.image || "";
+      $("epName").value = p.name || "";
+      $("epUnit").value = p.unit || "";
+      $("epCat").innerHTML = CATEGORIES.slice(1).map((c) => `<option ${c.name === p.category ? "selected" : ""}>${c.name}</option>`).join("");
+      $("epPrice").value = p.price ?? 0;
+      $("epMrp").value = p.mrp ?? p.price ?? 0;
+      $("epCost").value = p.cost ?? 0;
+      $("epStock").value = p.stock ?? 0;
+      $("epDesc").value = p.desc || "";
+      $("epFile").value = "";
+      $("epPreview").src = p.image || p.fallbackImg || "";
+      openSheet("editProdModal");
+    }
+
+    $("epFile").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file);
+        state.editImageData = compressed;
+        $("epPreview").src = compressed;
+      } catch (err) {
+        toast("Image load failed");
+      }
+    });
+
+    $("editProdForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = state.editingProdId;
+      const existing = state.products.find((x) => x.id === id);
+      if (!existing) return;
+      const name = $("epName").value.trim();
+      const unit = $("epUnit").value.trim();
+      const category = $("epCat").value;
+      const price = Number($("epPrice").value);
+      const mrp = Number($("epMrp").value || price);
+      const cost = Number($("epCost").value);
+      const stock = Number($("epStock").value || 0);
+      const desc = $("epDesc").value.trim();
+      const updated = {
+        ...existing,
+        name, unit, category, price, mrp, cost, stock, desc,
+        image: state.editImageData || existing.image
+      };
+      state.products = state.products.map((x) => x.id === id ? updated : x);
+      saveJSON("apna_v6_products", state.products);
+      renderHome();
+      if (state.view === "cats") renderSplitCats();
+      renderAdmin();
+      closeSheet("editProdModal");
+      try {
+        await setDoc(doc(db, "products", id), { ...updated, updatedAt: serverTimestamp() });
+        toast("✅ Product updated & synced!");
+      } catch (err) {
+        toast("Saved locally (Firestore: " + err.message + ")");
+      }
+    });
+
     function renderCart() {
       const sub = cartSubtotal(), delFee = computeDeliveryFee(sub);
       $("cartList").innerHTML = state.cart.length ? state.cart.map((i) => `
@@ -1056,6 +1148,13 @@
           const delVal = Number(o.deliveryCharge ?? state.pricingCfg.deliveryFee ?? 34);
           const profitVal = Number(o.profit ?? 0);
           const totalVal = Number(o.total ?? 0);
+          const itemsHtml = (o.items || []).map((it, idx) => `
+            <div class="oitem-edit-grid">
+              <input type="text" data-oiname="${o.docId}:${idx}" value="${String(it.name || "").replace(/"/g, "&quot;")}" placeholder="Item name" />
+              <input type="number" min="0" data-oiprice="${o.docId}:${idx}" value="${Number(it.price || 0)}" placeholder="Price ₹" />
+              <input type="number" min="1" data-oiqty="${o.docId}:${idx}" value="${Number(it.qty || 1)}" placeholder="Qty" />
+            </div>
+          `).join("");
           return `
           <div class="box" data-order-card="${o.docId}">
             <div class="row">
@@ -1063,14 +1162,17 @@
               <select data-ostatus="${o.docId}" style="width:auto;padding:5px 8px;">${["Placed","Preparing","Out for Delivery","Delivered","Cancelled"].map((s)=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select>
             </div>
             <div class="muted">📞 ${(o.customer && o.customer.phone) || ""} • 📍 ${(o.customer && o.customer.address) || ""}</div>
-            <div class="muted">🛒 ${(o.items || []).map((i)=>`${i.name} x${i.qty}`).join(", ")}</div>
+            <div style="margin-top:6px;">
+              <div class="muted" style="font-weight:700;">🛒 Edit Order Items (Name / Price / Qty)</div>
+              ${itemsHtml}
+            </div>
             <div class="mini-grid">
               <label>Delivery (₹)<input type="number" min="0" data-odel="${o.docId}" value="${delVal}" /></label>
               <label>Margin (₹)<input type="number" data-oprofit="${o.docId}" value="${profitVal}" /></label>
               <label>Final Price (₹)<input type="number" min="0" data-ototal="${o.docId}" value="${totalVal}" /></label>
             </div>
             <div class="row" style="margin-top:8px;">
-              <button class="btn green" type="button" data-osave="${o.docId}">Save Order Pricing</button>
+              <button class="btn green" type="button" data-osave="${o.docId}">Save Order & Items</button>
             </div>
             ${contactLinks(o.customer,o.id,totalVal)}
           </div>`;
@@ -1086,11 +1188,20 @@
         body.querySelectorAll("[data-osave]").forEach((btn) => btn.addEventListener("click", async () => {
           const docId = btn.dataset.osave;
           const card = body.querySelector(`[data-order-card="${docId}"]`);
+          const existingOrder = state.orders.find((x) => x.docId === docId);
+          const updatedItems = (existingOrder?.items || []).map((it, idx) => ({
+            ...it,
+            name: card.querySelector(`[data-oiname="${docId}:${idx}"]`)?.value.trim() || it.name,
+            price: Number(card.querySelector(`[data-oiprice="${docId}:${idx}"]`)?.value ?? it.price ?? 0),
+            qty: Math.max(1, Number(card.querySelector(`[data-oiqty="${docId}:${idx}"]`)?.value ?? it.qty ?? 1))
+          }));
           const deliveryCharge = Number(card.querySelector(`[data-odel="${docId}"]`).value || 0);
           const profit = Number(card.querySelector(`[data-oprofit="${docId}"]`).value || 0);
-          const total = Number(card.querySelector(`[data-ototal="${docId}"]`).value || 0);
+          const subtotal = updatedItems.reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0);
+          const totalInput = card.querySelector(`[data-ototal="${docId}"]`).value;
+          const total = totalInput !== "" ? Number(totalInput) : subtotal + deliveryCharge;
           try {
-            await updateDoc(doc(db, "orders", docId), { deliveryCharge, profit, total });
+            await updateDoc(doc(db, "orders", docId), { items: updatedItems, subtotal, deliveryCharge, profit, total });
             toast(`Order updated: Del ₹${deliveryCharge} | Margin ₹${profit} | Total ₹${total}`);
           } catch (e) {
             toast("Order pricing save failed: " + e.message);
@@ -1100,8 +1211,9 @@
         body.innerHTML = state.products.map((p) => {
           const margin = p.price - (p.cost || Math.round(p.price * 0.78));
           const pct = p.price > 0 ? Math.round((margin / p.price) * 100) : 0;
-          return `<div class="box row"><div style="display:flex;align-items:center;gap:10px;"><img src="${p.image}" style="width:48px;height:48px;object-fit:cover;border-radius:8px;" onerror="if(this.dataset.fb){return;} this.dataset.fb='1'; this.src='${p.fallbackImg || ""}';" /><div><strong>${p.name}</strong><div class="muted">${p.unit} • Stock ${p.stock}</div><div style="font-size:0.78rem;color:var(--green);font-weight:800;">Sell ₹${p.price} | Cost ₹${p.cost||0} | Margin ₹${margin} (${pct}%)</div></div></div><button class="btn red" data-delprod="${p.id}">Delete</button></div>`;
+          return `<div class="box row"><div style="display:flex;align-items:center;gap:10px;"><img src="${p.image}" style="width:48px;height:48px;object-fit:cover;border-radius:8px;" onerror="if(this.dataset.fb){return;} this.dataset.fb='1'; this.src='${p.fallbackImg || ""}';" /><div><strong>${p.name}</strong><div class="muted">${p.unit} • Stock ${p.stock}</div><div class="muted" style="max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.desc || ""}</div><div style="font-size:0.78rem;color:var(--green);font-weight:800;">Sell ₹${p.price} | Cost ₹${p.cost||0} | Margin ₹${margin} (${pct}%)</div></div></div><div class="row"><button class="btn blue" data-editprod="${p.id}">Edit</button><button class="btn red" data-delprod="${p.id}">Delete</button></div></div>`;
         }).join("");
+        body.querySelectorAll("[data-editprod]").forEach((b) => b.addEventListener("click", () => openEditProduct(b.dataset.editprod)));
         body.querySelectorAll("[data-delprod]").forEach((b) => b.addEventListener("click", async () => {
           const id = b.dataset.delprod;
           state.products = state.products.filter((x) => x.id !== id);
@@ -1202,7 +1314,6 @@
       toast(`Saved: Delivery ₹${state.pricingCfg.deliveryFee}, Free above ₹${state.pricingCfg.freeAbove}`);
     });
 
-    // Permanent products listener (keeps added items across refresh & devices)
     onSnapshot(collection(db, "products"), (snap) => {
       if (snap.empty) return;
       const cloudProducts = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
