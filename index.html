@@ -304,6 +304,21 @@
       cursor: pointer;
     }
     .issue-chip.active { border-color: var(--green); background: var(--green-soft); color: #14532d; }
+    .upload-box {
+      border: 1.5px dashed #16a34a;
+      background: #f0fdf4;
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .upload-preview {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #bbf7d0;
+    }
     .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 10000; background: #111827; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; display: none; }
     .hidden { display: none !important; }
   </style>
@@ -491,7 +506,7 @@
   <div id="pinModal" class="backdrop">
     <div class="sheet" style="max-width:380px;">
       <div class="row"><h3 style="margin:0;">Partner / Admin Login</h3><button class="btn" data-close="pinModal">✕</button></div>
-      <p class="muted" style="margin:8px 0 10px;">Firebase Email/Password se sign in karo taaki live orders sync hon.</p>
+      <p class="muted" style="margin:8px 0 10px;">Firebase Email/Password se sign in karo taaki live orders & products sync hon.</p>
       <form id="adminLoginForm" style="display:grid; gap:9px;">
         <input id="adminEmailInput" type="email" placeholder="Partner / Admin Email" required autocomplete="username" />
         <input id="adminPassInput" type="password" placeholder="Password" required autocomplete="current-password" />
@@ -536,7 +551,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore, collection, addDoc, onSnapshot, query, orderBy,
+      getFirestore, collection, addDoc, setDoc, deleteDoc, onSnapshot, query, orderBy,
       updateDoc, doc, getDoc, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -671,7 +686,8 @@
       detailId: null,
       detailQty: 1,
       isPartnerAdmin: false,
-      supportIssue: "Order Delay / Tracking"
+      supportIssue: "Order Delay / Tracking",
+      uploadedImageData: ""
     };
 
     const openSheet = (id) => $(id).classList.add("open");
@@ -1001,6 +1017,30 @@
       return `<div class="row" style="margin-top:8px;"><a class="btn green" style="text-decoration:none;" href="https://wa.me/${wa}?text=${text}" target="_blank">WhatsApp Msg</a><a class="btn blue" style="text-decoration:none;" href="sms:${phone}?body=${text}">SMS</a><a class="btn" style="text-decoration:none;" href="tel:${phone}">Call</a></div>`;
     }
 
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxSide = 640;
+            let w = img.width, h = img.height;
+            if (w > h && w > maxSide) { h = Math.round((h * maxSide) / w); w = maxSide; }
+            else if (h > maxSide) { w = Math.round((w * maxSide) / h); h = maxSide; }
+            const canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", 0.78));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
     function renderAdmin() {
       $("cfgDelFee").value = state.pricingCfg.deliveryFee ?? 34;
       $("cfgFreeAbove").value = state.pricingCfg.freeAbove ?? 199;
@@ -1062,13 +1102,88 @@
           const pct = p.price > 0 ? Math.round((margin / p.price) * 100) : 0;
           return `<div class="box row"><div style="display:flex;align-items:center;gap:10px;"><img src="${p.image}" style="width:48px;height:48px;object-fit:cover;border-radius:8px;" onerror="if(this.dataset.fb){return;} this.dataset.fb='1'; this.src='${p.fallbackImg || ""}';" /><div><strong>${p.name}</strong><div class="muted">${p.unit} • Stock ${p.stock}</div><div style="font-size:0.78rem;color:var(--green);font-weight:800;">Sell ₹${p.price} | Cost ₹${p.cost||0} | Margin ₹${margin} (${pct}%)</div></div></div><button class="btn red" data-delprod="${p.id}">Delete</button></div>`;
         }).join("");
-        body.querySelectorAll("[data-delprod]").forEach((b) => b.addEventListener("click", () => { state.products = state.products.filter((x)=>x.id!==b.dataset.delprod); saveJSON("apna_v6_products", state.products); renderHome(); renderAdmin(); toast("Deleted!"); }));
+        body.querySelectorAll("[data-delprod]").forEach((b) => b.addEventListener("click", async () => {
+          const id = b.dataset.delprod;
+          state.products = state.products.filter((x) => x.id !== id);
+          saveJSON("apna_v6_products", state.products);
+          renderHome(); renderAdmin();
+          try {
+            await deleteDoc(doc(db, "products", id));
+            toast("Item deleted & synced!");
+          } catch (e) {
+            toast("Deleted locally (Firestore: " + e.message + ")");
+          }
+        }));
       } else if (state.adminTab === "add") {
-        body.innerHTML = `<form id="addProdForm" style="display:grid;gap:8px;"><input id="pName" placeholder="Product Name *" required /><input id="pUnit" placeholder="Unit *" required /><select id="pCat">${CATEGORIES.slice(1).map((c)=>`<option>${c.name}</option>`).join("")}</select><div class="row" style="flex-wrap:nowrap;"><input id="pPrice" type="number" placeholder="Sell ₹ *" required /><input id="pMrp" type="number" placeholder="MRP ₹" /></div><div class="row" style="flex-wrap:nowrap;"><input id="pCost" type="number" placeholder="Cost ₹ *" required /><input id="pStock" type="number" placeholder="Stock" value="20" required /></div><input id="pImg" placeholder="Image URL (https://...)" required /><textarea id="pDesc" rows="2" placeholder="Description"></textarea><button class="btn green" type="submit">+ Add Product</button></form>`;
-        $("addProdForm").addEventListener("submit", (e) => {
+        state.uploadedImageData = "";
+        body.innerHTML = `
+          <form id="addProdForm" style="display:grid;gap:8px;">
+            <input id="pName" placeholder="Product Name *" required />
+            <input id="pUnit" placeholder="Unit (e.g. 500 g, 1 kg, 1 pc) *" required />
+            <select id="pCat">${CATEGORIES.slice(1).map((c)=>`<option>${c.name}</option>`).join("")}</select>
+            <div class="row" style="flex-wrap:nowrap;"><input id="pPrice" type="number" placeholder="Sell ₹ *" required /><input id="pMrp" type="number" placeholder="MRP ₹" /></div>
+            <div class="row" style="flex-wrap:nowrap;"><input id="pCost" type="number" placeholder="Cost ₹ *" required /><input id="pStock" type="number" placeholder="Stock" value="20" required /></div>
+            <div class="upload-box">
+              <strong style="font-size:0.84rem;color:#14532d;">📷 Direct Photo / File Upload (No link needed)</strong>
+              <input id="pFile" type="file" accept="image/*" required />
+              <img id="pPreview" class="upload-preview hidden" alt="Preview" />
+            </div>
+            <textarea id="pDesc" rows="2" placeholder="Description"></textarea>
+            <button class="btn green" type="submit">+ Add Product (Permanent)</button>
+          </form>`;
+
+        $("pFile").addEventListener("change", async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            const compressed = await compressImageFile(file);
+            state.uploadedImageData = compressed;
+            const prev = $("pPreview");
+            prev.src = compressed;
+            prev.classList.remove("hidden");
+          } catch (err) {
+            toast("Image load failed");
+          }
+        });
+
+        $("addProdForm").addEventListener("submit", async (e) => {
           e.preventDefault();
-          state.products.unshift({ id:"p_"+Date.now(), name:$("pName").value.trim(), unit:$("pUnit").value.trim(), category:$("pCat").value, price:Number($("pPrice").value), mrp:Number($("pMrp").value||$("pPrice").value), cost:Number($("pCost").value), stock:Number($("pStock").value||20), image:$("pImg").value.trim(), desc:$("pDesc").value.trim(), rating:"4.7" });
-          saveJSON("apna_v6_products", state.products); renderHome(); toast("Item added!"); state.adminTab="products"; renderAdmin();
+          if (!state.uploadedImageData) return toast("Pehle photo/file select karein!");
+          const name = $("pName").value.trim();
+          const unit = $("pUnit").value.trim();
+          const category = $("pCat").value;
+          const price = Number($("pPrice").value);
+          const mrp = Number($("pMrp").value || price);
+          const cost = Number($("pCost").value);
+          const stock = Number($("pStock").value || 20);
+          const desc = $("pDesc").value.trim() || `${name} (${unit}) — fresh Apna store delivery.`;
+          const id = "p_" + Date.now();
+          const newItem = {
+            id,
+            name,
+            unit,
+            category,
+            price,
+            mrp,
+            cost,
+            stock,
+            image: state.uploadedImageData,
+            fallbackImg: makeFallback(name, unit, "#0c831f", "#14532d", "🛍️"),
+            desc,
+            rating: "4.7",
+            createdAt: Date.now()
+          };
+          state.products = [newItem, ...state.products.filter((x) => x.id !== id)];
+          saveJSON("apna_v6_products", state.products);
+          renderHome();
+          try {
+            await setDoc(doc(db, "products", id), { ...newItem, updatedAt: serverTimestamp() });
+            toast("✅ Item added & permanent sync ho gaya!");
+          } catch (err) {
+            toast("Saved locally (Firestore: " + err.message + ")");
+          }
+          state.adminTab = "products";
+          renderAdmin();
         });
       } else {
         body.innerHTML = state.customers.length ? state.customers.map((c) => `<div class="box"><strong>${c.name}</strong><div class="muted">📞 ${c.phone} • 📍 ${c.address}</div>${contactLinks(c,"",0)}</div>`).join("") : `<p class="muted">No customers yet.</p>`;
@@ -1086,6 +1201,24 @@
       renderCart();
       toast(`Saved: Delivery ₹${state.pricingCfg.deliveryFee}, Free above ₹${state.pricingCfg.freeAbove}`);
     });
+
+    // Permanent products listener (keeps added items across refresh & devices)
+    onSnapshot(collection(db, "products"), (snap) => {
+      if (snap.empty) return;
+      const cloudProducts = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      const cloudMap = new Map(cloudProducts.map((p) => [p.id, p]));
+      const merged = [
+        ...cloudProducts,
+        ...DEFAULT_PRODUCTS.filter((p) => !cloudMap.has(p.id) && !loadJSON("apna_v6_deleted_defaults", []).includes(p.id))
+      ];
+      state.products = merged;
+      saveJSON("apna_v6_products", merged);
+      if (state.view === "home") renderHome();
+      if (state.view === "cats") renderSplitCats();
+      if ($("adminModal").classList.contains("open") && (state.adminTab === "products" || state.adminTab === "add")) {
+        renderAdmin();
+      }
+    }, () => {});
 
     let unsubOrders = null;
     let initialSnapshotDone = false;
