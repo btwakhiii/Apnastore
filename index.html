@@ -167,8 +167,9 @@
     .promo-strip h3 { margin: 0 0 2px; font-size: 1.04rem; }
     .promo-strip p { margin: 0; font-size: 0.78rem; color: #d1fae5; }
 
-    .sec-title { font-size: 1.08rem; font-weight: 900; margin: 14px 0 10px; display: flex; align-items: center; justify-content: space-between; }
+    .sec-title { font-size: 1.08rem; font-weight: 900; margin: 14px 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .sec-link { border: none; background: none; color: var(--green); font-weight: 800; font-size: 0.84rem; cursor: pointer; }
+    .same-day-pill { font-size: 0.66rem; font-weight: 900; background: #14532d; color: #86efac; padding: 2px 8px; border-radius: 999px; letter-spacing: 0.04em; }
 
     .h-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
     .h-scroll::-webkit-scrollbar { display: none; }
@@ -206,6 +207,44 @@
     .add-btn { border: 1.5px solid var(--green); background: #f4fff6; color: var(--green); font-weight: 900; font-size: 0.76rem; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
     .qty-stepper { display: flex; align-items: center; background: var(--green); color: #fff; border-radius: 8px; overflow: hidden; font-weight: 900; font-size: 0.8rem; }
     .qty-stepper button { border: none; background: transparent; color: #fff; padding: 5px 8px; font-weight: 900; cursor: pointer; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .service-card {
+      background: #0f1713;
+      color: #f8fafc;
+      border: 1px solid #1f3327;
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .service-top { display: flex; align-items: center; justify-content: space-between; }
+    .service-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(12, 131, 31, 0.25);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+    .service-rating { font-size: 0.74rem; font-weight: 800; color: #fde047; }
+    .service-title { font-size: 0.96rem; font-weight: 900; line-height: 1.2; }
+    .service-sub { font-size: 0.76rem; color: #9ca3af; line-height: 1.3; min-height: 2.5em; }
+    .service-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; }
+    .service-price { font-size: 0.84rem; font-weight: 800; color: #4ade80; }
+    .book-btn {
+      border: none;
+      background: var(--green);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.76rem;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
 
     .cat-tile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
     .cat-tile { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; cursor: pointer; }
@@ -254,6 +293,17 @@
     .mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
     .mini-grid label { font-size: 0.72rem; font-weight: 700; color: #374151; display: grid; gap: 3px; }
     .mini-grid input { padding: 7px 8px; font-size: 0.84rem; }
+    .issue-chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .issue-chip.active { border-color: var(--green); background: var(--green-soft); color: #14532d; }
     .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 10000; background: #111827; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; display: none; }
     .hidden { display: none !important; }
   </style>
@@ -283,7 +333,7 @@
     </div>
     <div class="search-box">
       <span>🔍</span>
-      <input id="searchInput" type="search" placeholder="Search pepsi, kurkure, lays, doritos, atta..." />
+      <input id="searchInput" type="search" placeholder="Search pepsi, barber, repair, kurkure, atta..." />
       <span>🎤</span>
     </div>
     <div id="topTabs" class="top-tabs"></div>
@@ -305,6 +355,12 @@
         <button class="sec-link" id="seeAllBtn">See all →</button>
       </div>
       <div id="prevBoughtRow" class="h-scroll"></div>
+
+      <div class="sec-title">
+        <span>Doorstep Services</span>
+        <span class="same-day-pill">SAME DAY</span>
+      </div>
+      <div id="doorstepServicesGrid" class="services-grid"></div>
 
       <div class="sec-title"><span>Shop by Category</span></div>
       <div id="catTiles" class="cat-tile-grid"></div>
@@ -344,6 +400,7 @@
       <div class="account-card">
         <div style="font-weight:900; margin-bottom:6px;">Your information</div>
         <div class="acc-row" id="accAddrRow"><span>📍 Address book</span><span id="accAddrVal" class="muted" style="max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Add address ›</span></div>
+        <div class="acc-row" id="accSupportRow"><span>🎧 Customer support</span><span class="muted">9690014959 ›</span></div>
         <div class="acc-row hidden" id="accAdminRow"><span>🔐 Partner / Admin panel</span><span id="accAdminStatus" class="muted">Active ›</span></div>
       </div>
     </section>
@@ -413,6 +470,24 @@
     </div>
   </div>
 
+  <div id="supportModal" class="backdrop">
+    <div class="sheet">
+      <div class="row"><h3 style="margin:0;">🎧 Customer Support</h3><button class="btn" data-close="supportModal">✕</button></div>
+      <div class="box" style="margin-top:10px;">
+        <div class="row"><strong>Helpline Number</strong><strong>9690014959</strong></div>
+        <div class="muted" style="margin-top:4px;">Problem select karein — WhatsApp, SMS ya Call ke saath issue detail pre-fill ho jayegi.</div>
+      </div>
+      <div id="supportIssuesGrid" style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:10px;">
+        <button type="button" class="issue-chip active" data-issue="Order Delay / Tracking">🚚 Order Delay / Tracking</button>
+        <button type="button" class="issue-chip" data-issue="Missing or Wrong Item">📦 Missing / Wrong Item</button>
+        <button type="button" class="issue-chip" data-issue="Refund or Payment Issue">💳 Refund / Payment Issue</button>
+        <button type="button" class="issue-chip" data-issue="Doorstep Service Booking">🛠️ Service Booking Help</button>
+      </div>
+      <textarea id="supportNote" rows="2" placeholder="Order ID ya problem ki chhoti detail likhein (optional)"></textarea>
+      <div id="supportActions" class="row" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
   <div id="pinModal" class="backdrop">
     <div class="sheet" style="max-width:380px;">
       <div class="row"><h3 style="margin:0;">Partner / Admin Login</h3><button class="btn" data-close="pinModal">✕</button></div>
@@ -479,6 +554,7 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const $ = (id) => document.getElementById(id);
+    const SUPPORT_PHONE = "9690014959";
 
     const splashIcons = ["🎁", "🍬", "💄"];
     let sIdx = 0;
@@ -501,13 +577,21 @@
     function loadJSON(k, fb) { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v === null ? fb : v; } catch (e) { return fb; } }
     function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
+    const DOORSTEP_SERVICES = [
+      { id: "svc_barber", name: "Online Barber", sub: "Haircut & Grooming at Home", price: 199, cost: 90, rating: "4.9", icon: "✂️" },
+      { id: "svc_beautician", name: "Online Beautician", sub: "Beauty & Salon at Home", price: 449, cost: 220, rating: "4.8", icon: "🌿" },
+      { id: "svc_mobile", name: "Mobile Repair", sub: "Screen & Battery Doorstep Fix", price: 349, cost: 180, rating: "4.8", icon: "📱" },
+      { id: "svc_appliance", name: "Appliance Repair", sub: "Fridge & Washing Machine", price: 249, cost: 120, rating: "4.7", icon: "🔧" }
+    ];
+
     const CATEGORIES = [
       { name: "All", img: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=300&q=80" },
       { name: "Cold Drinks", img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=300&q=80" },
       { name: "Vegetables", img: "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=300&q=80" },
       { name: "Fast Food", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80" },
       { name: "Snacks", img: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=300&q=80" },
-      { name: "Kirana Store", img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=300&q=80" }
+      { name: "Kirana Store", img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=300&q=80" },
+      { name: "Doorstep Services", img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=300&q=80" }
     ];
 
     function makeFallback(label, unit, bg1, bg2, emoji) {
@@ -586,7 +670,8 @@
       adminTab: "orders",
       detailId: null,
       detailQty: 1,
-      isPartnerAdmin: false
+      isPartnerAdmin: false,
+      supportIssue: "Order Delay / Tracking"
     };
 
     const openSheet = (id) => $(id).classList.add("open");
@@ -685,6 +770,35 @@
       root.querySelectorAll("[data-qchg]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); const [id, d] = b.dataset.qchg.split(":"); changeCart(id, Number(d)); }));
     }
 
+    function renderDoorstepServices() {
+      const q = state.search.trim().toLowerCase();
+      const list = DOORSTEP_SERVICES.filter((s) => !q || s.name.toLowerCase().includes(q) || s.sub.toLowerCase().includes(q));
+      $("doorstepServicesGrid").innerHTML = list.map((s) => `
+        <div class="service-card">
+          <div class="service-top">
+            <div class="service-icon">${s.icon}</div>
+            <div class="service-rating">★ ${s.rating}</div>
+          </div>
+          <div class="service-title">${s.name}</div>
+          <div class="service-sub">${s.sub}</div>
+          <div class="service-foot">
+            <span class="service-price">From ₹${s.price}</span>
+            <button type="button" class="book-btn" data-booksvc="${s.id}">Book</button>
+          </div>
+        </div>
+      `).join("");
+      $("doorstepServicesGrid").querySelectorAll("[data-booksvc]").forEach((btn) => btn.addEventListener("click", () => {
+        const svc = DOORSTEP_SERVICES.find((x) => x.id === btn.dataset.booksvc);
+        if (!svc) return;
+        const idx = state.cart.findIndex((i) => i.id === svc.id);
+        if (idx >= 0) state.cart[idx].qty += 1;
+        else state.cart.push({ id: svc.id, name: `${svc.name} (Service)`, unit: "Same Day", price: svc.price, cost: svc.cost, qty: 1 });
+        saveJSON("apna_v6_cart", state.cart);
+        renderHeader();
+        toast(`${svc.name} booked in cart!`);
+      }));
+    }
+
     function filteredProducts() {
       const q = state.search.trim().toLowerCase();
       let list = state.products.filter((p) => (state.activeCat === "All" || p.category === state.activeCat) && (!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)));
@@ -696,6 +810,7 @@
     function renderHome() {
       $("prevBoughtRow").innerHTML = state.products.slice(0, 8).map(cardHTML).join("");
       bindCardEvents($("prevBoughtRow"));
+      renderDoorstepServices();
       $("catTiles").innerHTML = CATEGORIES.slice(1).map((c) => `
         <div class="cat-tile" data-tilecat="${c.name}">
           <div class="cat-tile-img"><img src="${c.img}" alt="${c.name}" /></div>
@@ -716,6 +831,32 @@
         </button>
       `).join("");
       $("sideCats").querySelectorAll("[data-scat]").forEach((b) => b.addEventListener("click", () => { state.activeCat = b.dataset.scat; renderTopTabs(); renderSplitCats(); }));
+      if (state.activeCat === "Doorstep Services") {
+        $("splitCatTitle").textContent = "Doorstep Services (4)";
+        $("splitProdGrid").innerHTML = DOORSTEP_SERVICES.map((s) => `
+          <div class="service-card" style="grid-column: span 2;">
+            <div class="service-top">
+              <div class="service-icon">${s.icon}</div>
+              <div class="service-rating">★ ${s.rating}</div>
+            </div>
+            <div class="service-title">${s.name}</div>
+            <div class="service-sub">${s.sub}</div>
+            <div class="service-foot">
+              <span class="service-price">From ₹${s.price}</span>
+              <button type="button" class="book-btn" data-booksvc="${s.id}">Book</button>
+            </div>
+          </div>
+        `).join("");
+        $("splitProdGrid").querySelectorAll("[data-booksvc]").forEach((btn) => btn.addEventListener("click", () => {
+          const svc = DOORSTEP_SERVICES.find((x) => x.id === btn.dataset.booksvc);
+          if (!svc) return;
+          state.cart.push({ id: svc.id, name: `${svc.name} (Service)`, unit: "Same Day", price: svc.price, cost: svc.cost, qty: 1 });
+          saveJSON("apna_v6_cart", state.cart);
+          renderHeader();
+          toast(`${svc.name} added to cart!`);
+        }));
+        return;
+      }
       const list = filteredProducts();
       $("splitCatTitle").textContent = `${state.activeCat} (${list.length})`;
       $("splitProdGrid").innerHTML = list.length ? list.map(cardHTML).join("") : `<p class="muted">No items.</p>`;
@@ -788,6 +929,30 @@
       saveJSON("apna_v6_customers", state.customers);
       renderHeader(); renderAccount(); closeSheet("authModal"); toast("Profile saved!");
     });
+
+    function renderSupportActions() {
+      const note = ($("supportNote")?.value || "").trim();
+      const custPhone = state.user?.phone ? ` (${state.user.phone})` : "";
+      const msg = `Namaste Apna store support${custPhone}, issue: ${state.supportIssue}${note ? " - " + note : ""}.`;
+      const encoded = encodeURIComponent(msg);
+      $("supportActions").innerHTML = `
+        <a class="btn green" style="text-decoration:none;" href="https://wa.me/91${SUPPORT_PHONE}?text=${encoded}" target="_blank">WhatsApp 9690014959</a>
+        <a class="btn blue" style="text-decoration:none;" href="sms:${SUPPORT_PHONE}?body=${encoded}">SMS</a>
+        <a class="btn" style="text-decoration:none;" href="tel:${SUPPORT_PHONE}">Call</a>
+      `;
+    }
+    function openSupport(defaultIssue) {
+      if (defaultIssue) state.supportIssue = defaultIssue;
+      document.querySelectorAll("[data-issue]").forEach((b) => b.classList.toggle("active", b.dataset.issue === state.supportIssue));
+      renderSupportActions();
+      openSheet("supportModal");
+    }
+    document.querySelectorAll("[data-issue]").forEach((b) => b.addEventListener("click", () => {
+      state.supportIssue = b.dataset.issue;
+      document.querySelectorAll("[data-issue]").forEach((x) => x.classList.toggle("active", x.dataset.issue === state.supportIssue));
+      renderSupportActions();
+    }));
+    $("supportNote").addEventListener("input", renderSupportActions);
 
     $("placeOrderBtn").addEventListener("click", async () => {
       if (!state.cart.length) return toast("Cart is empty!");
@@ -1010,7 +1175,8 @@
     $("accOrdersBtn").addEventListener("click", openOrders);
     $("accEditBtn").addEventListener("click", openAuth);
     $("accAddrRow").addEventListener("click", openAuth);
-    $("accHelpBtn").addEventListener("click", () => toast("Apna store support ready!"));
+    $("accHelpBtn").addEventListener("click", () => openSupport("Order Delay / Tracking"));
+    $("accSupportRow").addEventListener("click", () => openSupport("Order Delay / Tracking"));
 
     function openAdminGate() {
       if (state.isPartnerAdmin) { renderAdmin(); openSheet("adminModal"); }
